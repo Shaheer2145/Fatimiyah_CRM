@@ -40,13 +40,13 @@
     font-weight: 600;
     line-height: 62px;
     color: #000;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
 }
 
 .subHead {
     color: #d0474f;
     align-items: center;
-    font-family: Poppins, sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-size: 18px;
     font-weight: 600;
     line-height: 1.4;
@@ -79,7 +79,7 @@
     color: #000;
     margin: 0;
     padding-right: 15px;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
 }
 
 .answerBody {
@@ -111,7 +111,7 @@
     font-weight: 400;
     letter-spacing: 0.27px;
     color: #000;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
 }
 
 /* RESPONSIVE: 1600px */

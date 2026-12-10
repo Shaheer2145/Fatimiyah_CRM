@@ -34,7 +34,7 @@
     color: #D0474F;
     font-size: 16px;
     font-weight: 600;
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     line-height: 24px;
     display: flex;
     align-items: center;
@@ -56,14 +56,14 @@
     color: #000;
     line-height: 1.2;
     letter-spacing: 0.72px;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
 }
 
 .link {
     color: #000;
     text-align: right;
 
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-size: 24px;
     font-style: normal;
     font-weight: 400;
@@ -128,7 +128,7 @@
     font-size: 20px;
     font-weight: 700;
     color: #000B47;
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-poppins), sans-serif;
 }
 
 .cardDesc {
@@ -136,7 +136,7 @@
     line-height: 1.6;
     color: #888;
     font-weight: 400;
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-poppins), sans-serif;
 }
 
 

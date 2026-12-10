@@ -37,7 +37,7 @@
 
 .subHead {
     color: #D0474F;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-size: 18px;
     font-weight: 600;
     line-height: 1.4;
@@ -50,7 +50,7 @@
 
 .heading {
     color: #000;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-size: 56px;
     font-weight: 600;
     line-height: 1.1;
@@ -84,7 +84,7 @@
 
 .serviceheading {
     color: #000;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-size: 24px;
     font-weight: 500;
     line-height: 1.2;
@@ -92,7 +92,7 @@
 
 .featureItem p {
     color: #141414;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-size: 15px;
     font-weight: 400;
     line-height: 1.6;

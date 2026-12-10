@@ -47,7 +47,7 @@
     /* Lighter color for better readability on dark background */
     font-size: 16px;
     font-weight: 400;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     margin-bottom: 24px;
     line-height: normal;
     letter-spacing: 0.24px;
@@ -81,7 +81,7 @@
 }
 
 .colTitle {
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-size: 16px;
     font-weight: 600;
     margin-bottom: 24px;
@@ -112,7 +112,7 @@
 .links a {
     color: #c8c8c8;
     font-size: 16px;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-weight: 400;
     line-height: 30px;
     text-decoration: none;
@@ -140,7 +140,7 @@
     margin: 0;
     color: #FFF;
 
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-size: 16px;
     font-style: normal;
     font-weight: 400;
@@ -201,7 +201,7 @@
 .copyrightContent {
     color: var(--White, #FFF);
     text-align: center;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-size: 16px;
     font-style: normal;
     font-weight: 300;

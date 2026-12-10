@@ -37,14 +37,14 @@
 .login {
     
     font-size: 16px;
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-weight: 400;
 }
 
 .phone {
     
     font-size: 16px;
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-weight: 400;
     text-decoration: underline;
 }
@@ -52,7 +52,7 @@
 .letter {
     /* border: 2px solid red; */
     font-size: 16px;
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-weight: 400;
     text-decoration: underline;
 }
@@ -61,7 +61,7 @@
     height: 33px;
     width: 102px;
     border-radius: 6px;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     background: #09B200;
     color: #fff;
     padding: 6px 20px;
@@ -160,7 +160,7 @@
 .navLinks a {
     font-weight: 400;
     color: var(--Black, #222);
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-size: 16px;
     line-height: 26px;
     position: relative;
@@ -193,7 +193,7 @@
     gap: 10px;
     border: none;
     outline: none;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     transition: background-color 0.3s ease;
 }
 

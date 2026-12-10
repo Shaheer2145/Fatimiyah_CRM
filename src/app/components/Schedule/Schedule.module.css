@@ -62,7 +62,7 @@
     font-weight: 800;
     line-height: 1.1;
     margin-bottom: 24px;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter), sans-serif;
     letter-spacing: -2px;
 }
 
@@ -71,7 +71,7 @@
     color: rgba(255, 255, 255, 0.8);
     line-height: 1.6;
     max-width: 600px;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
 }
 
 /* --- Quick Appointment Card --- */

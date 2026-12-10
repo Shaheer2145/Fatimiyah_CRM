@@ -40,7 +40,7 @@
 .mainTitleText {
   text-align: center;
   font-size: 80px;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins), sans-serif;
 
 }
 

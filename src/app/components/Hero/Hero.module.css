@@ -56,7 +56,7 @@
     line-height: 81px;
     font-weight: 800;
     font-size: 80px;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter), sans-serif;
     letter-spacing: -3.2px;
     margin: 40px 0;
 }
@@ -140,7 +140,7 @@
     font-weight: 400;
     color: var(--Text-and-Main-Black, #232323);
     line-height: 26px;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
 
 }
 
@@ -171,7 +171,7 @@
     border: none;
     outline: none;
     font-weight: 400;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-poppins), sans-serif;
 }
 
 .select option {
@@ -183,7 +183,7 @@
 
 .input::placeholder {
     font-size: clamp(14px, 1.2vw, 20px);
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-poppins), sans-serif;
     font-weight: 400;
     color: #000;
 }
@@ -205,7 +205,7 @@
 
 .btn {
     color: #174C63;
-    font-family: Poppins;
+    font-family: var(--font-poppins), sans-serif;
     font-size: 20.483px;
     font-style: normal;
     font-weight: 500;
