@@ -77,7 +77,6 @@ export default async function Home() {
 
   return (
     <main className={styles.main}>
-
       <Hero data={heroData} />
       <AboutUs data={aboutData} />
       <MedicalDepartments data={medicalData} />

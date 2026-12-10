@@ -13,6 +13,7 @@ async function getPageData() {
     }
     const data = await res.json();
     return data;
+    
 }
 
 export default async function AboutPage() {
