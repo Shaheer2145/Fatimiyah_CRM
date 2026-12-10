@@ -1,9 +1,8 @@
 'use client';
 import React from 'react';
-import { motion } from 'framer-motion';
 import styles from './MedicalDepartments.module.css';
-import Image from 'next/image';
 import Link from 'next/link';
+import DepartmentCard from './DepartmentCard';
 
 
 const MedicalDepartments = ({ data }) => {
@@ -11,7 +10,6 @@ const MedicalDepartments = ({ data }) => {
 
     const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
-    const title = data?.title;
     const introContent = data?.introContent || "";
 
 
@@ -26,14 +24,6 @@ const MedicalDepartments = ({ data }) => {
             icon: doc.icon,
         };
     });
-
-    // 3. Last Resort Fallback: If CMS actually has no items, use your static list
-    const finalData = displayDept.length > 0 && displayDept[0].title !== undefined
-        ? displayDept
-        : "no dept";
-    // console.log('displayDept', displayDept);
-    // console.log('final data', finalData);
-
 
     const renderContent = (content, typeToRender) => {
         if (!content?.root?.children) return null;
@@ -59,7 +49,7 @@ const MedicalDepartments = ({ data }) => {
     }
 
     return (
-        <section className={styles.section}>
+        <section id="departments" className={styles.section}>
             <div className={styles.container}>
                 <div className={styles.header}>
                     <div className={styles.subTitle}>{renderContent(introContent, 'paragraph')}
@@ -76,27 +66,13 @@ const MedicalDepartments = ({ data }) => {
 
                 <div className={styles.grid}>
                     {displayDept.map((dept, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: index * 0.1 }}
-                            className={styles.card}
-                        >
-                            <div className={styles.iconWrapper}>
-                                <Image
-                                    src={dept.icon?.url ? `${PAYLOAD_URL}${dept.icon.url}` : (dept.icon || null)}
-                                    alt={dept.name || dept.title || 'department'}
-                                    width={56}
-                                    height={56}
-                                    unoptimized={true}
-                                    className={styles.img} />
-                            </div>
-                            <h3 className={styles.cardTitle}>{dept.name || dept.title}</h3>
-                            <p className={styles.cardDesc}>{dept.description}</p>
-
-                        </motion.div>
+                        <DepartmentCard
+                            key={`${dept.title || 'department'}-${index}`}
+                            index={index}
+                            title={dept.title}
+                            description={dept.description}
+                            icon={dept.icon?.url ? `${PAYLOAD_URL}${dept.icon.url}` : dept.icon}
+                        />
                     ))}
                 </div>
             </div>

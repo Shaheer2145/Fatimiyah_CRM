@@ -1,0 +1,24 @@
+.field { position: relative; }
+.trigger { display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; min-height: 40px; border: 0; background: transparent; color: #202020; cursor: pointer; font: 400 clamp(15px, 1.2vw, 20px)/1.4 var(--font-poppins), sans-serif; text-align: left; }
+.trigger:focus-visible, .option:focus-visible, .monthButton:focus-visible, .day:focus-visible { outline: 2px solid #174c63; outline-offset: 2px; }
+.icon { display: flex; flex: 0 0 auto; align-items: center; justify-content: center; color: #d0474f; }
+.value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chevron { flex: 0 0 auto; color: #174c63; transition: transform 180ms ease; }
+.chevronOpen { transform: rotate(180deg); }
+.panel { position: absolute; top: calc(100% + 14px); left: 24px; z-index: 40; width: max(100% - 48px, 240px); max-width: min(340px, calc(100vw - 48px)); border: 1px solid #e4edf1; border-radius: 10px; background: #fff; box-shadow: 0 12px 35px rgba(23, 76, 99, .16); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-8px); transition: opacity 180ms ease, transform 180ms ease, visibility 180ms; }
+.panelOpen { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+.options { padding: 6px; }
+.option { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 42px; padding: 9px 12px; border: 0; border-radius: 6px; background: transparent; color: #243d49; font: 400 14px/1.4 var(--font-poppins), sans-serif; text-align: left; cursor: pointer; }
+.option:hover, .selectedOption { background: #edf5f8; color: #174c63; }
+.calendar { padding: 14px; color: #174c63; font-family: var(--font-poppins), sans-serif; }
+.calendarHeader { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; font-size: 14px; }
+.monthButton { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 6px; background: #f1f6f8; color: #174c63; cursor: pointer; }
+.monthButton:hover { background: #dcecf1; }
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
+.weekday { padding: 6px 0; color: #71828a; font-size: 11px; font-weight: 600; }
+.day { aspect-ratio: 1; width: 100%; border: 0; border-radius: 50%; background: transparent; color: #263d48; font: 400 13px var(--font-poppins), sans-serif; cursor: pointer; }
+.day:hover { background: #e6f1f5; }
+.selectedDay, .selectedDay:hover { background: #174c63; color: #fff; }
+@media (max-width: 1024px) { .panel { left: 8px; } }
+@media (max-width: 768px) { .trigger { min-height: 40px; font-size: 16px; } .panel { top: calc(100% + 3px); left: 0; width: 100%; max-width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .panel, .chevron { transition: none; } }

@@ -9,56 +9,6 @@ import Image from 'next/image';
 const Footer = ({ footerData }) => {
 
 
-    if (footerData) {
-        console.log("footer data has been connected", footerData);
-    } else {
-        console.log("no data ", null);
-    }
-
-
-
-
-    const [showScrollTop, setShowScrollTop] = useState(false);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            if (window.scrollY > 400) {
-                setShowScrollTop(true);
-            } else {
-                setShowScrollTop(false);
-            }
-        };
-
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
-    const scrollToTop = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth',
-        });
-    };
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.5 },
-        },
-    };
-
     const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
     const footerLogo = footerData?.logo?.url ? `${PAYLOAD_URL}${footerData?.logo?.url}` : null;
     const footerDesc = footerData?.description;
@@ -66,7 +16,7 @@ const Footer = ({ footerData }) => {
     const quickLinksTitle = footerData?.columns?.[0]?.label;
     const quickLinks = footerData?.columns?.[0]?.navItems?.map((item) => ({
         label: item?.link?.label || 'Link',
-        href: `${item?.link?.reference?.value?.slug}` || '#'
+        href: item?.link?.reference?.value?.slug ? `/${item.link.reference.value.slug.replace(/^\/+/, '')}` : (item?.link?.url || '/')
     }))
 
 
@@ -102,14 +52,14 @@ const Footer = ({ footerData }) => {
             >
                 <div className={styles.info}>
                     <div className={styles.logo}>
-                        <Image
+                        {footerLogo && <Image
                             src={footerLogo}
                             alt={footerData?.logo?.alt || "no-description"}
                             width={footerData?.logo?.width || 150}
                             height={footerData?.logo?.height || 150}
                             unoptimized
                             className={styles.logoImg}
-                        />
+                        />}
                     </div>
                     <p className={styles.brandText}>
                         {footerDesc}
@@ -118,7 +68,7 @@ const Footer = ({ footerData }) => {
                         {socials?.map((social, idx) => (
                             <div key={idx}>
                                 {social.url && (
-                                    <Link href={social.href} style={{ '--hover-color': social.color }}>
+                                    <Link href={social.href}>
                                         <Image src={social.url} alt={social.alt || "Social Icon"} width={30} height={30} />
                                     </Link>
                                 )}
@@ -128,7 +78,7 @@ const Footer = ({ footerData }) => {
                 </div>
 
                 {/* Column 2: Quick Links */}
-                <div variants={itemVariants} className={styles.col}>
+                <div className={styles.col}>
                     <h3 className={styles.colTitle}>{quickLinksTitle}</h3>
                     <ul className={styles.links}>
                         {quickLinks?.map((item,index ) => (
@@ -153,28 +103,6 @@ const Footer = ({ footerData }) => {
                     </ul>
                 </div>
 
-                {/* Column 4: Address/Map */}
-                <div className={styles.col}>
-                    <h3 className={styles.colTitle}>Address</h3>
-                    <ul className={styles.contactInfo}>
-                        <li>
-                            <Link
-                                href="https://www.google.com/maps/place/Fatimiyah+Hospital/@24.8780215,67.0315823,887m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3eb33e4340000001:0xe1b798a8bc2cf067!8m2!3d24.8780215!4d67.0341626!16s%2Fg%2F1tfjtrlx?entry=ttu&g_ep=EgoyMDI2MDIxNi4wIKXMDSoASAFQAw%3D%3D"
-                                target="_blank"
-                            >
-                                <Image
-                                    src={info.mapImage}
-                                    alt={footerData?.address?.mapImage?.alt || "no-description"}
-                                    width={footerData?.address?.mapImage?.width || 205}
-                                    height={footerData?.address?.mapImage?.height || 157}
-                                    unoptimized
-                                    className={styles.mapImg}
-                                />
-                            </Link>
-                        </li>
-
-                    </ul>
-                </div>
                 <div className={styles.col}>
                     <ul className={styles.contactInfo}>
                         <li className={styles.socials}>
@@ -194,30 +122,36 @@ const Footer = ({ footerData }) => {
                     </ul>
 
                 </div>
+                {/* Column 4: Address/Map */}
+                <div className={styles.col}>
+                    <h3 className={styles.colTitle}>Address</h3>
+                    <ul className={styles.contactInfo}>
+                        <li>
+                            <Link
+                                href="https://www.google.com/maps/place/Fatimiyah+Hospital/@24.8780215,67.0315823,887m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3eb33e4340000001:0xe1b798a8bc2cf067!8m2!3d24.8780215!4d67.0341626!16s%2Fg%2F1tfjtrlx?entry=ttu&g_ep=EgoyMDI2MDIxNi4wIKXMDSoASAFQAw%3D%3D"
+                                target="_blank"
+                            >
+                                {info.mapImage && <Image
+                                    src={info.mapImage}
+                                    alt={footerData?.address?.mapImage?.alt || "Map showing Fatimiyah Hospital"}
+                                    width={footerData?.address?.mapImage?.width || 205}
+                                    height={footerData?.address?.mapImage?.height || 157}
+                                    unoptimized
+                                    className={styles.mapImg}
+                                />}
+                            </Link>
+                        </li>
+
+                    </ul>
+                </div>
             </div>
 
             <div className={styles.copyright}>
                 <div className="container">
-                    <p className={styles.copyrightContent}>© {new Date().getFullYear()}{copyright}</p>
+                    <p className={styles.copyrightContent}>{copyright || `© ${new Date().getFullYear()}`}</p>
                 </div>
             </div>
 
-            {/* Scroll to Top Button */}
-            {/* <AnimatePresence>
-                {showScrollTop && (
-                    <motion.button
-                        className={styles.scrollTop}
-                        onClick={scrollToTop}
-                        initial={{ opacity: 0, scale: 0.5 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.5 }}
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.9 }}
-                    >
-                        <ChevronUp size={24} />
-                    </motion.button>
-                )}
-            </AnimatePresence> */}
         </footer>
     );
 };

@@ -26,6 +26,7 @@
 
 .col {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
 }
@@ -127,7 +128,7 @@
 
 .contactInfo {
     display: flex;
-    width: 205px;
+    width: 100%;
     flex-direction: column;
     justify-content: center;
     gap: 19px;
@@ -135,6 +136,7 @@
 
 .contactInfo p {
     display: flex;
+    width: auto;
     align-items: flex-start;
     gap: 12px;
     margin: 0;
@@ -146,6 +148,10 @@
     font-weight: 400;
     line-height: normal;
     letter-spacing: 0.24px;
+}
+
+.contactInfo svg {
+    flex-shrink: 0;
 }
 
 .contactIcon {
@@ -172,8 +178,8 @@
 
 .mapImg {
     width: 283px;
-    height: 157px;
-    aspect-ratio: 137/76;
+    max-width: 100%;
+    height: auto;
 }
 
 .mapPlaceholder {
@@ -270,8 +276,7 @@
 
     .mapImg {
         width: 193px;
-        height: 107px;
-        aspect-ratio: 107/76;
+        height: auto;
     }
 
     .brandText,

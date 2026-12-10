@@ -75,7 +75,7 @@ const Services247 = ({ data }) => {
 
     return (
 
-        <section className={styles.serviceSection}>
+        <section id="services" className={styles.serviceSection}>
 
             <div className={`container ${styles.content}`}>
                 <div className={styles.leftContent}>
@@ -135,12 +135,10 @@ const Services247 = ({ data }) => {
                         />
                     </div>
                     <div className={styles.Box}></div>
-                    <div
-                        className={styles.Image}
-                        style={{
-                            backgroundImage: mediaGroup.media?.url ? `url(${PAYLOAD_URL}${mediaGroup.media?.url})` : `url(${PAYLOAD_URL}${mediaGroup.icon?.url})`
-                        }}
-                    >
+                    <div className={styles.Image}>
+                        {(mediaGroup?.media?.url || mediaGroup?.icon?.url) && (
+                            <Image src={`${PAYLOAD_URL}${mediaGroup?.media?.url || mediaGroup?.icon?.url}`} alt={mediaGroup?.media?.alt || ''} width={558} height={594} unoptimized className={styles.mainImage} />
+                        )}
                     </div>
                 </div>
             </div>

@@ -11,6 +11,7 @@
   --text-light: #7f8c8d;
   --bg-light: #f9f9f9;
   --white: #ffffff;
+  --page-background: #fbfbfb;
   --border-color: #e5e5e5;
 
   /* Spacing */
@@ -49,7 +50,7 @@
 body {
   font-family: var(--font-poppins), sans-serif;
   color: var(--text-dark);
-  background-color: var(--white);
+  background-color: var(--page-background);
   line-height: 1.6;
 }
 

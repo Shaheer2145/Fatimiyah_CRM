@@ -138,6 +138,14 @@
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
 }
 
+.mainImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
 .Box {
     width: 259px;
     height: 200px;

@@ -7,7 +7,7 @@ import Services247 from './components/Services/Services247';
 // import NewsRoom from './components/News/NewsRoom';
 import FAQ from './components/FAQ/FAQ';
 import Stats from './components/Statistics/stats';
-import SuccessStories from './components/SuccessStories/SuccessStories';
+import Documentaries from './components/Documentaries/Documentaries';
 
 export default async function Home() {
   let heroData = null;
@@ -15,7 +15,6 @@ export default async function Home() {
   let medicalData = null;
   let serviceData = null;
   let statsData = null;
-  let successData=null;
   let newsData = null;
   let faqData = null;
   
@@ -61,10 +60,6 @@ export default async function Home() {
     console.log('✅ Found Content Block for FAQ:', faqData);
 
 
-    const successBlock = data.layout?.find((block)=> block.blockType == 'archive' && block.blockName === 'stories');
-    successData = successBlock || null;
-    console.log('✅ Found Content Block for Stories:', successData);
-
     const statsBlock = data.layout?.find((block)=> block.blockType == 'archive' && block.blockName === 'stats');
     statsData = statsBlock || null;
     console.log('✅ Found Content Block for Stories:', statsData);
@@ -82,7 +77,7 @@ export default async function Home() {
       <MedicalDepartments data={medicalData} />
       <Services247 data={serviceData} />
       <Stats data = {statsData}/>
-      <SuccessStories data={successData}/>
+      <Documentaries />
       {/* <NewsRoom data={newsData} /> */}
       <FAQ data={faqData} />
 
