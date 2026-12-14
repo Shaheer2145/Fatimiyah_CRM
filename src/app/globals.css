@@ -1,6 +1,22 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@config "../../tailwind.config.js";
+
+@keyframes heroImageIn {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heroTextIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scheduleBadgeIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
 
 :root {
   /* Brand Colors */
@@ -41,6 +57,7 @@
 
 }
 
+@layer base {
 * {
   box-sizing: border-box;
   margin: 0;
@@ -54,6 +71,12 @@ body {
   line-height: 1.6;
 }
 
+html:has(dialog:modal),
+body:has(dialog:modal) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 a {
   text-decoration: none;
   color: inherit;
@@ -62,6 +85,7 @@ a {
 
 ul {
   list-style: none;
+}
 }
 
 .container {
@@ -98,8 +122,10 @@ ul {
 }
 
 /* Override default Tailwind reset */
+@layer base {
 img,
 video {
   max-width: unset;
   height: unset;
+}
 }

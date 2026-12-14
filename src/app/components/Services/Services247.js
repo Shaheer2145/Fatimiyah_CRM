@@ -1,37 +1,39 @@
 'use client';
-import styles from './Services247.module.css';
+import effects from './Services247.module.css';
 
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { useInView } from 'framer-motion';
 
-import Image from 'next/image';
+import Image from '../SiteImage';
+import Link from 'next/link';
+import HeartbeatIcon from '../HeartbeatIcon';
 import serviceImage2 from "../../assets/ServiceLayout.png";
 
-const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.2
-        }
-    }
+const styles = {
+    serviceSection: 'flex items-center justify-between self-stretch px-12 pt-24 max-[1440px]:pt-20 max-[1440px]:pb-5 max-[768px]:px-6 max-[768px]:pt-[72px] max-[768px]:pb-[60px] max-[426px]:px-4 max-[426px]:pt-14 max-[426px]:pb-10',
+    content: 'mx-auto flex max-w-[1792px] items-center justify-between gap-[100px] px-16 max-[1600px]:gap-20 max-[1600px]:px-12 max-[1440px]:gap-[60px] max-[1024px]:gap-10 max-[1024px]:px-8 max-[768px]:flex-col max-[768px]:gap-[60px] max-[768px]:px-0 max-[768px]:text-center',
+    leftContent: 'flex max-w-[650px] flex-1 flex-col items-start justify-center gap-12 max-[1600px]:gap-7 max-[1024px]:gap-5 max-[768px]:max-w-full max-[768px]:items-center',
+    header: 'flex flex-col items-start gap-3 max-[768px]:items-center',
+    subHead: 'flex items-center text-[18px] font-semibold leading-[1.4] text-[#d0474f] max-[426px]:text-[16px]',
+    heading: 'text-[56px] font-semibold leading-[1.1] text-black max-[1600px]:text-[48px] max-[1440px]:text-[42px] max-[1024px]:text-[36px] max-[426px]:text-[30px] max-[376px]:text-[26px] max-[320px]:text-[24px]',
+    features: 'flex w-full flex-col items-start gap-10 max-[1024px]:gap-5 max-[768px]:items-center max-[426px]:gap-7',
+    featureItem: 'flex items-start gap-6 [&_p]:text-[15px] [&_p]:leading-[1.6] [&_p]:text-[#141414] max-[1440px]:[&_p]:text-[12px] max-[1024px]:[&_p]:text-[11px] max-[768px]:flex-col max-[768px]:items-center max-[768px]:gap-4 max-[768px]:text-center',
+    icon: 'h-[60px] w-[60px] shrink-0',
+    leftContentBox: 'flex flex-col gap-2',
+    serviceheading: 'text-[24px] font-medium leading-[1.2] text-black max-[1600px]:text-[22px] max-[1440px]:text-[20px] max-[1024px]:text-[18px] max-[376px]:text-[16px]',
+    viewAll: 'inline-block text-[18px] leading-[1.5] text-[#292929] underline underline-offset-[3px] hover:text-[#d0474f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63]',
+    rightContent: 'relative flex min-h-[650px] max-w-[700px] flex-1 items-center justify-center max-[1440px]:min-h-[550px] max-[1440px]:max-w-[600px] max-[1024px]:min-h-[480px] max-[1024px]:max-w-[450px] max-[768px]:mt-[10px] max-[768px]:min-h-[500px] max-[768px]:w-full max-[426px]:h-[400px] max-[426px]:min-h-[400px] max-[376px]:h-[360px] max-[376px]:min-h-[360px] max-[320px]:h-[320px] max-[320px]:min-h-[320px]',
+    layoutEffectContainer: 'absolute top-[45%] left-[60%] z-[1] -translate-x-[30%] -translate-y-1/2 rotate-[15deg] max-[1600px]:top-[44%] max-[1600px]:left-[55%] max-[1440px]:top-[45%] max-[1440px]:left-[60%] max-[1024px]:left-[53%] max-[768px]:left-[62%] max-[426px]:left-[52%] max-[376px]:top-[40%] max-[376px]:left-1/2',
+    layoutEffect: 'h-[572px] w-[406px] rounded-[20px] bg-[#fbedee] object-cover opacity-80 max-[1600px]:h-[500px] max-[1600px]:w-[380px] max-[1600px]:-rotate-3 max-[1440px]:h-[450px] max-[1440px]:w-[340px] max-[1440px]:rotate-[2deg] max-[1024px]:h-[380px] max-[1024px]:w-[280px] max-[768px]:h-[410px] max-[768px]:w-[320px] max-[426px]:h-[280px] max-[426px]:w-[220px] max-[426px]:-rotate-[4deg] max-[376px]:h-[290px] max-[376px]:w-[210px] max-[376px]:-rotate-2 max-[320px]:h-[250px] max-[320px]:w-[180px] max-[320px]:rotate-[2deg]',
+    Image: 'relative z-[5] h-[594px] w-[558px] rounded-[20px] bg-cover bg-no-repeat shadow-[0_25px_50px_-12px_rgba(0,0,0,.15)] max-[1600px]:h-[540px] max-[1600px]:w-[500px] max-[1440px]:h-[500px] max-[1440px]:w-[460px] max-[1024px]:h-[400px] max-[1024px]:w-[300px] max-[768px]:h-[450px] max-[768px]:w-[420px] max-[426px]:h-[300px] max-[426px]:w-[260px] max-[376px]:h-[280px] max-[376px]:w-[240px] max-[320px]:h-[250px] max-[320px]:w-[220px]',
+    mainImage: 'block h-full w-full rounded-[inherit] object-cover',
+    Box: `${effects.box} absolute bottom-[8%] left-[-15%] z-10 h-[200px] w-[259px] rounded-[20px] border-[5px] border-white shadow-[0_20px_40px_rgba(0,0,0,.2)] max-[1600px]:bottom-[10%] max-[1600px]:left-[-6%] max-[1600px]:h-[180px] max-[1600px]:w-[220px] max-[1440px]:left-[-10%] max-[1440px]:h-[160px] max-[1440px]:w-[200px] max-[1024px]:left-[-13%] max-[1024px]:h-[120px] max-[1024px]:w-[160px] max-[768px]:left-[-25%] max-[768px]:h-[160px] max-[768px]:w-[220px] max-[426px]:bottom-[15%] max-[426px]:left-0 max-[426px]:h-[100px] max-[426px]:w-[140px] max-[426px]:border-[6px] max-[376px]:left-[-2%] max-[376px]:w-[100px] max-[320px]:h-[80px]`,
 };
-
-const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: { duration: 0.5 }
-    }
-};
-
 
 const Services247 = ({ data }) => {
-    if (data) {
-        console.log("Service Page has got the connection", data);
-    } else {
-        console.error("Service Page not found", null);
-    }
+    const featuresRef = useRef(null);
+    const featuresVisible = useInView(featuresRef, { once: true });
+    if (!data) return null;
 
 
 
@@ -45,7 +47,6 @@ const Services247 = ({ data }) => {
 
 
     const title = textGroup?.text;
-    const paragraph = textGroup?.text;
 
 
     const renderContent = (content, typeToRender) => {
@@ -80,31 +81,23 @@ const Services247 = ({ data }) => {
             <div className={`container ${styles.content}`}>
                 <div className={styles.leftContent}>
                     <div className={styles.header}>
-                        <div className={styles.subHead}>{renderContent(paragraph, 'paragraph')}
-                            <svg xmlns="http://www.w3.org/2000/svg" width="45" height="16" viewBox="0 0 45 16" fill="none" className={styles.svgSetting}>
-                                <path d="M0.5 7.3505C2.96533 7.3505 7.41736 7.3505 9.78826 6.93199C13.5507 6.26785 13.5669 3.52892 13.8021 3.02344C14.0581 2.4733 14.4679 4.24637 14.76 4.97228C15.0937 5.80166 15.1319 6.58232 15.3665 7.22731C15.6034 7.87853 15.7959 8.71535 15.9337 9.38147C16.0638 10.0103 16.5772 10.5682 16.6968 11.1141C16.8817 11.9578 16.9314 8.96658 17.2036 8.13801C17.4483 7.39308 18.3369 6.83114 18.7093 6.12516C19.1231 5.3409 19.51 4.45654 19.7657 3.62918C19.8745 3.27715 20.059 2.96366 20.215 2.88152C21.1168 2.40683 20.723 4.93001 21.0169 5.67705C21.3145 6.43371 21.5442 7.34567 21.682 8.29321C21.8033 9.12698 22.2856 9.64297 22.776 10.2668C22.9032 10.4286 22.9519 10.6479 23.0306 10.5911C23.8745 9.9816 23.6159 8.28295 24.6113 6.85227C25.3581 5.77892 25.8848 4.85753 26.1593 4.07244C26.4473 3.24861 26.4338 2.68223 26.4532 2.45999C26.5551 1.28927 27.8767 7.00989 28.407 9.09643C28.7116 10.2948 29.2071 11.3315 29.5807 12.1184C30.0374 13.0802 30.3814 14.1494 30.7521 15.0541C30.9134 15.4478 31.0841 15.6797 31.1832 15.3246C31.5372 14.0566 31.4771 12.3497 31.8273 10.8049C32.2678 8.86136 33.001 6.79732 33.4303 5.02784C33.8526 3.28769 34.2914 2.44429 34.6252 0.854179C34.6973 0.510729 34.7231 0.308843 34.8205 0.764195C35.6102 4.45716 35.3871 7.18382 35.5056 7.95201C35.531 8.11663 35.6218 8.27329 35.7971 8.29563C36.795 8.42277 37.2641 7.0727 37.6354 6.60587C37.9298 6.23583 38.2812 7.38915 38.5346 7.59086C39.0734 8.01972 39.6104 6.82751 39.8837 6.84684C40.172 6.86722 40.4304 7.3493 40.9765 7.51054C42.3051 7.47129 43.5592 7.43143 44.0079 7.37104C44.2243 7.3505 44.4179 7.3505 44.5 7.47129" stroke="#D0474F" strokeLinecap="round" />
-                            </svg>
+                        <div className={styles.subHead}>Services
+                            <HeartbeatIcon />
                         </div>
                         <h2 className={styles.heading}>{renderContent(title, 'heading')}</h2>
                     </div>
 
-                    <motion.div
-                        className={styles.features}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true }}
-                        variants={containerVariants}
-                    >
+                    <div ref={featuresRef} className={styles.features}>
                         {textGroup?.arraySection?.[0]?.features?.map((feature, index) => (
 
-                            <motion.div className={styles.featureItem} variants={itemVariants} key={feature.id || index}>
+                            <div className={`${styles.featureItem} transition-[opacity,transform] duration-500 motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none ${featuresVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'}`} key={feature.id || index}>
                                 <div className={styles.icon} >
-                                    {feature.icon.url && (
+                                    {feature.icon?.url && (
                                         <Image
-                                            src={`${PAYLOAD_URL}${feature.icon?.url}` || `${PAYLOAD_URL}${textGroup?.arraySection?.[0]?.features?.icon?.url}`}
-                                            alt={feature.icon.alt}
-                                            width={feature.icon.width}
-                                            height={feature.icon.height}
+                                            src={`${PAYLOAD_URL}${feature.icon.url}`}
+                                            alt={feature.icon.alt || ''}
+                                            width={feature.icon.width || 60}
+                                            height={feature.icon.height || 60}
                                             onError={(e) => {
                                                 console.error("Failed loading Service Image ", e.message)
                                             }}
@@ -118,10 +111,11 @@ const Services247 = ({ data }) => {
                                     </p>
                                 </div>
 
-                            </motion.div>
+                            </div>
                         ))}
 
-                    </motion.div>
+                    </div>
+                    <Link href="/services" className={styles.viewAll}>View All</Link>
                 </div>
                 <div className={styles.rightContent}>
                     <div className={styles.layoutEffectContainer}>

@@ -1,15 +1,37 @@
 'use client';
-import React from 'react';
-import Image from 'next/image';
+import React, { useRef } from 'react';
+import Image from '../SiteImage';
 
-import { motion } from 'framer-motion';
-import styles from './AboutUs.module.css';
+import { useInView } from 'framer-motion';
 import aboutImg from "../../assets/AboutImage.png";
+
+const styles = {
+    section: 'relative w-full overflow-hidden px-16 py-[60px] max-[768px]:px-6 max-[768px]:py-10 max-[425px]:px-0',
+    container: 'relative z-10 mx-auto flex max-w-[1600px] items-center justify-center px-6 max-[1600px]:max-w-[1440px] max-[1440px]:max-w-[1120px] max-[1024px]:max-w-[960px] max-[1024px]:px-10 max-[425px]:px-6 max-[320px]:px-4',
+    contentWrapper: 'flex flex-row items-center gap-[140px] max-[1600px]:max-w-[1220px] max-[1600px]:gap-[100px] max-[1440px]:w-[1100px] max-[1440px]:gap-[60px] max-[1280px]:gap-10 max-[1024px]:gap-[30px] max-[768px]:flex-col max-[768px]:gap-[50px] max-[425px]:gap-10 max-[375px]:gap-[30px]',
+    textContent: 'flex max-w-[887px] flex-1 flex-col items-start gap-6 max-[1600px]:max-w-[680px] max-[1600px]:gap-8 max-[1440px]:w-[680px] max-[1024px]:w-[360px] max-[1024px]:gap-4 max-[768px]:w-[350px] max-[768px]:items-center max-[768px]:text-center max-[425px]:w-full max-[425px]:max-w-full max-[425px]:px-5',
+    imageWrapper: 'relative z-[1] flex h-[593px] w-[460px] shrink-0 items-center justify-center max-[1280px]:h-[520px] max-[1280px]:w-[400px] max-[1024px]:h-[450px] max-[1024px]:w-[350px] max-[425px]:h-[380px] max-[425px]:w-[300px] max-[375px]:h-[350px] max-[375px]:w-[280px] max-[320px]:h-[320px] max-[320px]:w-[250px]',
+    rect1: 'absolute top-0 right-0 -z-10 h-[287px] w-[267px] rounded-tr-[18px] bg-[#fbedee] max-[1600px]:top-[15px] max-[1600px]:right-[15px] max-[1440px]:h-[257px] max-[1440px]:w-[257px] max-[1280px]:top-[10px] max-[1280px]:right-[10px] max-[1024px]:top-5 max-[1024px]:right-3 max-[1024px]:h-[220px] max-[1024px]:w-[180px] max-[425px]:h-[190px] max-[425px]:w-[170px] max-[320px]:h-[160px] max-[320px]:w-[140px]',
+    rect2: 'absolute bottom-0 left-0 -z-10 h-[287px] w-[267px] rounded-bl-[18px] bg-[#e6f0fd] max-[1600px]:bottom-[15px] max-[1600px]:left-[15px] max-[1440px]:h-[257px] max-[1440px]:w-[257px] max-[1280px]:bottom-[10px] max-[1280px]:left-[10px] max-[1024px]:bottom-5 max-[1024px]:left-3 max-[1024px]:h-[220px] max-[1024px]:w-[180px] max-[425px]:h-[190px] max-[425px]:w-[170px] max-[320px]:h-[160px] max-[320px]:w-[140px]',
+    image: 'z-[2] h-[555px] w-[432px] bg-[#f8f9fa] object-cover max-[1600px]:h-[520px] max-[1600px]:w-[400px] max-[1280px]:h-[485px] max-[1280px]:w-[375px] max-[1024px]:h-[380px] max-[1024px]:w-[300px] max-[425px]:h-[355px] max-[425px]:w-[280px] max-[375px]:h-[325px] max-[375px]:w-[260px] max-[320px]:h-[295px] max-[320px]:w-[230px]',
+    accentTitle: 'font-bold text-black',
+    badgeWrapper: 'flex h-[34px] w-[200.05px] items-center gap-1 max-[768px]:w-[30%]',
+    badge: 'shrink-0 font-[family-name:sans-serif] text-[16px] font-semibold leading-[26px] tracking-[.24px] text-[#d0474f] [&_svg]:aspect-[44/15] [&_svg]:h-[15px] [&_svg]:w-11',
+    titleContainer: 'flex flex-col max-[768px]:w-[30%] max-[768px]:items-center',
+    title: 'text-[48px] font-semibold leading-[1.3] tracking-[.72px] text-black max-[1600px]:text-[35px] max-[1440px]:w-[560px] max-[1440px]:text-[32px] max-[1280px]:text-[36px] max-[1024px]:w-[430px] max-[1024px]:text-[24px] max-[768px]:w-[320px] max-[425px]:text-[28px] max-[375px]:text-[26px] max-[320px]:w-[200%] max-[320px]:text-[24px]',
+    desc: 'max-w-[861px] text-[16px] font-normal leading-[26px] tracking-[.24px] text-[#141414] max-[1600px]:w-[640px] max-[1600px]:text-[14px] max-[1600px]:leading-[1.6] max-[1440px]:w-[560px] max-[1024px]:w-[400px] max-[1024px]:text-[10px] max-[1024px]:leading-[18px] max-[768px]:w-[320px] max-[768px]:text-center max-[425px]:w-full max-[425px]:text-[14px] max-[425px]:leading-[1.5] max-[375px]:text-[13px]',
+    checkbox: 'flex w-[586px] flex-wrap content-start items-start gap-x-[111px] gap-y-[38px] max-[1600px]:w-full max-[1024px]:gap-x-[60px] max-[1024px]:gap-y-[10px] max-[768px]:flex-row max-[768px]:items-center max-[768px]:justify-center max-[768px]:gap-5 max-[425px]:w-full max-[425px]:gap-3 max-[320px]:gap-[10px]',
+    box: 'flex w-[200.75px] shrink-0 items-center gap-3 max-[1024px]:w-[120px] max-[425px]:w-full max-[425px]:max-w-[240px] max-[425px]:justify-start',
+    tickBox: 'flex aspect-square h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e6f0fd] max-[1024px]:h-7 max-[1024px]:w-7',
+    checkDesc: 'text-[16px] font-normal leading-[26px] tracking-[.24px] text-black max-[1024px]:text-[12px] max-[320px]:text-[14px]',
+};
 
 // Mock avatar images (can be replaced with real assets if available)
 
 
 const AboutUs = ({ data }) => {
+    const contentRef = useRef(null);
+    const contentVisible = useInView(contentRef, { once: true });
     if (data) {
         console.log('About data from Payload:', data);
     }
@@ -75,13 +97,7 @@ const AboutUs = ({ data }) => {
 
 
 
-                    <motion.div
-                        initial={{ opacity: 0, x: 50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8 }}
-                        viewport={{ once: true }}
-                        className={styles.textContent}
-                    >
+                    <div ref={contentRef} className={`${styles.textContent} transition-[opacity,transform] duration-[800ms] motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none ${contentVisible ? 'translate-x-0 opacity-100' : 'translate-x-[50px] opacity-0'}`}>
                         <div className={styles.badgeWrapper}>
                             <span className={styles.badge}>{textCol?.badgeText}
                                 <svg xmlns="http://www.w3.org/2000/svg" width="45" height="16" viewBox="0 0 45 16" fill="none">
@@ -137,7 +153,7 @@ const AboutUs = ({ data }) => {
                                 );
                             })}
                         </div>
-                    </motion.div>
+                    </div>
 
                 </div>
             </div>

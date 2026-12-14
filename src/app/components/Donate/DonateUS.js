@@ -1,6 +1,6 @@
 // 'use client';
 // import React, { useState } from 'react';
-// import Image from 'next/image';
+// import Image from '../SiteImage';
 // import { Copy, Check, Heart, Shield, Users, ArrowRight } from 'lucide-react';
 // import { motion } from 'framer-motion';
 // import styles from './DonateUS.module.css';
@@ -52,7 +52,6 @@
 //                         src={herobgImage}
 //                         alt="Hospital Background"
 //                         fill
-//                         style={{ objectFit: 'cover' }}
 //                         priority
 //                     />
 //                     <div className={styles.heroOverlay}></div>

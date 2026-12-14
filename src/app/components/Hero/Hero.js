@@ -1,19 +1,15 @@
 'use client';
 
-import Link from 'next/link';
-import styles from './Hero.module.css';
-import Image from 'next/image';
+import styles from './heroStyles';
+import Image from '../SiteImage';
 import herobgImage from "../../assets/HeroImageORg.png";
-import { motion } from 'framer-motion';
 import BookingControls from './BookingControls';
 
 const Hero = ({ data }) => {
     // data is the Payload hero group field: { type, richText, media, links }
     // The visual layout below is custom-designed and hardcoded.
     // Payload data can be used to override specific fields in the future.
-    if (data) console.log('Hero data from Payload:', data);
     const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
-    console.log(PAYLOAD_URL);
 
     const renderContent = (content) => {
         if (!content) return null;
@@ -29,14 +25,7 @@ const Hero = ({ data }) => {
         <section className={styles.heroSection}>
             <div className={styles.heroFrame}>
                 <div className={styles.heroImage} >
-                    <motion.div
-                        className={styles.imageWrapper}
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.8 }}
-
-
-                    >
+                    <div className={`${styles.imageWrapper} motion-safe:animate-[heroImageIn_.8s_ease_both]`}>
                         <Image
                             src={data?.media ? `${PAYLOAD_URL}${data.media.url}` : herobgImage}
                             alt={data?.media?.alt || 'Hero Image'}
@@ -53,30 +42,16 @@ const Hero = ({ data }) => {
                         />
                         <div className={styles.overlay}></div>
 
-                    </motion.div>
+                    </div>
                     <div className={styles.heroContent}>
-                        <motion.h1
-                            className={styles.headline}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.3 }}
-                        >
+                        <h1 className={`${styles.headline} motion-safe:animate-[heroTextIn_.6s_ease_.3s_both]`}>
                             {renderContent(data?.richText) || (
                                 <>
                                     Health Solutions
                                     in every Stage of Life
                                 </>
                             )}
-                        </motion.h1>
-                        {/* <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.5 }}
-                        >
-                            <Link href="/login" className={styles.ctaButton}>
-                                Make an Appointment
-                            </Link>
-                        </motion.div> */}
+                        </h1>
                     </div>
                     <span role="img" aria-label="WhatsApp" className="absolute z-[5] right-[48px] bottom-[60px] flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#20ad15] max-[768px]:right-[20px] max-[768px]:bottom-[40px] max-[768px]:h-[52px] max-[768px]:w-[52px]">
                         <svg aria-hidden="true" viewBox="0 0 24 24" fill="#fff" className="h-[68%] w-[68%]">

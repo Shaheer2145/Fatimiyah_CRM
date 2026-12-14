@@ -1,7 +1,6 @@
 'use client'
 // Original code commented out to resolve build errors
 import { useState } from "react";
-import styles from "../OnlineLabReport/lab.module.css";
 
 
 const Lab = ({ labData }) => {
@@ -71,21 +70,21 @@ const Lab = ({ labData }) => {
     }
     return (
         <>
-            <section className={styles.labPage}>
-                <div className={styles.labPageOverlay} style={{ backgroundImage: `url(${bgImage})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}></div>
-                <div className={styles.mainTitle}>
-                    <h1 className={styles.labmainTitleText}>{heroTitle}</h1>
+            <section className="flex min-h-[70vh] flex-col items-center justify-center bg-[#f5f5f5] font-[Arial,Helvetica,sans-serif]">
+                <div className="relative top-0 left-0 z-[1] h-[300px] w-full">{bgImage && <img className="absolute inset-0 h-full w-full object-cover" src={bgImage} alt="" />}</div>
+                <div className="absolute top-[32%] left-1/2 z-[2] -translate-x-1/2 -translate-y-1/2 text-white">
+                    <h1 className="text-center font-[family-name:var(--font-poppins)] text-[80px]">{heroTitle}</h1>
                 </div>
-                <div className={styles.labPageBox} >
-                    <div className={styles.content}>
-                        <h1>{heroTitle}</h1>
-                        <p>{introText}</p>
+                <div className="w-full max-w-[420px] py-[5%] text-center" >
+                    <div>
+                        <h1 className="text-[30px] font-medium text-[#222]">{heroTitle}</h1>
+                        <p className="mb-[30px] text-[14px] text-[#555]">{introText}</p>
                     </div>
-                    <div className={styles.labForm}>
-                        <form className={styles.labFormfields} onSubmit={handleSubmitBtn}>
+                    <div className="mb-5">
+                        <form className="flex flex-col gap-4" onSubmit={handleSubmitBtn}>
 
                             {formConfig?.fields?.map((field) => (
-                                <div key={field.id} className={styles.inputWrapper}> {/* Use a div instead of label */}
+                                <div key={field.id}> {/* Use a div instead of label */}
                                     {/* <label htmlFor={field.blockName}>{field.label}</label> */}
                                     <input
                                         id={field.blockName}
@@ -94,22 +93,22 @@ const Lab = ({ labData }) => {
                                         name={field.blockName}
                                         onChange={handleChange}
                                         value={labForm[field.blockName] || ""}
-                                        className={styles.inputField} // Ensure this matches your CSS
+                                        className="h-[34px] w-full rounded border border-[#ccc] px-3 py-[6px] text-[14px] leading-[1.42857143px] outline-none transition-colors duration-200 focus:border-[#2f74c0]"
                                     />
                                 </div>
                             ))}
 
                             <button
-                                className={styles.submitBtn}
+                                className="w-full cursor-pointer rounded-md border-0 bg-[#337ab7] px-4 py-5 text-[18px] font-medium leading-[1.33333px] text-white transition-colors duration-200 hover:bg-[#255f9d]"
                                 type="submit"
                             >
                                 {formConfig?.submitButtonLabel || "Sign In"}
                             </button>
-                            {error && <p style={{ color: 'red', marginTop: '1rem' }}>{error}</p>}
+                            {error && <p className="mt-4 text-[#ff0000]">{error}</p>}
                         </form>
                     </div>
-                    <div className={styles.labBtn}>
-                        <p>Copy Right 2024 | <a href="">Terms of Use</a>   </p>
+                    <div className="mt-[10px]">
+                        <p className="mt-4 text-[13px] text-[#777]">Copy Right 2024 | <a className="text-[#2f74c0] no-underline hover:underline" href="">Terms of Use</a>   </p>
                     </div>
                 </div>
             </section>
@@ -118,5 +117,6 @@ const Lab = ({ labData }) => {
 }
 
 export default Lab;
+
 
 

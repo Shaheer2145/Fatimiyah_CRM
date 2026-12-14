@@ -1,13 +1,37 @@
 'use client';
 import Link from 'next/link';
-import Image from 'next/image';
-import styles from './NewsRoom.module.css';
+import { useRef } from 'react';
+import { useInView } from 'framer-motion';
 
-import { motion } from 'framer-motion';
+const styles = {
+    newsSection: 'mx-auto w-full rounded-[24px] bg-white px-16 py-20 max-[768px]:px-6 max-[768px]:py-[60px] max-[425px]:px-4 max-[425px]:py-10',
+    newsWrapper: 'mx-auto w-full max-w-[1792px] rounded-[24px] bg-[#f2ecec] p-[60px] max-[1440px]:p-12 max-[768px]:p-8 max-[425px]:p-6',
+    headerRow: 'mb-12 flex flex-col items-start gap-2 max-[768px]:items-center max-[768px]:text-center',
+    subHead: 'flex items-center text-[18px] font-semibold leading-[1.4] text-[#d0474f] max-[768px]:text-[16px]',
+    sectionTitle: 'text-[56px] font-semibold leading-[1.1] text-black max-[1600px]:text-[48px] max-[1440px]:text-[42px] max-[768px]:text-[36px] max-[425px]:text-[30px] max-[375px]:text-[26px] max-[320px]:text-[24px]',
+    contentGrid: 'flex items-start justify-between gap-10 max-[1024px]:flex-col max-[1024px]:gap-[60px]',
+    featuredArticle: 'flex w-full flex-[1.2] flex-col items-start gap-6 max-[1024px]:max-w-full',
+    featuredImagePlaceholder: 'relative aspect-[667/500] h-[500px] w-full overflow-hidden rounded-[16px] bg-cover bg-center bg-no-repeat shadow-[0_10px_30px_rgba(0,0,0,.05)] max-[1024px]:h-[450px] max-[768px]:h-[350px] max-[425px]:h-[240px] max-[375px]:h-[200px] max-[320px]:h-[180px]',
+    featuredContent: 'flex w-full flex-col gap-3',
+    featuredTitle: 'text-[28px] font-semibold leading-[1.3] tracking-[-.01em] text-black max-[425px]:text-[22px]',
+    excerpt: 'w-full max-w-[724px] text-[16px] font-normal leading-[1.6] text-[#444] max-[425px]:text-[15px]',
+    readMore: 'flex items-center gap-2 text-[16px] font-semibold leading-[1.6] text-[#d0474f] transition-[gap] duration-300 hover:gap-3 max-[1024px]:text-[12px]',
+    newsList: 'flex w-full flex-1 flex-col gap-8 max-[1024px]:grid max-[1024px]:grid-cols-2 max-[1024px]:gap-6 max-[850px]:grid-cols-1',
+    newsItem: 'flex items-start gap-5 rounded-[16px] bg-transparent p-4 transition-[background,transform,opacity] duration-300 hover:scale-[1.02] hover:bg-white/50 max-[1024px]:flex-col max-[1024px]:p-0 max-[850px]:flex-row max-[850px]:items-center max-[768px]:gap-4 max-[425px]:flex-col max-[425px]:items-start max-[425px]:gap-3 motion-reduce:transition-none',
+    thumbnail: 'relative h-[200px] w-[280px] shrink-0 overflow-hidden rounded-xl bg-cover bg-center bg-no-repeat shadow-[0_4px_12px_rgba(0,0,0,.05)] max-[1440px]:h-[130px] max-[1440px]:w-[180px] max-[1024px]:h-[200px] max-[1024px]:w-full max-[850px]:h-[130px] max-[850px]:w-[180px] max-[768px]:h-[100px] max-[768px]:w-[140px] max-[425px]:h-[180px] max-[425px]:w-full max-[375px]:h-[160px] max-[320px]:h-[140px]',
+    coverImage: 'absolute inset-0 h-full w-full object-cover',
+    itemContent: 'flex w-full flex-col gap-2 max-[1024px]:gap-[6px] max-[768px]:gap-0.5',
+    readtime: 'flex items-center justify-between gap-3',
+    itemTitle: 'text-[24px] font-semibold leading-[1.3] text-black max-[1024px]:text-[18px] max-[768px]:text-[16px] max-[425px]:text-[17px]',
+    itemDate: 'whitespace-nowrap text-[14px] font-normal text-[#8b8b8b] max-[1024px]:text-[12px]',
+    itemExcerpt: 'line-clamp-2 text-[16px] font-normal leading-[1.5] text-[#141414] max-[1024px]:text-[12px] max-[320px]:line-clamp-3',
+};
 
 
 
 const NewsRoom = ({ data }) => {
+    const newsRef = useRef(null);
+    const newsVisible = useInView(newsRef, { once: true });
     if (data) {
         console.log("News Room has got the connection", data);
     } else {
@@ -73,7 +97,7 @@ const NewsRoom = ({ data }) => {
             })
     }
     return (
-        <section className={`section-padding ${styles.newsSection}`}>
+        <section className={styles.newsSection}>
             <div className={styles.newsWrapper}>
                 <div className={styles.headerRow}>
                     <p className={styles.subHead}>{renderContent(introContent, 'paragraph')}
@@ -85,25 +109,13 @@ const NewsRoom = ({ data }) => {
                     <h2 className={styles.sectionTitle}>{renderContent(introContent, 'heading')}</h2>
                 </div>
 
-                <div className={styles.contentGrid}>
+                <div ref={newsRef} className={styles.contentGrid}>
                     {/* Featured Article (Left) */}
                     {mainNews && (
-                        <motion.div
-                            className={styles.featuredArticle}
-                            initial={{ opacity: 0, x: -50 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.6 }}
-                            viewport={{ once: true }}
-                        >
+                        <div className={`${styles.featuredArticle} transition-[opacity,transform] duration-[600ms] motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none ${newsVisible ? 'translate-x-0 opacity-100' : '-translate-x-[50px] opacity-0'}`}>
 
-                            <div
-                                className={styles.featuredImagePlaceholder}
-                                style={{
-                                    backgroundImage: mainNews.value.icon?.url
-                                        ? `url(${PAYLOAD_URL}${mainNews.value.icon.url})`
-                                        : `url(${PAYLOAD_URL}${mainNews.value.image?.url})`
-                                }}
-                            >
+                            <div className={styles.featuredImagePlaceholder}>
+                                {(mainNews.value.icon?.url || mainNews.value.image?.url) && <img className={styles.coverImage} src={`${PAYLOAD_URL}${mainNews.value.icon?.url || mainNews.value.image?.url}`} alt="" />}
                             </div>
                             <div className={styles.featuredContent}>
                                 <h3 className={styles.featuredTitle}>{mainNews.value.title}</h3>
@@ -113,7 +125,7 @@ const NewsRoom = ({ data }) => {
                                 <Link href="/" className={styles.readMore}>{mainNews.value.readtime || "Read More.."}</Link>
                             </div>
 
-                        </motion.div>
+                        </div>
                     )}
 
                     {/* News List (Right) */}
@@ -121,23 +133,12 @@ const NewsRoom = ({ data }) => {
                         {sideNews.map((item, index) => {
                             const imageUrl = item.value.icon?.url || item.value.image?.url;
                             return (
-                                < motion.div
+                                <div
                                     key={item}
-                                    className={styles.newsItem}
-                                    initial={{ opacity: 0, x: 50 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                                    viewport={{ once: true }}
-                                    whileHover={{ scale: 1.02 }}
+                                    className={`${styles.newsItem} motion-reduce:transform-none motion-reduce:opacity-100 ${newsVisible ? 'translate-x-0 opacity-100' : 'translate-x-[50px] opacity-0'}`}
                                 >
-                                    <div
-                                        className={styles.thumbnail}
-                                        style={{
-                                            backgroundImage: imageUrl ? `url(${PAYLOAD_URL}${imageUrl})` : 'none',
-                                            backgroundSize: 'cover',
-                                            backgroundPosition: 'center'
-                                        }}
-                                    >
+                                    <div className={styles.thumbnail}>
+                                        {imageUrl && <img className={styles.coverImage} src={`${PAYLOAD_URL}${imageUrl}`} alt="" />}
                                     </div>
                                     <div className={styles.itemContent}>
                                         <div className={styles.readtime}>
@@ -150,7 +151,7 @@ const NewsRoom = ({ data }) => {
                                         <Link href={`/`} className={styles.readMore}>{item.value.excerpt || "Read More..."}</Link>
 
                                     </div>
-                                </motion.div>
+                                </div>
                             )
                         })}
                     </div>

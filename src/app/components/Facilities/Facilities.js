@@ -2,7 +2,7 @@
 
 // import React from 'react';
 // import { motion } from 'framer-motion';
-// import Image from 'next/image';
+// import Image from '../SiteImage';
 // import styles from './Facilities.module.css';
 
 // // Placeholder or existing assets
@@ -61,7 +61,6 @@
 //             initial={{ opacity: 0, scale: 0.95 }}
 //             animate={{ opacity: 1, scale: 1 }}
 //             transition={{ duration: 0.8 }}
-//             style={{ backgroundImage: `url(${facilityHeroBg.src})` }}
 //           >
 //             <div className={styles.heroOverlay}></div>
 //             <div className={styles.heroContent}>
@@ -171,9 +170,33 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import Image from 'next/image';
-import styles from './Facilities.module.css';
+import Image from '../SiteImage';
+
+const styles = {
+  heroSection: 'relative mx-auto flex h-[752px] justify-center bg-white px-16 max-[1024px]:h-[600px] max-[768px]:h-[500px] max-[768px]:px-6',
+  heroFrame: 'relative mx-auto box-border flex h-[752px] w-full max-w-[1792px] justify-start overflow-hidden rounded-[24px] max-[1024px]:h-[600px]',
+  heroImageWrapper: 'relative h-full w-full bg-cover bg-center bg-no-repeat',
+  heroBackgroundImage: 'absolute inset-0 h-full w-full object-cover',
+  heroOverlay: 'absolute top-0 left-0 z-[1] h-full w-full bg-[linear-gradient(90deg,rgba(0,11,71,.8)_0%,rgba(0,0,0,0)_62.89%)]',
+  heroContent: 'absolute bottom-[268px] left-[154px] z-10 flex max-w-[867px] flex-col text-white max-[1440px]:left-[100px] max-[768px]:bottom-[150px] max-[768px]:left-10',
+  headline: 'mb-5 font-[family-name:var(--font-inter)] text-[80px] font-extrabold leading-[81px] tracking-[-3.2px] max-[1440px]:text-[64px] max-[1440px]:leading-[1.1] max-[1024px]:text-[48px] max-[768px]:text-[36px]',
+  subHeadline: 'text-[24px] font-normal leading-[1.4] text-[#e6f0fd]',
+  gridSection: 'w-full bg-white px-16 py-[100px] max-[768px]:px-6 max-[768px]:py-[60px]',
+  gridContainer: 'mx-auto max-w-[1792px] rounded-[48px] bg-[#e6f0fd] px-[100px] py-20 max-[1440px]:p-[60px]',
+  header: 'mb-[60px]',
+  subTitle: 'mb-4 flex items-center gap-3 text-[16px] font-semibold text-[#d0474f]',
+  title: 'text-[48px] font-semibold text-black',
+  grid: 'grid grid-cols-3 gap-8 max-[1024px]:grid-cols-2 max-[768px]:grid-cols-1',
+  card: 'flex flex-col gap-6 rounded-xl bg-white px-8 py-10 transition-all duration-[400ms] hover:-translate-y-[10px] hover:shadow-[0_20px_40px_rgba(0,0,0,.05)] motion-reduce:transform-none motion-reduce:transition-none',
+  iconWrapper: 'flex h-14 w-14 items-center justify-center',
+  cardTitle: 'text-[22px] font-bold text-[#000b47]',
+  cardDesc: 'text-[20px] font-normal leading-[1.6] text-[#666]',
+  comfortSection: 'bg-white px-16 py-[100px] max-[768px]:px-6 max-[768px]:py-[60px]',
+  comfortContainer: 'mx-auto flex max-w-[1792px] items-center gap-[100px] px-16 py-12 max-[1440px]:gap-[60px] max-[1024px]:flex-col max-[1024px]:text-center',
+  comfortLeft: 'flex flex-1 flex-col gap-10 max-[1024px]:items-center',
+  comfortRight: 'relative flex flex-1 justify-center',
+  comfortBadge: 'mb-3 inline-flex items-center rounded-full bg-[#ffe9ea] px-4 py-2 text-[14px] font-semibold text-[#d0474f] max-[768px]:justify-center',
+};
 
 const Facilities = ({ data }) => {
   // 1. Extract blocks from layout
@@ -204,13 +227,14 @@ const Facilities = ({ data }) => {
       {/* --- Hero Section --- */}
       <section className={styles.heroSection}>
         <div className={styles.heroFrame}>
-          <motion.div className={styles.heroImageWrapper} style={{ backgroundImage: `url(${PAYLOAD_URL}${data?.hero?.media?.url})` }}>
+          <div className={styles.heroImageWrapper}>
+            {data?.hero?.media?.url && <img className={styles.heroBackgroundImage} src={`${PAYLOAD_URL}${data.hero.media.url}`} alt="" />}
             <div className={styles.heroOverlay}></div>
             <div className={styles.heroContent}>
               <h1 className={styles.headline}>{data?.hero?.richText?.root?.children[1]?.children[0]?.text}</h1>
               <p className={styles.subHeadline}>{data?.hero?.richText?.root?.children[0]?.children[0]?.text}</p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -224,7 +248,7 @@ const Facilities = ({ data }) => {
 
           <div className={styles.grid}>
             {clinicBlock?.selectedDocs?.map((doc, index) => (
-              <motion.div key={index} className={styles.card}>
+              <div key={index} className={styles.card}>
                 <div className={styles.iconWrapper}>
                   <Image
                     src={`${PAYLOAD_URL}${doc?.value?.icon?.url}`}
@@ -235,7 +259,7 @@ const Facilities = ({ data }) => {
                 </div>
                 <h3 className={styles.cardTitle}>{doc?.value?.title}</h3>
                 <p className={styles.cardDesc}>{doc?.value?.description}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

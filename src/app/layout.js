@@ -14,7 +14,7 @@ export default async function RootLayout({ children }) {
     const footerData = await getGlobals('footer');
 
     return (
-        <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
+        <html lang="en" className={`${inter.variable} ${poppins.variable} overflow-x-clip`}>
             <body>
                 <Header headerData={headerData} />
                 {children}

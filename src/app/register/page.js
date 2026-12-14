@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 // Original code commented out to resolve build errors
 /*
 import { useState } from 'react';
@@ -73,7 +74,7 @@ export default function RegisterPage() {
                     <p className={styles.subtitle}>Enter your details to register.</p>
                 </div>
 
-                {error && <div className={styles.errorMsg} style={{ color: 'red', marginBottom: '1rem' }}>{error}</div>}
+                {error && <div className={styles.errorMsg}>{error}</div>}
 
                 <form onSubmit={handleSubmit}>
                     <div className={styles.inputGroup}>
@@ -145,10 +146,10 @@ export default function RegisterPage() {
 
 export default function RegisterPage() {
     return (
-        <div style={{ padding: '40px', textAlign: 'center' }}>
+        <div className="p-10 text-center">
             <h1>Register Page</h1>
             <p>This page is temporarily disabled to resolve build errors.</p>
-            <a href="/" style={{ color: '#2ecc71', textDecoration: 'underline' }}>Back to Home</a>
+            <Link href="/" className="text-[#2ecc71] underline">Back to Home</Link>
         </div>
     );
 }

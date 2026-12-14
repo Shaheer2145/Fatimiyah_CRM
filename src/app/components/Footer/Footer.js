@@ -1,10 +1,23 @@
 'use client';
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import styles from './Footer.module.css';
-import Image from 'next/image';
+import Image from '../SiteImage';
 
+const styles = {
+    footer: 'flex w-full flex-col items-center gap-10 border-t border-white/10 bg-[#174c63] max-[768px]:pb-0',
+    container: 'mx-auto flex w-full max-w-[1600px] items-start justify-between gap-12 pt-12 min-[1921px]:max-w-[1920px] min-[1921px]:gap-20 min-[1921px]:px-[100px] min-[1921px]:pt-20 max-[1600px]:max-w-[1440px] max-[1600px]:gap-10 max-[1600px]:px-12 max-[1600px]:pt-[60px] max-[1600px]:pb-5 max-[1440px]:max-w-[1340px] max-[1280px]:gap-6 max-[1280px]:px-8 max-[1280px]:pt-[50px] max-[1280px]:pb-0 max-[1024px]:max-w-[780px] max-[1024px]:flex-wrap max-[1024px]:gap-10 max-[1024px]:pt-12 max-[768px]:flex-col max-[768px]:items-center max-[768px]:gap-10 max-[768px]:px-6 max-[768px]:pt-10 max-[768px]:text-center max-[375px]:px-4 max-[375px]:py-10',
+    info: 'max-w-[400px] flex-[1.5] min-[1921px]:max-w-[500px] max-[1024px]:max-w-full max-[1024px]:flex-[1_1_100%] max-[1024px]:text-center',
+    col: 'flex min-w-0 flex-1 flex-col max-[1024px]:flex-[1_1_30%] max-[768px]:w-full max-[768px]:items-center',
+    logo: 'mb-6 max-[1024px]:flex max-[1024px]:justify-center',
+    logoImg: 'aspect-[86/45] h-[90px] w-[172px] shrink-0',
+    brandText: 'mb-6 text-[16px] font-normal leading-normal tracking-[.24px] text-white min-[1921px]:text-[18px] max-[1440px]:text-[14px] max-[425px]:text-[13px] max-[320px]:text-[12px]',
+    socials: 'flex gap-4 max-[1024px]:justify-center [&_div]:inline-block [&_a]:flex [&_a]:h-9 [&_a]:w-9 [&_a]:items-center [&_a]:justify-center [&_a]:rounded-full [&_a]:bg-white [&_a]:text-white [&_a]:transition-all [&_a]:duration-300 [&_a:hover]:-translate-y-[3px] [&_a:hover]:text-[#174c63]',
+    colTitle: 'relative mb-6 text-[16px] font-semibold leading-[26px] text-white min-[1921px]:text-[20px] max-[1440px]:text-[18px] max-[425px]:text-[17px]',
+    links: 'flex list-none flex-col gap-[5px] p-0 [&_a]:inline-block [&_a]:text-[16px] [&_a]:font-normal [&_a]:leading-[30px] [&_a]:text-[#c8c8c8] [&_a]:no-underline [&_a]:transition-all [&_a]:duration-200 [&_a:hover]:translate-x-[5px] [&_a:hover]:text-white [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-[3px] [&_a:focus-visible]:outline-white [&_span]:inline-block [&_span]:text-[16px] [&_span]:leading-[30px] [&_span]:text-[#c8c8c8] min-[1921px]:[&_a]:text-[18px] min-[1921px]:[&_span]:text-[18px] max-[1440px]:[&_a]:text-[14px] max-[1440px]:[&_span]:text-[14px]',
+    contactInfo: 'flex w-full flex-col justify-center gap-[19px] [&_p]:m-0 [&_p]:flex [&_p]:w-auto [&_p]:items-start [&_p]:gap-3 [&_p]:text-[16px] [&_p]:leading-normal [&_p]:tracking-[.24px] [&_p]:text-white [&_svg]:shrink-0 min-[1921px]:[&_p]:text-[18px] max-[1440px]:text-[14px] max-[768px]:[&_p]:justify-center',
+    mapImg: 'h-auto w-[283px] max-w-full max-[1440px]:w-[193px]',
+    copyright: 'flex w-full items-center justify-center gap-[100px] bg-[#cc2b30] px-6 py-5 max-[1024px]:py-4 max-[768px]:px-4 max-[768px]:py-3 max-[320px]:px-2 max-[320px]:py-4 max-[320px]:text-[12px]',
+    copyrightContent: 'text-center text-[16px] font-light leading-[26px] text-white',
+};
 
 const Footer = ({ footerData }) => {
 
@@ -13,11 +26,19 @@ const Footer = ({ footerData }) => {
     const footerLogo = footerData?.logo?.url ? `${PAYLOAD_URL}${footerData?.logo?.url}` : null;
     const footerDesc = footerData?.description;
     const copyright = footerData?.copyright;
-    const quickLinksTitle = footerData?.columns?.[0]?.label;
-    const quickLinks = footerData?.columns?.[0]?.navItems?.map((item) => ({
-        label: item?.link?.label || 'Link',
-        href: item?.link?.reference?.value?.slug ? `/${item.link.reference.value.slug.replace(/^\/+/, '')}` : (item?.link?.url || '/')
-    }))
+    const footerLinks = [
+        { title: 'Quick Links', items: [
+            { label: 'About us', href: '/about' },
+            { label: 'Departments', href: '/departments' },
+            { label: 'Diagnostic Services', href: '/diagnostic-services' },
+            { label: '24/7 Services', href: '/services' },
+            { label: 'Welfare Programs' },
+        ] },
+        { title: 'Other Links', items: [
+            { label: 'Careers' },
+            { label: 'News & Events' },
+        ] },
+    ];
 
 
     const socials = footerData?.socialBlock?.map((item) => {
@@ -77,31 +98,18 @@ const Footer = ({ footerData }) => {
                     </div>
                 </div>
 
-                {/* Column 2: Quick Links */}
-                <div className={styles.col}>
-                    <h3 className={styles.colTitle}>{quickLinksTitle}</h3>
-                    <ul className={styles.links}>
-                        {quickLinks?.map((item,index ) => (
-                            <li key={index}>
-                                <Link href={item.href} >{item.label}
-                                </Link></li>
-                        ))}
-                    </ul>
-                </div>
-
-
-                <div className={styles.col}>
-                    <h3 className={styles.colTitle}>Areas we work in</h3>
-                    <ul className={styles.links}>
-                        <li><Link href="/">Dermatologist</Link></li>
-                        <li><Link href="/">ENT Specialist</Link></li>
-                        <li><Link href="/">Gynecologist</Link></li>
-                        <li><Link href="/">Urologist</Link></li>
-                        <li><Link href="/">Neurologist</Link></li>
-                        <li><Link href="/">Dentist</Link></li>
-                        <li><Link href="/">Child Specialist</Link></li>
-                    </ul>
-                </div>
+                {footerLinks.map((column) => (
+                    <nav className={styles.col} aria-label={column.title} key={column.title}>
+                        <h3 className={styles.colTitle}>{column.title}</h3>
+                        <ul className={styles.links}>
+                            {column.items.map((item) => (
+                                <li key={item.label}>
+                                    {item.href ? <Link href={item.href}>{item.label}</Link> : <span>{item.label}</span>}
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                ))}
 
                 <div className={styles.col}>
                     <ul className={styles.contactInfo}>

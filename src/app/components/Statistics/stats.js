@@ -1,9 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import Image from '../SiteImage';
 import { useInView, useReducedMotion } from 'framer-motion';
-import styles from './stats.module.css';
 
 function Counter({ value, visible, reducedMotion }) {
     const original = String(value ?? '');
@@ -40,16 +39,16 @@ export default function Stats({ data }) {
     if (!docs.length) return null;
 
     return (
-        <section ref={sectionRef} className={styles.statsSection} aria-label="Hospital statistics">
-            <div className={styles.statsWrapper}>
+        <section ref={sectionRef} className="w-full px-16 pt-[72px] pb-20 max-[1200px]:px-8 max-[1200px]:py-16 max-[768px]:px-6 max-[768px]:pt-12 max-[768px]:pb-14 max-[360px]:px-4" aria-label="Hospital statistics">
+            <div className="mx-auto grid w-full max-w-[1660px] grid-cols-4 gap-6 max-[768px]:grid-cols-2 max-[768px]:gap-x-4 max-[768px]:gap-y-10">
                 {docs.map((item, index) => {
                     const stat = item?.value || item;
                     const icon = stat.icon?.url ? `${baseUrl}${stat.icon.url}` : stat.icon;
                     return (
-                        <div key={stat.id || index} className={styles.statCard}>
-                            {icon && <div className={styles.iconBox}><Image src={icon} alt="" width={83} height={83} unoptimized /></div>}
-                            <p className={styles.statNumber}><Counter value={stat.value} visible={visible} reducedMotion={reducedMotion} /></p>
-                            <p className={styles.statLabel}>{stat.title || stat.name}</p>
+                        <div key={stat.id || index} className="flex min-w-0 flex-col items-center text-center">
+                            {icon && <div className="mb-6 flex h-[83px] w-[83px] items-center justify-center max-[768px]:mb-4 max-[768px]:h-16 max-[768px]:w-16"><Image className="h-full w-full object-contain" src={icon} alt="" width={83} height={83} unoptimized /></div>}
+                            <p className="mb-3 text-[47px] font-extrabold leading-[1.2] text-[#174c63] tabular-nums max-[1200px]:text-[36px] max-[768px]:mb-2 max-[768px]:text-[clamp(25px,5vw,32px)] max-[360px]:text-[24px]"><Counter value={stat.value} visible={visible} reducedMotion={reducedMotion} /></p>
+                            <p className="text-[17px] leading-[1.4] tracking-[1.2px] text-[#888] uppercase max-[1200px]:text-[14px] max-[768px]:text-[12px] max-[768px]:tracking-[.6px]">{stat.title || stat.name}</p>
                         </div>
                     );
                 })}

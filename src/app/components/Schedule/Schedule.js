@@ -1,14 +1,51 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import Image from 'next/image';
-import styles from './Schedule.module.css';
+import React, { useRef, useState } from 'react';
+import { useInView } from 'framer-motion';
+import Image from '../SiteImage';
+const styles = {
+    schedulePage: 'min-h-screen bg-[#f8fafc]',
+    container: 'mx-auto w-full max-w-[1440px] px-12 max-[1024px]:px-8',
+    heroSection: 'relative overflow-hidden bg-[#002147] pt-[120px] pb-[100px] text-white',
+    heroBg: 'absolute top-0 left-0 z-[1] h-full w-full opacity-40',
+    heroContent: 'relative z-[5] flex items-center justify-between gap-[60px] max-[1024px]:flex-col max-[1024px]:gap-10 max-[1024px]:text-center',
+    heroLeft: 'flex-[1.2] [&_h1]:mb-6 [&_h1]:font-[family-name:var(--font-inter)] [&_h1]:text-[64px] [&_h1]:font-extrabold [&_h1]:leading-[1.1] [&_h1]:tracking-[-2px] [&_p]:max-w-[600px] [&_p]:text-[18px] [&_p]:leading-[1.6] [&_p]:text-white/80 max-[1200px]:[&_h1]:text-[52px] max-[1024px]:[&_p]:mx-auto max-[768px]:[&_h1]:text-[36px]',
+    heroBadge: 'mb-6 inline-flex items-center rounded-full border border-[#d0474f33] bg-[#d0474f1a] px-4 py-2 text-[14px] font-semibold text-[#d0474f]',
+    heroRight: 'flex-[.8]',
+    appointmentCard: 'rounded-[24px] bg-white p-10 text-[#333] shadow-[0_25px_50px_-12px_rgba(0,0,0,.25)] max-[1024px]:mx-auto max-[1024px]:max-w-[500px]',
+    cardTitle: 'mb-2 text-[24px] font-bold text-[#002147]',
+    cardSubtitle: 'mb-6 text-[14px] text-[#666]',
+    formGrid: 'flex flex-col gap-4',
+    inputGroup: 'flex flex-col gap-2 [&_label]:text-[14px] [&_label]:font-semibold [&_label]:text-[#444]',
+    inputField: 'rounded-lg border border-[#e2e8f0] px-4 py-3 text-[15px] outline-none transition-all duration-200 focus:border-[#d0474f] focus:shadow-[0_0_0_3px_rgba(208,71,79,.1)]',
+    selectField: 'rounded-lg border border-[#e2e8f0] px-4 py-3 text-[15px] outline-none transition-all duration-200 focus:border-[#d0474f] focus:shadow-[0_0_0_3px_rgba(208,71,79,.1)]',
+    submitBtn: 'mt-[10px] cursor-pointer rounded-lg border-0 bg-[#d0474f] p-4 text-[16px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#b23a41] hover:shadow-[0_10px_15px_-3px_rgba(208,71,79,.3)]',
+    searchBarSection: 'relative z-10 -mt-[50px]',
+    searchBarWrapper: 'flex items-center gap-6 rounded-[16px] bg-white px-8 py-6 shadow-[0_10px_40px_rgba(0,0,0,.08)] max-[768px]:flex-col',
+    searchGroup: 'flex flex-1 items-center gap-3 rounded-lg border border-[#e2e8f0] bg-[#f1f5f9] px-4 py-1',
+    searchIcon: 'text-[#94a3b8]',
+    searchInput: 'w-full border-0 bg-transparent py-3 text-[16px] outline-none',
+    filterSelect: 'min-w-[250px] rounded-lg border border-[#e2e8f0] bg-[#f1f5f9] p-4 text-[16px] max-[768px]:w-full',
+    scheduleGridSection: 'py-20',
+    gridHeader: 'mb-[60px] text-center [&_h2]:mb-4 [&_h2]:text-[40px] [&_h2]:font-bold [&_h2]:text-[#002147] [&_p]:mx-auto [&_p]:max-w-[700px] [&_p]:text-[#666]',
+    doctorGrid: 'grid grid-cols-3 gap-8 max-[1200px]:grid-cols-2 max-[768px]:grid-cols-1',
+    doctorCard: 'flex flex-col rounded-[16px] border border-[#f1f5f9] bg-white p-8 transition-all duration-[400ms] hover:-translate-y-[10px] hover:shadow-[0_20px_40px_rgba(0,0,0,.05)]',
+    cardHeader: 'mb-5',
+    drName: 'mb-1 text-[20px] font-bold text-[#002147]',
+    drTitle: 'text-[14px] font-medium text-[#666]',
+    specialtyBadge: 'my-3 inline-block rounded border-l-[3px] border-[#d0474f] bg-[#0021470d] px-3 py-1 text-[12px] font-semibold text-[#002147]',
+    scheduleTable: 'my-5 w-full border-collapse [&_td]:py-2 [&_td]:text-[14px] [&_td]:text-[#444]',
+    dayCell: 'w-[40%] font-semibold text-[#666]',
+    timeCell: 'text-right font-medium text-[#002147]',
+    bookNowBtn: 'mt-auto rounded-lg bg-[#d0474f] p-3 text-center text-[15px] font-bold text-white no-underline transition-all duration-200 hover:scale-[1.02] hover:bg-[#b23a41]',
+};
 
 // Existing assets
 import herobgImage from "../../assets/HeroImageORg.png";
 
 const Schedule = ({ scheduleData, appointmentData, heroData }) => {
+    const gridRef = useRef(null);
+    const gridVisible = useInView(gridRef, { once: true, margin: '-100px' });
     if (scheduleData) {
         console.log("schedule data has been connected", scheduleData);
     }
@@ -66,18 +103,6 @@ const Schedule = ({ scheduleData, appointmentData, heroData }) => {
 
 
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: { staggerChildren: 0.1 }
-        }
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0 }
-    };
 
     return (
         <div className={styles.schedulePage}>
@@ -95,36 +120,18 @@ const Schedule = ({ scheduleData, appointmentData, heroData }) => {
                 <div className={styles.container}>
                     <div className={styles.heroContent}>
                         <div className={styles.heroLeft}>
-                            <motion.span
-                                className={styles.heroBadge}
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.5 }}
-                            >
+                            <span className={`${styles.heroBadge} motion-safe:animate-[scheduleBadgeIn_.5s_ease_both]`}>
                                 {heroNodes[0]?.children[0]?.text}
-                            </motion.span>
-                            <motion.h1
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.6, delay: 0.2 }}
-                            >
+                            </span>
+                            <h1 className="motion-safe:animate-[heroTextIn_.6s_ease_.2s_both]">
                                 {heroNodes[1]?.children[0]?.text}
-                            </motion.h1>
-                            <motion.p
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.6, delay: 0.4 }}
-                            >
+                            </h1>
+                            <p className="motion-safe:animate-[heroTextIn_.6s_ease_.4s_both]">
                                 {heroNodes[2]?.children[0]?.text}
-                            </motion.p>
+                            </p>
                         </div>
 
-                        <motion.div
-                            className={styles.heroRight}
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.6, delay: 0.5 }}
-                        >
+                        <div className={`${styles.heroRight} motion-safe:animate-[heroImageIn_.6s_ease_.5s_both]`}>
 
                             <div className={styles.appointmentCard}>
                                 <h2 className={styles.cardTitle}>{appointmentTitle}</h2>
@@ -196,7 +203,7 @@ const Schedule = ({ scheduleData, appointmentData, heroData }) => {
 
                             </div>
 
-                        </motion.div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -239,15 +246,9 @@ const Schedule = ({ scheduleData, appointmentData, heroData }) => {
                         <p>{subHead}</p>
                     </div>
 
-                    <motion.div
-                        className={styles.doctorGrid}
-                        variants={containerVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, margin: "-100px" }}
-                    >
+                    <div ref={gridRef} className={styles.doctorGrid}>
                         {scheduleCards.map((card) => (
-                            <motion.div key={card.id} className={styles.doctorCard} variants={itemVariants}>
+                            <div key={card.id} className={`${styles.doctorCard} ${gridVisible ? 'opacity-100' : 'opacity-0'} motion-reduce:opacity-100`}>
                                 <div className={styles.cardHeader}>
                                     <h3 className={styles.drName}>{card.name}</h3>
                                     <span className={styles.drTitle}>{card.title}</span>
@@ -271,7 +272,7 @@ const Schedule = ({ scheduleData, appointmentData, heroData }) => {
                                 }}>
                                     Book Consultation
                                 </a>
-                            </motion.div>
+                            </div>
                         ))}
 
                         {filteredDoctors.length === 0 && (
@@ -279,7 +280,7 @@ const Schedule = ({ scheduleData, appointmentData, heroData }) => {
                                 <p>No doctors found matching your search criteria.</p>
                             </div>
                         )}
-                    </motion.div>
+                    </div>
                 </div>
             </section>
         </div>
