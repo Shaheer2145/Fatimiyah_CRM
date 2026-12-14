@@ -1,0 +1,26 @@
+import Image from '../SiteImage';
+import Link from 'next/link';
+import HeartbeatIcon from '../HeartbeatIcon';
+
+export default function AboutEditorialSection({ eyebrow, title, paragraphs, image, imageAlt, action, children }) {
+    return (
+        <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-24">
+            <div className="mx-auto max-w-[1792px]">
+                <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(320px,.9fr)] lg:gap-12">
+                    <div>
+                        <p className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#d0474f] sm:text-base">{eyebrow}<HeartbeatIcon className="h-3 w-8 shrink-0" /></p>
+                        <h2 className="mb-5 text-3xl font-semibold leading-tight text-[#2b2b2b] sm:text-4xl">{title}</h2>
+                        <div className="space-y-4 text-sm leading-7 text-[#555] sm:text-base">
+                            {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                        </div>
+                        {action && <Link href={action.href} className="mt-6 inline-flex items-center rounded-md bg-[#174c63] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#123c4f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d0474f]">{action.label}</Link>}
+                    </div>
+                    <div className="relative mx-auto aspect-[4/3] w-full max-w-[560px] overflow-hidden rounded-xl bg-[#eef2f5] lg:mx-0">
+                        <Image src={image} alt={imageAlt} fill sizes="(max-width: 1024px) 100vw, 36vw" className="object-cover" />
+                    </div>
+                </div>
+                {children}
+            </div>
+        </section>
+    );
+}

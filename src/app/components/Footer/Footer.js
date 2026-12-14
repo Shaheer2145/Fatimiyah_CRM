@@ -32,10 +32,10 @@ const Footer = ({ footerData }) => {
             { label: 'Departments', href: '/departments' },
             { label: 'Diagnostic Services', href: '/diagnostic-services' },
             { label: '24/7 Services', href: '/services' },
-            { label: 'Welfare Programs' },
+            { label: 'Welfare Programs', href: '/welfare' },
         ] },
         { title: 'Other Links', items: [
-            { label: 'Careers' },
+            { label: 'Careers', href: '/careers' },
             { label: 'News & Events' },
         ] },
     ];
