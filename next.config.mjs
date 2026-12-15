@@ -1,4 +1,17 @@
 /** @type {import('next').NextConfig} */
+const cmsUrl = process.env.NEXT_PUBLIC_API_URL;
+const cmsImagePattern = cmsUrl
+  ? (() => {
+      const url = new URL(cmsUrl);
+      return {
+        protocol: url.protocol.replace(':', ''),
+        hostname: url.hostname,
+        port: url.port,
+        pathname: '/api/media/file/**',
+      };
+    })()
+  : null;
+
 const nextConfig = {
   /* config options here */
 
@@ -15,16 +28,11 @@ const nextConfig = {
       },
       {
         protocol: 'http',
-        hostname: 'localhost',
-        port: '3000',
-        pathname: '/api/media/file/**',
-      },
-      {
-        protocol: 'http',
         hostname: '127.0.0.1',
         port: '3000',
         pathname: '/api/media/file/**',
       },
+      ...(cmsImagePattern ? [cmsImagePattern] : []),
     ],
   },
 };
