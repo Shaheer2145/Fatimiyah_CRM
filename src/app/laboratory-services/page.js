@@ -7,6 +7,8 @@ import HealthPackageCard from '../components/Laboratory/HealthPackageCard';
 import HeartbeatIcon from '../components/HeartbeatIcon';
 import styles from './LaboratoryServices.module.css';
 
+export const metadata = { title: 'Laboratory Services | Fatimiyah Hospital', description: 'Explore laboratory testing, sample collection and health packages at Fatimiyah Hospital.' };
+
 const capabilities = [
     ['Routine Testing', 'Everyday blood work and standard panels, processed with strict SOPs and reported without delay.', 'test-tube'],
     ['Specialised Testing', 'Advanced Diagnostic Tests are available for chronic conditions at affordable prices.', 'microscope'],

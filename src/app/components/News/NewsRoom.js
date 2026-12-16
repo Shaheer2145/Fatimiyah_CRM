@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 import { useInView } from 'framer-motion';
+import Image from '../SiteImage';
 
 const styles = {
     newsSection: 'mx-auto w-full rounded-[24px] bg-white px-16 py-20 max-[768px]:px-6 max-[768px]:py-[60px] max-[425px]:px-4 max-[425px]:py-10',
@@ -32,11 +33,6 @@ const styles = {
 const NewsRoom = ({ data }) => {
     const newsRef = useRef(null);
     const newsVisible = useInView(newsRef, { once: true });
-    if (data) {
-        console.log("News Room has got the connection", data);
-    } else {
-        console.error("News Room not found", null);
-    }
     const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
     const introContent = data?.introContent || data?.mainBox;
@@ -46,30 +42,9 @@ const NewsRoom = ({ data }) => {
     const newsItems = data?.populatedData?.docs || data?.selectedDocs || [];
 
 
-    const displayNews = newsItems.map((item) => {
-        const doc = item.value ? item.value : item;
-        return {
-            title: doc.title,
-            excerpt: doc.excerpt || "Read More...",
-            readtime: doc.readtime || "2 min ago",
-            image: doc.image,
-            slug: doc.slug,
-            desc: doc.description,
-        };
-    });
-
-
-    const finalData = displayNews.length > 0 && displayNews[0].title !== undefined
-        ? displayNews
-        : "no dept";
     const mainNews = newsItems[0];
-    // console.log(mainNews, "mainNews");
+    const mainNewsData = mainNews?.value || mainNews;
     const sideNews = newsItems.slice(1, 4);
-    // console.log(sideNews, "sideNews");
-
-    // console.log("--- Debugging Medical Block ---");
-    // console.log("Block Type:", data.blockType); // Should be "archive"
-    // console.log("Populated Docs Count:", displayNews.length);
 
 
 
@@ -115,14 +90,14 @@ const NewsRoom = ({ data }) => {
                         <div className={`${styles.featuredArticle} transition-[opacity,transform] duration-[600ms] motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none ${newsVisible ? 'translate-x-0 opacity-100' : '-translate-x-[50px] opacity-0'}`}>
 
                             <div className={styles.featuredImagePlaceholder}>
-                                {(mainNews.value.icon?.url || mainNews.value.image?.url) && <img className={styles.coverImage} src={`${PAYLOAD_URL}${mainNews.value.icon?.url || mainNews.value.image?.url}`} alt="" />}
+                                {(mainNewsData?.icon?.url || mainNewsData?.image?.url) && <Image className={styles.coverImage} src={`${PAYLOAD_URL}${mainNewsData.icon?.url || mainNewsData.image?.url}`} alt={mainNewsData.title || 'Hospital news'} width={800} height={600} />}
                             </div>
                             <div className={styles.featuredContent}>
-                                <h3 className={styles.featuredTitle}>{mainNews.value.title}</h3>
+                                <h3 className={styles.featuredTitle}>{mainNewsData?.title}</h3>
                                 <p className={styles.excerpt}>
-                                    {mainNews.value.description || mainNews.value.desc || mainNews.value.excerpt}
+                                    {mainNewsData?.description || mainNewsData?.desc || mainNewsData?.excerpt}
                                 </p>
-                                <Link href="/" className={styles.readMore}>{mainNews.value.readtime || "Read More.."}</Link>
+                                <Link href="/news-and-events" className={styles.readMore}>{mainNewsData?.readtime || "Read More.."}</Link>
                             </div>
 
                         </div>
@@ -131,24 +106,25 @@ const NewsRoom = ({ data }) => {
                     {/* News List (Right) */}
                     <div className={styles.newsList}>
                         {sideNews.map((item, index) => {
-                            const imageUrl = item.value.icon?.url || item.value.image?.url;
+                            const itemData = item.value || item;
+                            const imageUrl = itemData.icon?.url || itemData.image?.url;
                             return (
                                 <div
-                                    key={item}
+                                    key={itemData.id || itemData.slug || `${itemData.title || 'news'}-${index}`}
                                     className={`${styles.newsItem} motion-reduce:transform-none motion-reduce:opacity-100 ${newsVisible ? 'translate-x-0 opacity-100' : 'translate-x-[50px] opacity-0'}`}
                                 >
                                     <div className={styles.thumbnail}>
-                                        {imageUrl && <img className={styles.coverImage} src={`${PAYLOAD_URL}${imageUrl}`} alt="" />}
+                                        {imageUrl && <Image className={styles.coverImage} src={`${PAYLOAD_URL}${imageUrl}`} alt={itemData.title || 'Hospital news'} width={560} height={400} />}
                                     </div>
                                     <div className={styles.itemContent}>
                                         <div className={styles.readtime}>
-                                            <h4 className={styles.itemTitle}>{item.value.title}</h4>
-                                            <span className={styles.itemDate}>{item.value.readtime || "2 min ago"}</span>
+                                            <h3 className={styles.itemTitle}>{itemData.title}</h3>
+                                            <span className={styles.itemDate}>{itemData.readtime || "2 min ago"}</span>
                                         </div>
                                         <p className={styles.itemExcerpt}>
-                                            {item.value.description || item.value.desc || item.value.excerpt}
+                                            {itemData.description || itemData.desc || itemData.excerpt}
                                         </p>
-                                        <Link href={`/`} className={styles.readMore}>{item.value.excerpt || "Read More..."}</Link>
+                                        <Link href="/news-and-events" className={styles.readMore}>{itemData.excerpt || "Read More..."}</Link>
 
                                     </div>
                                 </div>

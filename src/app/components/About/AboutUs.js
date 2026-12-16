@@ -32,9 +32,6 @@ const styles = {
 const AboutUs = ({ data }) => {
     const contentRef = useRef(null);
     const contentVisible = useInView(contentRef, { once: true });
-    if (data) {
-        console.log('About data from Payload:', data);
-    }
     const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
 

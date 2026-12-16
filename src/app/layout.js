@@ -5,16 +5,32 @@ import Footer from './components/Footer/Footer'
 import getGlobals from "../lib/getGlobal";
 import { inter, poppins } from './fonts'
 
+export const metadata = {
+    metadataBase: new URL('https://fh.org.pk'),
+    applicationName: 'Fatimiyah Hospital',
+    title: 'Fatimiyah Hospital Karachi',
+    description: 'Fatimiyah Hospital provides accessible healthcare, specialist services, diagnostics and community support in Karachi, Pakistan.',
+    openGraph: {
+        type: 'website',
+        locale: 'en_PK',
+        siteName: 'Fatimiyah Hospital',
+    },
+    robots: process.env.VERCEL_ENV === 'preview'
+        ? { index: false, follow: false }
+        : { index: true, follow: true },
+}
 
 
 
 
 export default async function RootLayout({ children }) {
-    const headerData = await getGlobals('header');
-    const footerData = await getGlobals('footer');
+    const [headerData, footerData] = await Promise.all([
+        getGlobals('header'),
+        getGlobals('footer'),
+    ]);
 
     return (
-        <html lang="en" className={`${inter.variable} ${poppins.variable} overflow-x-clip`}>
+        <html lang="en-PK" className={`${inter.variable} ${poppins.variable} overflow-x-clip`}>
             <body>
                 <Header headerData={headerData} />
                 {children}

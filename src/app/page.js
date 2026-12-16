@@ -7,6 +7,8 @@ import FAQ from './components/FAQ/FAQ';
 import Stats from './components/Statistics/stats';
 import Documentaries from './components/Documentaries/Documentaries';
 
+export const metadata = { title: 'Fatimiyah Hospital Karachi', description: 'Explore healthcare services, medical departments and specialists at Fatimiyah Hospital Karachi.' };
+
 export default async function Home() {
   let heroData = null;
   let aboutData = null;

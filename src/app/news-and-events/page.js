@@ -6,6 +6,8 @@ import HeartbeatIcon from '../components/HeartbeatIcon';
 import InfoCard from '../components/InfoCard/InfoCard';
 import NewsSubscribe from './subscribe';
 
+export const metadata = { title: 'News & Events | Fatimiyah Hospital', description: 'Read hospital news, community updates and health articles from Fatimiyah Hospital.' };
+
 const articleCards = [
   { category: 'Cardiology', date: '10 July 2025', title: 'Understanding Blood Pressure and Heart Health', description: 'You might ignore the symptoms of high blood pressure, but it might lead to chronic heart diseases.', image: '/news/blood-pressure.png' },
   { category: 'Diabetes Care', date: '5 July 2025', title: 'Why Regular Screenings are Important', description: 'A condition caught early is almost always easier to treat. That is the entire purpose behind routine screening.', image: '/news/screening.png' },

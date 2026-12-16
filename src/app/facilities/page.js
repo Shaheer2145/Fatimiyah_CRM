@@ -1,5 +1,7 @@
 import Facilities from "../components/Facilities/Facilities";
 
+export const metadata = { title: 'Facilities | Fatimiyah Hospital', description: 'Explore facilities and patient services at Fatimiyah Hospital Karachi.' };
+
 
 
 async function getPageData() {

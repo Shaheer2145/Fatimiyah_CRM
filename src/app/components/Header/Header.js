@@ -9,7 +9,7 @@ import { usePathname } from 'next/navigation';
 
 const styles = {
     header: 'relative z-[1100] w-full bg-white',
-    topBar: 'relative mx-auto w-full max-w-[1920px] bg-white px-10 py-2 text-[14px] max-[1600px]:py-1 max-[1024px]:pr-10 max-[1024px]:pb-0 max-[1024px]:pl-1 max-[768px]:flex max-[768px]:flex-col max-[768px]:justify-center max-[426px]:flex-nowrap max-[426px]:px-3 max-[426px]:py-0',
+    topBar: 'relative mx-auto w-full max-w-[1920px] bg-white px-10 py-2 text-[14px] max-[1600px]:py-1 max-[1024px]:pr-10 max-[1024px]:pb-0 max-[1024px]:pl-1 max-[800px]:flex max-[800px]:flex-col max-[800px]:justify-center max-[426px]:flex-nowrap max-[426px]:px-3 max-[426px]:py-0',
     topBarContent: 'box-border flex items-center justify-end gap-6 px-8 max-[1600px]:py-2 max-[1024px]:px-6 max-[1024px]:py-0 max-[426px]:w-full max-[426px]:gap-2 max-[426px]:px-0 max-[426px]:py-[6px] max-[376px]:justify-center max-[376px]:py-[10px] max-[320px]:py-0',
     topLinks: 'flex items-center gap-[15px] font-medium text-[#666] max-[426px]:min-w-0 max-[426px]:gap-2 max-[426px]:p-0',
     linkItem: 'flex items-center gap-2 max-[426px]:min-w-0 max-[426px]:gap-1',
@@ -19,22 +19,22 @@ const styles = {
     letterImage: 'h-6 w-6 max-[426px]:h-4 max-[426px]:w-4',
     phoneImage: 'h-6 w-6 max-[426px]:h-4 max-[426px]:w-4',
     donateBtn: 'font-[family-name:var(--font-poppins)] flex h-[33px] w-[102px] items-center justify-center rounded border-0 bg-[#09b200] px-5 py-[6px] text-[16px] font-medium text-white transition-colors duration-300 hover:bg-[#10164f] max-[1600px]:h-[30px] max-[1600px]:w-[90px] max-[1600px]:text-[14px] max-[1024px]:h-5 max-[1024px]:w-[60px] max-[1024px]:text-[12px] max-[426px]:h-[26px] max-[426px]:w-[58px] max-[426px]:flex-[0_0_58px] max-[426px]:px-[5px] max-[426px]:py-0 max-[426px]:text-[11px]',
-    navbar: 'sticky mb-8 flex h-[131px] items-center justify-center px-16 max-[1600px]:mb-7 max-[1600px]:h-[110px] max-[1440px]:mb-6 max-[1440px]:h-[100px] max-[1024px]:mb-5 max-[1024px]:h-20 max-[768px]:mb-[14px] max-[768px]:h-auto max-[768px]:px-6 max-[768px]:py-[15px] max-[426px]:px-5 max-[426px]:py-3 max-[376px]:px-4 max-[376px]:py-[10px] max-[320px]:px-3 max-[320px]:py-2',
+    navbar: 'sticky mb-8 flex h-[131px] items-center justify-center px-16 max-[1600px]:mb-7 max-[1600px]:h-[110px] max-[1440px]:mb-6 max-[1440px]:h-[100px] max-[1024px]:mb-5 max-[1024px]:h-20 max-[800px]:mb-[14px] max-[800px]:h-auto max-[800px]:px-6 max-[800px]:py-[15px] max-[426px]:px-5 max-[426px]:py-3 max-[376px]:px-4 max-[376px]:py-[10px] max-[320px]:px-3 max-[320px]:py-2',
     navContent: 'mx-auto flex w-full max-w-[1920px] items-center justify-between min-[1921px]:max-[2560px]:px-[60px] min-[1921px]:max-[2560px]:py-5 max-[1600px]:max-w-[1440px] max-[1440px]:max-w-[1280px]',
-    logo: 'aspect-[203/107] transition-all duration-300 max-[1600px]:h-[90px] max-[1600px]:w-[180px] max-[1440px]:h-20 max-[1440px]:w-40 max-[1024px]:h-[60px] max-[1024px]:w-[120px] max-[768px]:mt-0 max-[768px]:h-auto max-[768px]:w-[120px] max-[426px]:w-[110px] max-[376px]:w-[100px] max-[320px]:w-[90px]',
-    image: 'block h-[107px] w-[203px] max-[1600px]:h-[90px] max-[1600px]:w-[180px] max-[1440px]:h-20 max-[1440px]:w-40 max-[1024px]:h-[60px] max-[1024px]:w-[120px] max-[768px]:h-auto max-[768px]:w-full',
-    mobileToggle: 'z-[1100] hidden cursor-pointer border-0 bg-transparent p-0 outline-none max-[768px]:block',
-    desktopOnlyContact: 'flex items-center gap-3 max-[768px]:hidden',
-    nav: 'flex items-center justify-center max-[768px]:fixed max-[768px]:top-0 max-[768px]:z-[1000] max-[768px]:h-screen max-[768px]:w-full max-[768px]:max-w-[320px] max-[768px]:flex-col max-[768px]:gap-[30px] max-[768px]:border-l max-[768px]:border-[#f0f0f0] max-[768px]:bg-white max-[768px]:px-10 max-[768px]:py-[100px] max-[768px]:shadow-[-10px_0_30px_rgba(0,0,0,.1)] max-[768px]:transition-[right] max-[768px]:duration-[400ms] max-[426px]:w-[280px] max-[426px]:px-6 max-[426px]:py-[70px] max-[376px]:w-[250px] max-[320px]:w-full motion-reduce:transition-none',
-    mobileNavOpen: 'max-[768px]:right-0',
+    logo: 'aspect-[203/107] transition-all duration-300 max-[1600px]:h-[90px] max-[1600px]:w-[180px] max-[1440px]:h-20 max-[1440px]:w-40 max-[1024px]:h-[60px] max-[1024px]:w-[120px] max-[800px]:mt-0 max-[800px]:h-auto max-[800px]:w-[120px] max-[426px]:w-[110px] max-[376px]:w-[100px] max-[320px]:w-[90px]',
+    image: 'block h-[107px] w-[203px] max-[1600px]:h-[90px] max-[1600px]:w-[180px] max-[1440px]:h-20 max-[1440px]:w-40 max-[1024px]:h-[60px] max-[1024px]:w-[120px] max-[800px]:h-auto max-[800px]:w-full',
+    mobileToggle: 'z-[1100] hidden cursor-pointer border-0 bg-transparent p-0 outline-none max-[800px]:block',
+    desktopOnlyContact: 'flex items-center gap-3 max-[800px]:hidden',
+    nav: 'flex items-center justify-center max-[800px]:fixed max-[800px]:top-0 max-[800px]:z-[1000] max-[800px]:h-screen max-[800px]:w-full max-[800px]:max-w-[320px] max-[800px]:flex-col max-[800px]:gap-[30px] max-[800px]:border-l max-[800px]:border-[#f0f0f0] max-[800px]:bg-white max-[800px]:px-10 max-[800px]:py-[100px] max-[800px]:shadow-[-10px_0_30px_rgba(0,0,0,.1)] max-[800px]:transition-[right] max-[800px]:duration-[400ms] max-[426px]:w-[280px] max-[426px]:px-6 max-[426px]:py-[70px] max-[376px]:w-[250px] max-[320px]:w-full motion-reduce:transition-none',
+    mobileNavOpen: 'max-[800px]:right-0',
     navLinks: 'flex items-center gap-7 max-[1600px]:gap-8 max-[1440px]:gap-6 max-[1024px]:gap-5 [&>li>a]:relative [&>li>a]:flex [&>li>a]:items-center [&>li>a]:whitespace-nowrap [&>li>a]:text-[16px] [&>li>a]:font-normal [&>li>a]:leading-[26px] [&>li>a]:text-[#222] [&>li>a]:no-underline [&>li>a:hover]:font-bold [&>li>a:focus-visible]:rounded-sm [&>li>a:focus-visible]:outline-2 [&>li>a:focus-visible]:outline-offset-4 [&>li>a:focus-visible]:outline-[#174c63] max-[1600px]:[&>li>a]:text-[15px] max-[1024px]:[&>li>a]:text-[13px]',
     navLabel: 'grid [&>span]:col-start-1 [&>span]:row-start-1 [&>span]:whitespace-nowrap after:invisible after:pointer-events-none after:col-start-1 after:row-start-1 after:whitespace-nowrap after:font-bold after:content-[attr(data-label)]',
     active: '!font-bold after:absolute after:-bottom-[15px] after:left-0 after:h-0.5 after:w-full after:bg-[#d0474f] after:content-[\'\']',
     dropdownContainer: 'group relative',
     dropdownOpen: 'is-open',
-    dropdownTrigger: 'relative flex cursor-pointer items-center gap-[5px] whitespace-nowrap border-0 bg-transparent p-0 font-[family-name:var(--font-poppins)] text-[16px] font-normal leading-[26px] text-[#222] hover:font-bold focus-visible:rounded-sm focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] max-[1600px]:text-[15px] max-[1024px]:text-[13px] max-[768px]:min-h-7 max-[768px]:w-full max-[768px]:justify-between',
-    dropdownMenu: 'absolute top-full left-1/2 z-20 m-0 min-w-[160px] -translate-x-1/2 translate-y-[6px] list-none rounded-md border border-[#e8e8e8] bg-white p-2 opacity-0 invisible pointer-events-none shadow-[0_8px_24px_rgba(0,0,0,.12)] transition-[opacity,transform,visibility] duration-[160ms] min-[769px]:group-hover:visible min-[769px]:group-hover:pointer-events-auto min-[769px]:group-hover:translate-y-0 min-[769px]:group-hover:opacity-100 min-[769px]:group-focus-within:visible min-[769px]:group-focus-within:pointer-events-auto min-[769px]:group-focus-within:translate-y-0 min-[769px]:group-focus-within:opacity-100 max-[768px]:static max-[768px]:mt-2 max-[768px]:w-full max-[768px]:min-w-0 max-[768px]:translate-x-0 max-[768px]:translate-y-0 max-[768px]:rounded-none max-[768px]:border-0 max-[768px]:bg-[#f9f9f9] max-[768px]:py-0 max-[768px]:pr-0 max-[768px]:pl-3 max-[768px]:shadow-none [&_a]:block [&_a]:whitespace-nowrap [&_a]:rounded [&_a]:px-3 [&_a]:py-2 [&_a]:text-[14px] [&_a]:font-normal [&_a]:leading-[22px] [&_a]:text-[#222] [&_a:hover]:bg-[#f5f7f8] [&_a:hover]:font-semibold [&_a:hover]:text-[#174c63] [&_a:focus-visible]:bg-[#f5f7f8] [&_a:focus-visible]:font-semibold [&_a:focus-visible]:text-[#174c63] motion-reduce:transition-none',
-    mobileActions: 'hidden max-[768px]:mt-2 max-[768px]:flex max-[768px]:flex-col max-[768px]:gap-3 max-[768px]:[&_a]:h-11 max-[768px]:[&_a]:min-h-11 max-[768px]:[&_a]:w-full max-[768px]:[&_a]:!text-[14px]',
+    dropdownTrigger: 'relative flex cursor-pointer items-center gap-[5px] whitespace-nowrap border-0 bg-transparent p-0 font-[family-name:var(--font-poppins)] text-[16px] font-normal leading-[26px] text-[#222] hover:font-bold focus-visible:rounded-sm focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] max-[1600px]:text-[15px] max-[1024px]:text-[13px] max-[800px]:min-h-7 max-[800px]:w-full max-[800px]:justify-between',
+    dropdownMenu: 'absolute top-full left-1/2 z-20 m-0 min-w-[160px] -translate-x-1/2 translate-y-[6px] list-none rounded-md border border-[#e8e8e8] bg-white p-2 opacity-0 invisible pointer-events-none shadow-[0_8px_24px_rgba(0,0,0,.12)] transition-[opacity,transform,visibility] duration-[160ms] min-[801px]:group-hover:visible min-[801px]:group-hover:pointer-events-auto min-[801px]:group-hover:translate-y-0 min-[801px]:group-hover:opacity-100 min-[801px]:group-focus-within:visible min-[801px]:group-focus-within:pointer-events-auto min-[801px]:group-focus-within:translate-y-0 min-[801px]:group-focus-within:opacity-100 max-[800px]:static max-[800px]:mt-2 max-[800px]:w-full max-[800px]:min-w-0 max-[800px]:translate-x-0 max-[800px]:translate-y-0 max-[800px]:rounded-none max-[800px]:border-0 max-[800px]:bg-[#f9f9f9] max-[800px]:py-0 max-[800px]:pr-0 max-[800px]:pl-3 max-[800px]:shadow-none [&_a]:block [&_a]:whitespace-nowrap [&_a]:rounded [&_a]:px-3 [&_a]:py-2 [&_a]:text-[14px] [&_a]:font-normal [&_a]:leading-[22px] [&_a]:text-[#222] [&_a:hover]:bg-[#f5f7f8] [&_a:hover]:font-semibold [&_a:hover]:text-[#174c63] [&_a:focus-visible]:bg-[#f5f7f8] [&_a:focus-visible]:font-semibold [&_a:focus-visible]:text-[#174c63] motion-reduce:transition-none',
+    mobileActions: 'hidden max-[800px]:mt-2 max-[800px]:flex max-[800px]:flex-col max-[800px]:gap-3 max-[800px]:[&_a]:h-11 max-[800px]:[&_a]:min-h-11 max-[800px]:[&_a]:w-full max-[800px]:[&_a]:!text-[14px]',
     contactBtnNav: 'inline-flex box-border h-12 min-h-12 items-center justify-center gap-[10px] rounded-md border-0 bg-[#174c63] px-9 py-[15px] font-[family-name:var(--font-poppins)] text-[16px] !font-bold text-white outline-none transition-[background-color,box-shadow] duration-300 hover:bg-[#123c4f] hover:shadow-[0_4px_12px_rgba(23,76,99,.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] max-[1600px]:px-7 max-[1600px]:py-3 max-[1600px]:text-[15px] max-[1024px]:px-5 max-[1024px]:py-[10px] max-[1024px]:text-[12px] motion-reduce:transition-none',
     findDoctorBtn: 'inline-flex box-border h-12 min-h-12 items-center justify-center whitespace-nowrap rounded-md border border-[#174c63] bg-white px-6 font-[family-name:var(--font-poppins)] text-[14px] font-semibold text-[#174c63] transition-colors duration-200 hover:bg-[#174c63] hover:text-white focus-visible:bg-[#174c63] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] motion-reduce:transition-none',
 };
@@ -79,7 +79,7 @@ const Header = ({ headerData }) => {
             </div>
 
 
-            <div className={`${styles.navbar} mt-[16px] max-[768px]:mt-[12px]`}>
+            <div className={`${styles.navbar} mt-[16px] max-[800px]:mt-[12px]`}>
                 <div className={styles.navContent}>
 
                     <div className={styles.logo}>
@@ -109,8 +109,8 @@ const Header = ({ headerData }) => {
                     </button>
 
 
-                    <nav className={`${styles.nav} ${isMobileMenuOpen ? styles.mobileNavOpen : 'max-[768px]:-right-full'}`}>
-                        <ul className={`${styles.navLinks} ${isMobileMenuOpen ? 'max-[768px]:flex max-[768px]:w-full max-[768px]:flex-col max-[768px]:items-start max-[768px]:gap-6 max-[426px]:gap-5 max-[320px]:gap-4 max-[768px]:[&>li]:w-full max-[768px]:[&>li>a]:min-h-7' : 'max-[768px]:hidden'}`}>
+                    <nav className={`${styles.nav} ${isMobileMenuOpen ? styles.mobileNavOpen : 'max-[800px]:-right-full'}`}>
+                        <ul className={`${styles.navLinks} ${isMobileMenuOpen ? 'max-[800px]:flex max-[800px]:w-full max-[800px]:flex-col max-[800px]:items-start max-[800px]:gap-6 max-[426px]:gap-5 max-[320px]:gap-4 max-[800px]:[&>li]:w-full max-[800px]:[&>li>a]:min-h-7' : 'max-[800px]:hidden'}`}>
                             <li>
                                 <Link
                                     href="/"
@@ -159,7 +159,7 @@ const Header = ({ headerData }) => {
                                     <span className={styles.navLabel} data-label="Services"><span>Services</span></span>
                                     <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
                                 </button>
-                                <ul id="services-menu" className={`${styles.dropdownMenu} ${isServicesOpen ? 'visible pointer-events-auto translate-y-0 opacity-100 max-[768px]:block' : 'max-[768px]:hidden'}`}>
+                                <ul id="services-menu" className={`${styles.dropdownMenu} ${isServicesOpen ? 'visible pointer-events-auto translate-y-0 opacity-100 max-[800px]:block' : 'max-[800px]:hidden'}`}>
                                     <li><Link href="/diagnostic-services" onClick={closeNavigation}>Diagnostic Services</Link></li>
                                     {[1, 2, 3].map((option) => (
                                         <li key={option}>

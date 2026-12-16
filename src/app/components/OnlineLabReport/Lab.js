@@ -1,6 +1,7 @@
 'use client'
 // Original code commented out to resolve build errors
 import { useState } from "react";
+import Image from '../SiteImage';
 
 
 const Lab = ({ labData }) => {
@@ -19,10 +20,8 @@ const Lab = ({ labData }) => {
     }
     const [labForm, setLabForm] = useState(initialState);
     const [error, setError] = useState("");
-    console.log(labForm);
 
     const handleChange = (e) => {
-        console.log("change");
         const { name, value } = e.target;
         setLabForm(prev => ({
             ...prev,
@@ -58,10 +57,6 @@ const Lab = ({ labData }) => {
 
             if (!res.ok) throw new Error("Invalid Credentials");
 
-            const data = await res.json();
-            console.log("Reports", data);
-
-
         } catch (error) {
             setError(error.message);
         }
@@ -71,7 +66,7 @@ const Lab = ({ labData }) => {
     return (
         <>
             <section className="flex min-h-[70vh] flex-col items-center justify-center bg-[#f5f5f5] font-[Arial,Helvetica,sans-serif]">
-                <div className="relative top-0 left-0 z-[1] h-[300px] w-full">{bgImage && <img className="absolute inset-0 h-full w-full object-cover" src={bgImage} alt="" />}</div>
+                <div className="relative top-0 left-0 z-[1] h-[300px] w-full">{bgImage && <Image className="absolute inset-0 h-full w-full object-cover" src={bgImage} alt="" width={1920} height={300} />}</div>
                 <div className="absolute top-[32%] left-1/2 z-[2] -translate-x-1/2 -translate-y-1/2 text-white">
                     <h1 className="text-center font-[family-name:var(--font-poppins)] text-[80px]">{heroTitle}</h1>
                 </div>

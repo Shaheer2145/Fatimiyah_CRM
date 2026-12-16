@@ -22,22 +22,13 @@ const styles = {
     successText: `${effects.successAnimation} mt-6 rounded-lg border border-[#10b981] bg-[#d1fae5] p-4 text-center text-[.95rem] font-medium text-[#065f46]`,
 };
 function ContactUs({ contactData }) {
-    if (contactData) {
-        console.log('the contact page has been connected', contactData);
-
-    }
-
     const contactBlock = contactData?.layout?.find(b => b.blockType === 'content');
-    console.log(contactBlock);
 
     const formBlock = contactData?.layout?.find(b => b.blockType === 'formBlock');
-    console.log(formBlock);
 
     const formFields = formBlock?.form?.fields || [];
-    console.log(formFields);
 
     const contactInfo = contactBlock?.columns?.[0]?.groupSection;
-    console.log(contactInfo);
     const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
     const bgImage = contactData?.hero?.media?.url ? `${PAYLOAD_URL}${contactData.hero.media.url}` : null;
     const heroTitle = contactData?.hero?.richText?.root?.children[0]?.children[0]?.text || "Online Lab Reports";
@@ -47,7 +38,7 @@ function ContactUs({ contactData }) {
         lastName: "",
         subject: "",
         email: "",
-        message: " "
+        message: ""
     };
 
     const [formData, setFormData] = useState(initialState);
@@ -62,17 +53,14 @@ function ContactUs({ contactData }) {
             ...prev,
             [name]: value
         }));
-        console.log("change");
     }
     const validateForm = () => {
         if (!formData.firstName.trim() || !formData.lastName.trim()) {
-            setError("Please provide your full name");
-            return;
+            return "Please provide your full name.";
         }
 
         if (!formData.email.includes('@')) {
-            setError("Please your Email format is incorrect");
-            return;
+            return "Please enter a valid email address.";
         }
         return null;
     }
@@ -83,37 +71,28 @@ function ContactUs({ contactData }) {
 
         e.preventDefault();
 
-        setLoading(true);
         const validateError = validateForm();
         if (validateError) {
-            setError("Invalid");
+            setError(validateError);
             return;
         }
+        setLoading(true);
+        setError(false);
+        setSuccessMsg(false);
         try {
             const res = await fetch("/api/contact", {
                 method: "POST",
                 headers: { "Content-type": "application/json" },
                 body: JSON.stringify(formData)
             })
+            if (!res.ok) throw new Error('Your message could not be sent. Please call or email the hospital.');
+            setFormData(initialState);
+            setSuccessMsg(true);
         } catch (error) {
             setError(error.message);
-        }
-
-        setTimeout(() => {
-            // setFormData(initialState);
+        } finally {
             setLoading(false);
-            setError(true);
-        }, 3000);
-
-        console.log(formData)
-
-        setFormData({
-            firstName: "",
-            lastName: "",
-            email: "",
-            subject: "",
-            message: ""
-        });
+        }
     }
     const getIcon = (text) => {
         if (text.includes('@')) return <Mail />;
@@ -162,8 +141,9 @@ function ContactUs({ contactData }) {
                                             <textarea
                                                 key={field.id}
                                                 placeholder={field.label}
-                                                name={field.name || "message"} // Ensure name matches your state
-                                                value={formData[field.name] || ""}
+                                                name={field.blockName || 'message'}
+                                                value={formData[field.blockName || 'message'] || ""}
+                                                aria-label={field.label}
                                                 onChange={handleChange}
                                                 required={field.required}
                                                 className={styles.formInput}
@@ -175,8 +155,9 @@ function ContactUs({ contactData }) {
                                             key={field.id}
                                             type={field.blockType === 'email' ? 'email' : 'text'}
                                             placeholder={field.label}
-                                            name={field.name}
-                                            value={formData[field.name] || ""}
+                                            name={field.blockName || field.name}
+                                            value={formData[field.blockName || field.name] || ""}
+                                            aria-label={field.label}
                                             onChange={handleChange}
                                             required={field.required}
                                             className={styles.formInput}
@@ -185,7 +166,7 @@ function ContactUs({ contactData }) {
                                 })}
                                 <button
                                     className={styles.submitBtn}
-                                    onClick={handleSubmitForm}
+                                    disabled={loading}
                                     type='submit'
                                 >
                                     {loading ? "Sending..." : formBlock?.form?.submitButtonLabel}

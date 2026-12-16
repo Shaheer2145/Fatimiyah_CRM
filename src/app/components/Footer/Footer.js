@@ -36,7 +36,7 @@ const Footer = ({ footerData }) => {
         ] },
         { title: 'Other Links', items: [
             { label: 'Careers', href: '/careers' },
-            { label: 'News & Events' },
+            { label: 'News & Events', href: '/news-and-events' },
         ] },
     ];
 
