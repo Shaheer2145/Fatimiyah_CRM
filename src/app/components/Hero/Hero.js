@@ -2,6 +2,7 @@
 
 import styles from './heroStyles';
 import Image from '../SiteImage';
+import HeroHeadline from './HeroHeadline';
 import herobgImage from "../../assets/HeroImageORg.png";
 import BookingControls from './BookingControls';
 
@@ -11,15 +12,10 @@ const Hero = ({ data }) => {
     // Payload data can be used to override specific fields in the future.
     const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
-    const renderContent = (content) => {
-        if (!content) return null;
-        return content.root?.children?.map((block, i) => (
-            <span key={i}>
-                {block.children?.map((child, j) => child.text).join(' ')}
-                <br />
-            </span>
-        ));
-    };
+    const cmsHeadingLines = data?.richText?.root?.children
+        ?.map((block) => block.children?.map((child) => child.text).filter(Boolean).join(' '))
+        .filter(Boolean);
+    const headingLines = cmsHeadingLines?.length ? cmsHeadingLines : ['Health Solutions', 'in every Stage of Life'];
 
     return (
         <section className={styles.heroSection}>
@@ -44,22 +40,15 @@ const Hero = ({ data }) => {
 
                     </div>
                     <div className={styles.heroContent}>
-                        <h1 className={`${styles.headline} motion-safe:animate-[heroTextIn_.6s_ease_.3s_both]`}>
-                            {renderContent(data?.richText) || (
-                                <>
-                                    Health Solutions
-                                    in every Stage of Life
-                                </>
-                            )}
-                        </h1>
+                        <HeroHeadline key={headingLines.join('\n')} lines={headingLines} className={`${styles.headline} motion-safe:animate-[heroTextIn_.6s_ease_.3s_both]`} />
                     </div>
-                    <span role="img" aria-label="WhatsApp" className="absolute z-[5] right-[48px] bottom-[60px] flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#20ad15] max-[768px]:right-[20px] max-[768px]:bottom-[40px] max-[768px]:h-[52px] max-[768px]:w-[52px]">
+                    <span role="img" aria-label="WhatsApp" className="absolute z-[5] right-[48px] bottom-[60px] flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#20ad15] motion-safe:animate-[heroImageIn_.5s_ease_.75s_both] max-[768px]:right-[20px] max-[768px]:bottom-[40px] max-[768px]:h-[52px] max-[768px]:w-[52px]">
                         <svg aria-hidden="true" viewBox="0 0 24 24" fill="#fff" className="h-[68%] w-[68%]">
                             <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.45 0 .08 5.37.08 11.97c0 2.11.55 4.17 1.6 5.98L0 24l6.2-1.63a11.94 11.94 0 0 0 5.84 1.49h.01C18.65 23.86 24 18.49 24 11.89c0-3.2-1.24-6.2-3.48-8.41ZM12.05 21.84h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.68.96.98-3.59-.23-.37a9.9 9.9 0 0 1-1.52-5.28c0-5.48 4.46-9.94 9.95-9.94 2.66 0 5.15 1.03 7.03 2.91a9.85 9.85 0 0 1 2.9 7c0 5.47-4.46 9.9-9.92 9.9Zm5.46-7.45c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.46a8.88 8.88 0 0 1-1.65-2.05c-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.62.72.23 1.37.2 1.88.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.18-1.43-.08-.12-.27-.2-.57-.37Z" />
                         </svg>
                     </span>
                 </div>
-                <div className={styles.formContainer}>
+                <div className={`${styles.formContainer} motion-safe:animate-[heroTextIn_.55s_ease_.4s_both]`}>
 
                     <BookingControls serviceIcon={<svg xmlns="http://www.w3.org/2000/svg" width="25" height="27" viewBox="0 0 25 27" fill="none">
                                     <mask id="path-1-outside-1_252_115" maskUnits="userSpaceOnUse" x="0.482422" y="0.312012" width="25" height="27" fill="black">

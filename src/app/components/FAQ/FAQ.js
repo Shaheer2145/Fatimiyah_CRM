@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import Image from '../SiteImage';
 import { Minus, Plus } from 'lucide-react';
+import ScrollReveal from '../ScrollReveal';
 
 function parseFaqData(description) {
     const children = description?.root?.children || [];
@@ -45,7 +46,7 @@ export default function FAQ({ data, items, title, badge, image }) {
                             const questionId = `${id}-question-${index}`;
                             const answerId = `${id}-answer-${index}`;
                             return (
-                                <div key={`${item.question}-${index}`} className="overflow-hidden rounded-[14px] bg-white shadow-[0_10px_30px_rgba(0,0,0,.035)]">
+                                <ScrollReveal key={`${item.question}-${index}`} className="overflow-hidden rounded-[14px] bg-white shadow-[0_10px_30px_rgba(0,0,0,.035)]">
                                     <h3>
                                         <button id={questionId} type="button" className="flex min-h-20 w-full font-[family-name:var(--font-poppins)] cursor-pointer items-center justify-between gap-5 border-0 bg-transparent px-6 py-[22px] text-left text-[18px] font-medium leading-[1.45] text-[#292929] focus-visible:rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#174c63] max-[1024px]:text-[16px] max-[480px]:min-h-[72px] max-[480px]:p-[18px] max-[480px]:text-[15px]" aria-expanded={expanded} aria-controls={answerId} onClick={() => setActiveIndex(expanded ? null : index)}>
                                             <span>{item.question}</span>
@@ -55,7 +56,7 @@ export default function FAQ({ data, items, title, badge, image }) {
                                     <div id={answerId} role="region" aria-labelledby={questionId} inert={!expanded} className={`grid transition-[grid-template-rows,opacity] duration-[250ms] motion-reduce:transition-none ${expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
                                         <div className="overflow-hidden"><p className="px-6 pb-6 text-[16px] leading-[1.6] text-[#626262] max-[480px]:px-[18px] max-[480px]:pb-5 max-[480px]:text-[14px]">{item.answer}</p></div>
                                     </div>
-                                </div>
+                                </ScrollReveal>
                             );
                         })}
                     </div>

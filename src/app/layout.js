@@ -2,6 +2,7 @@ import './globals.css'
 
 import Header from './components/Header/Header'
 import Footer from './components/Footer/Footer'
+import SiteScrollAnimations from './components/SiteScrollAnimations'
 import getGlobals from "../lib/getGlobal";
 import { inter, poppins } from './fonts'
 
@@ -33,6 +34,7 @@ export default async function RootLayout({ children }) {
         <html lang="en-PK" className={`${inter.variable} ${poppins.variable} overflow-x-clip`}>
             <body>
                 <Header headerData={headerData} />
+                <SiteScrollAnimations />
                 {children}
                 <Footer footerData={footerData} />
             </body>

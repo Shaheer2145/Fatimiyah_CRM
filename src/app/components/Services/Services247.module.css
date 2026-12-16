@@ -1,1 +1,59 @@
 .box { background: url("../../assets/serviceOrgImage1.jpg") lightgray 50% / cover no-repeat; }
+
+.mainImageReveal,
+.thumbnailReveal {
+    opacity: 0;
+}
+
+.mainImageReveal {
+    transform: scale(.975);
+    transition: opacity 800ms ease, transform 800ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.mainImageVisible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.thumbnailReveal {
+    transform: translate3d(0, 14px, 0) scale(.96);
+    transition: opacity 650ms ease, transform 750ms cubic-bezier(.22, .61, .36, 1);
+    transition-delay: 850ms;
+}
+
+.thumbnailVisible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.backdropHidden {
+    opacity: 0;
+    transform-origin: center bottom;
+}
+
+.backdropVisible {
+    animation: backdropTiltReveal 1200ms ease-in-out 1700ms both;
+}
+
+@keyframes backdropTiltReveal {
+    0% { opacity: 0; transform: rotateZ(-6deg); }
+    48% { opacity: .45; transform: rotateZ(-4deg); }
+    78% { opacity: .8; transform: rotateZ(1.5deg); }
+    100% { opacity: .8; transform: rotateZ(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mainImageReveal,
+    .thumbnailReveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        transition-delay: 0ms;
+    }
+
+    .backdropVisible {
+        animation: none;
+        opacity: .8;
+        transform: none;
+    }
+}

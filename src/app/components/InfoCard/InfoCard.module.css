@@ -1,0 +1,52 @@
+.spotlightCard {
+    --x: 50%;
+    --y: 50%;
+    isolation: isolate;
+}
+
+.scrollRevealTransition {
+    transition-property: opacity, translate, box-shadow, border-color;
+    transition-duration: 650ms, 650ms, 400ms, 400ms;
+    transition-timing-function:
+        cubic-bezier(0.22, 0.75, 0.25, 1),
+        cubic-bezier(0.22, 0.75, 0.25, 1),
+        ease-in-out,
+        ease-in-out;
+}
+
+.spotlightCard::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(240px circle at var(--x) var(--y), rgb(23 76 99 / 10%), transparent 72%);
+    content: '';
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 320ms ease-in-out;
+}
+
+.spotlightCard > * {
+    position: relative;
+    z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .spotlightCard:hover::before {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scrollRevealTransition {
+        transition: none;
+    }
+
+    .spotlightCard::before {
+        transition: none;
+    }
+
+    .spotlightCard:hover::before {
+        opacity: 0;
+    }
+}

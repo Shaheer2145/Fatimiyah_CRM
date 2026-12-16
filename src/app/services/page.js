@@ -39,7 +39,7 @@ const emergencyCards = [
 
 function ServiceCards({ cards }) {
     if (!cards?.length) return null;
-    return <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,190px),1fr))] gap-3">{cards.map(([title, description, iconName]) => <InfoCard key={title} title={title} description={description} iconName={iconName} variant="serviceCompact" />)}</div>;
+    return <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,190px),1fr))] gap-6">{cards.map(([title, description, iconName]) => <InfoCard key={title} title={title} description={description} iconName={iconName} variant="serviceCompact" />)}</div>;
 }
 
 function ServiceSection({ eyebrow, title, paragraphs, image, imageAlt, cards, className = 'bg-white', imageFirst = false }) {

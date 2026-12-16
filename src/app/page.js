@@ -6,6 +6,7 @@ import Services247 from './components/Services/Services247';
 import FAQ from './components/FAQ/FAQ';
 import Stats from './components/Statistics/stats';
 import Documentaries from './components/Documentaries/Documentaries';
+import ScrollReveal from './components/ScrollReveal';
 
 export const metadata = { title: 'Fatimiyah Hospital Karachi', description: 'Explore healthcare services, medical departments and specialists at Fatimiyah Hospital Karachi.' };
 
@@ -59,12 +60,12 @@ export default async function Home() {
   return (
     <main className="flex min-h-screen flex-col bg-[var(--page-background)]">
       <Hero data={heroData} />
-      <AboutUs data={aboutData} />
-      <MedicalDepartments data={medicalData} />
-      <Services247 data={serviceData} />
-      <Stats data = {statsData}/>
-      <Documentaries />
-      <FAQ data={faqData} />
+      <ScrollReveal><AboutUs data={aboutData} /></ScrollReveal>
+      <ScrollReveal><MedicalDepartments data={medicalData} /></ScrollReveal>
+      <ScrollReveal><Services247 data={serviceData} /></ScrollReveal>
+      <ScrollReveal><Stats data={statsData} /></ScrollReveal>
+      <ScrollReveal><Documentaries /></ScrollReveal>
+      <ScrollReveal><FAQ data={faqData} /></ScrollReveal>
 
     </main>
   );

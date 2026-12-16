@@ -18,6 +18,26 @@
   to { opacity: 1; transform: translateX(0); }
 }
 
+@keyframes siteScrollReveal {
+  from { opacity: 0; translate: 0 24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+[data-site-reveal="entering"],
+[data-scroll-reveal-state="entering"] {
+  animation: siteScrollReveal 720ms cubic-bezier(0.22, 0.75, 0.25, 1) both;
+  animation-delay: var(--card-enter-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-site-reveal="entering"],
+  [data-scroll-reveal-state="entering"] {
+    animation: none;
+    opacity: 1;
+    translate: none;
+  }
+}
+
 :root {
   /* Brand Colors */
   --primary-green: #2ecc71;

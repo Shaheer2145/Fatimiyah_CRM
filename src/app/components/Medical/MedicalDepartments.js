@@ -71,6 +71,8 @@ const MedicalDepartments = ({ data }) => {
                             title={dept.title}
                             description={dept.description}
                             icon={dept.icon?.url ? `${PAYLOAD_URL}${dept.icon.url}` : dept.icon}
+                            href="/departments"
+                            actionLabel="Learn More"
                             variant="home"
                         />
                     ))}

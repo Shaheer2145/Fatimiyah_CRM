@@ -1,6 +1,7 @@
 'use client';
 import React, { useRef } from 'react';
 import Image from '../SiteImage';
+import animationStyles from './AboutUs.module.css';
 
 import { useInView } from 'framer-motion';
 import aboutImg from "../../assets/AboutImage.png";
@@ -30,7 +31,9 @@ const styles = {
 
 
 const AboutUs = ({ data }) => {
+    const imageRef = useRef(null);
     const contentRef = useRef(null);
+    const imageVisible = useInView(imageRef, { once: true, amount: 0.25 });
     const contentVisible = useInView(contentRef, { once: true });
     const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
@@ -75,13 +78,13 @@ const AboutUs = ({ data }) => {
         <section className={styles.section}>
             <div className={styles.container}>
                 <div className={styles.contentWrapper}>
-                    <div className={styles.imageWrapper}>
-                        <div className={styles.rect1}></div>
-                        <div className={styles.rect2}></div>
+                    <div ref={imageRef} className={styles.imageWrapper}>
+                        <div className={`${styles.rect1} ${animationStyles.decoration} ${animationStyles.topDecoration} ${imageVisible ? animationStyles.decorationVisible : ''}`} aria-hidden="true"></div>
+                        <div className={`${styles.rect2} ${animationStyles.decoration} ${animationStyles.bottomDecoration} ${imageVisible ? animationStyles.decorationVisible : ''}`} aria-hidden="true"></div>
                         <Image
                             src={mediaCol?.image?.url ? `${PAYLOAD_URL}${mediaCol.image.url}` : aboutImg}
                             alt={mediaCol?.image?.alt || "About Fatimiyah"}
-                            className={styles.image}
+                            className={`${styles.image} ${animationStyles.imageReveal} ${imageVisible ? animationStyles.imageVisible : ''}`}
                             priority
                             unoptimized={true}
                             width={mediaCol?.image?.width || 1920}
