@@ -2,7 +2,7 @@ import Image from '../SiteImage';
 
 export default function LeadershipCard({ person }) {
     return (
-        <article className="group overflow-hidden rounded-xl bg-white shadow-[0_5px_18px_#00000010] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_#00000018] motion-reduce:transform-none motion-reduce:transition-none">
+        <article className="group overflow-hidden rounded-xl bg-white shadow-[0_5px_18px_#00000010] transition-shadow duration-300 hover:shadow-[0_12px_28px_#00000018] motion-reduce:transition-none">
             <div className="relative aspect-[3/2] overflow-hidden bg-[#eef2f5]">
                 <Image src={person.image} alt={person.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none" />
             </div>

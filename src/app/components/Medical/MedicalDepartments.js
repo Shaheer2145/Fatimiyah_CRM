@@ -1,10 +1,15 @@
 'use client';
 import React from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import InfoCard from '../InfoCard/InfoCard';
+import DepartmentPopup from '../DepartmentPopup/DepartmentPopup';
 
 
 const MedicalDepartments = ({ data }) => {
+    const dialogRef = useRef(null);
+    const [selectedDepartment, setSelectedDepartment] = useState(null);
+
     if (!data) return null;
 
     const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
@@ -64,20 +69,32 @@ const MedicalDepartments = ({ data }) => {
                 </div>
 
                 <div className="grid w-full grid-cols-4 gap-6 max-[1200px]:grid-cols-2 max-[768px]:gap-4 max-[580px]:grid-cols-1">
-                    {displayDept.map((dept, index) => (
+                    {displayDept.map((dept, index) => {
+                        const icon = dept.icon?.url
+                            ? `${PAYLOAD_URL}${dept.icon.url}`
+                            : dept.icon;
+
+                        return (
                         <InfoCard
                             key={`${dept.title || 'department'}-${index}`}
                             index={index}
                             title={dept.title}
                             description={dept.description}
-                            icon={dept.icon?.url ? `${PAYLOAD_URL}${dept.icon.url}` : dept.icon}
-                            href="/departments"
+                            icon={icon}
+                            onAction={() => {
+                                setSelectedDepartment({
+                                    title: dept.title,
+                                    description: dept.description,
+                                });
+                                dialogRef.current?.showModal();
+                            }}
                             actionLabel="Learn More"
                             variant="home"
                         />
-                    ))}
+                    )})}
                 </div>
             </div>
+            <DepartmentPopup dialogRef={dialogRef} selectedDepartment={selectedDepartment} />
         </section>
     );
 };

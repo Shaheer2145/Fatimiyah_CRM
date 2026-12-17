@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
-import { Search } from 'lucide-react';
+import { ChevronDown, Search } from 'lucide-react';
 import HeartbeatIcon from '../HeartbeatIcon';
 import DoctorCard from './DoctorCard';
 import DoctorProfileModal from './DoctorProfileModal';
@@ -73,26 +73,35 @@ export default function DoctorsDirectory({ doctors }) {
                         </label>
                         <label className="block min-w-0 text-xs font-semibold text-[#6b6b6b]">
                             Specialization
-                            <select name="specialty" defaultValue={filters.specialty} className="mt-1.5 h-12 w-full rounded-lg border border-[#dbe4e9] bg-[#fbfbfb] px-3 text-sm font-normal text-[#292929] outline-none transition-colors focus:border-[#174c63] focus:ring-2 focus:ring-[#174c63]/15">
-                                <option value="">All Specialties</option>
-                                {specialties.map((specialty) => <option key={specialty} value={specialty}>{specialty}</option>)}
-                            </select>
+                            <span className="relative mt-1.5 block">
+                                <select name="specialty" defaultValue={filters.specialty} className="h-12 w-full appearance-none rounded-lg border border-[#dbe4e9] bg-[#fbfbfb] py-0 pl-3 pr-10 text-sm font-normal text-[#292929] outline-none transition-colors focus:border-[#174c63] focus:ring-2 focus:ring-[#174c63]/15">
+                                    <option value="">All Specialties</option>
+                                    {specialties.map((specialty) => <option key={specialty} value={specialty}>{specialty}</option>)}
+                                </select>
+                                <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#292929]" aria-hidden="true" />
+                            </span>
                         </label>
                         <label className="block min-w-0 text-xs font-semibold text-[#6b6b6b]">
                             Department
-                            <select name="department" defaultValue={filters.department} className="mt-1.5 h-12 w-full rounded-lg border border-[#dbe4e9] bg-[#fbfbfb] px-3 text-sm font-normal text-[#292929] outline-none transition-colors focus:border-[#174c63] focus:ring-2 focus:ring-[#174c63]/15">
-                                <option value="">All Departments</option>
-                                {departments.map((department) => <option key={department} value={department}>{department}</option>)}
-                            </select>
+                            <span className="relative mt-1.5 block">
+                                <select name="department" defaultValue={filters.department} className="h-12 w-full appearance-none rounded-lg border border-[#dbe4e9] bg-[#fbfbfb] py-0 pl-3 pr-10 text-sm font-normal text-[#292929] outline-none transition-colors focus:border-[#174c63] focus:ring-2 focus:ring-[#174c63]/15">
+                                    <option value="">All Departments</option>
+                                    {departments.map((department) => <option key={department} value={department}>{department}</option>)}
+                                </select>
+                                <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#292929]" aria-hidden="true" />
+                            </span>
                         </label>
                         <label className="block min-w-0 text-xs font-semibold text-[#6b6b6b]">
                             Availability
-                            <select name="availability" defaultValue={filters.availability} className="mt-1.5 h-12 w-full rounded-lg border border-[#dbe4e9] bg-[#fbfbfb] px-3 text-sm font-normal text-[#292929] outline-none transition-colors focus:border-[#174c63] focus:ring-2 focus:ring-[#174c63]/15">
-                                <option value="">Any Day</option>
-                                {availabilityOptions.slice(1).map((day) => <option key={day} value={day}>{day}</option>)}
-                            </select>
+                            <span className="relative mt-1.5 block">
+                                <select name="availability" defaultValue={filters.availability} className="h-12 w-full appearance-none rounded-lg border border-[#dbe4e9] bg-[#fbfbfb] py-0 pl-3 pr-10 text-sm font-normal text-[#292929] outline-none transition-colors focus:border-[#174c63] focus:ring-2 focus:ring-[#174c63]/15">
+                                    <option value="">Any Day</option>
+                                    {availabilityOptions.slice(1).map((day) => <option key={day} value={day}>{day}</option>)}
+                                </select>
+                                <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#292929]" aria-hidden="true" />
+                            </span>
                         </label>
-                        <button type="submit" className="inline-flex h-12 items-center justify-center rounded-lg bg-[#d0474f] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#bd3c45] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#174c63]">Search</button>
+                        <button type="submit" className="inline-flex h-12 items-center justify-center rounded-lg border-0 bg-[#d0474f] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#bd3c45] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#174c63]">Search</button>
                     </div>
                 </form>
             </section>

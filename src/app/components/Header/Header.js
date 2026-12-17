@@ -4,13 +4,13 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import Image from '../SiteImage';
 import Letter from "../../assets/Letter.png";
 import phone from "../../assets/phone.png";
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
 const styles = {
     header: 'relative z-[1100] w-full bg-white',
     topBar: 'relative mx-auto w-full max-w-[1920px] bg-white px-10 py-2 text-[14px] max-[1600px]:py-1 max-[1024px]:pr-10 max-[1024px]:pb-0 max-[1024px]:pl-1 max-[800px]:flex max-[800px]:flex-col max-[800px]:justify-center max-[426px]:flex-nowrap max-[426px]:px-3 max-[426px]:py-0',
-    topBarContent: 'box-border flex items-center justify-end gap-6 px-8 max-[1600px]:py-2 max-[1024px]:px-6 max-[1024px]:py-0 max-[426px]:w-full max-[426px]:gap-2 max-[426px]:px-0 max-[426px]:py-[6px] max-[376px]:justify-center max-[376px]:py-[10px] max-[320px]:py-0',
+    topBarContent: 'box-border flex items-center justify-end gap-6 px-8 max-[1600px]:py-2 max-[1024px]:px-6 max-[1024px]:py-0 max-[426px]:w-full max-[426px]:gap-2 max-[426px]:px-0 max-[426px]:py-[6px] max-[376px]:py-[10px] max-[320px]:py-0',
     topLinks: 'flex items-center gap-[15px] font-medium text-[#666] max-[426px]:min-w-0 max-[426px]:gap-2 max-[426px]:p-0',
     linkItem: 'flex items-center gap-2 max-[426px]:min-w-0 max-[426px]:gap-1',
     letter: 'text-[16px] font-normal underline max-[426px]:text-[11px] max-[426px]:whitespace-nowrap',
@@ -18,7 +18,10 @@ const styles = {
     navText: 'inline max-[376px]:hidden',
     letterImage: 'h-6 w-6 max-[426px]:h-4 max-[426px]:w-4',
     phoneImage: 'h-6 w-6 max-[426px]:h-4 max-[426px]:w-4',
-    donateBtn: 'font-[family-name:var(--font-poppins)] flex h-[33px] w-[102px] items-center justify-center rounded border-0 bg-[#09b200] px-5 py-[6px] text-[16px] font-medium text-white transition-colors duration-300 hover:bg-[#10164f] max-[1600px]:h-[30px] max-[1600px]:w-[90px] max-[1600px]:text-[14px] max-[1024px]:h-5 max-[1024px]:w-[60px] max-[1024px]:text-[12px] max-[426px]:h-[26px] max-[426px]:w-[58px] max-[426px]:flex-[0_0_58px] max-[426px]:px-[5px] max-[426px]:py-0 max-[426px]:text-[11px]',
+    donateButton: 'fixed z-[1200] flex h-[33px] w-[102px] items-center justify-center rounded border-0 bg-[#09b200] px-5 py-[6px] font-[family-name:var(--font-poppins)] text-[16px] font-medium text-white transition-[top,right,rotate] duration-500 ease-[cubic-bezier(.39,-.16,.4,1.21)] hover:bg-[#10164f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] motion-reduce:transition-none max-[1600px]:h-[30px] max-[1600px]:w-[90px] max-[1600px]:text-[14px] max-[1024px]:h-5 max-[1024px]:w-[60px] max-[1024px]:text-xs max-[800px]:h-[26px] max-[800px]:w-[58px] max-[800px]:px-[5px] max-[800px]:py-0 max-[800px]:text-[11px]',
+    donateButtonTop: 'right-[72px] top-2 max-[1600px]:right-[72px] max-[1600px]:top-3 max-[1024px]:right-16 max-[800px]:right-16 max-[800px]:top-[6px] max-[426px]:right-3',
+    donateButtonDocked: 'right-[-28px] top-[98px] -rotate-90 max-[1600px]:right-[-23px] max-[1600px]:top-[94px] max-[1024px]:right-[-13px] max-[1024px]:top-[84px] max-[800px]:right-[-9px] max-[800px]:top-[calc(50vh-10px)] max-[426px]:right-[-9px] max-[426px]:top-[calc(50vh-13px)]',
+    donateSlot: 'ml-2 h-[33px] w-[114px] shrink-0 max-[1600px]:h-[30px] max-[1600px]:w-[102px] max-[1024px]:h-5 max-[1024px]:w-[72px] max-[800px]:h-[26px] max-[800px]:w-[70px] max-[426px]:ml-1 max-[800px]:flex-[0_0_70px]',
     navbar: 'sticky mb-8 flex h-[131px] items-center justify-center px-16 max-[1600px]:mb-7 max-[1600px]:h-[110px] max-[1440px]:mb-6 max-[1440px]:h-[100px] max-[1024px]:mb-5 max-[1024px]:h-20 max-[800px]:mb-[14px] max-[800px]:h-auto max-[800px]:px-6 max-[800px]:py-[15px] max-[426px]:px-5 max-[426px]:py-3 max-[376px]:px-4 max-[376px]:py-[10px] max-[320px]:px-3 max-[320px]:py-2',
     navContent: 'mx-auto flex w-full max-w-[1920px] items-center justify-between min-[1921px]:max-[2560px]:px-[60px] min-[1921px]:max-[2560px]:py-5 max-[1600px]:max-w-[1440px] max-[1440px]:max-w-[1280px]',
     logo: 'aspect-[203/107] transition-all duration-300 max-[1600px]:h-[90px] max-[1600px]:w-[180px] max-[1440px]:h-20 max-[1440px]:w-40 max-[1024px]:h-[60px] max-[1024px]:w-[120px] max-[800px]:mt-0 max-[800px]:h-auto max-[800px]:w-[120px] max-[426px]:w-[110px] max-[376px]:w-[100px] max-[320px]:w-[90px]',
@@ -42,7 +45,30 @@ const styles = {
 const Header = ({ headerData }) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isServicesOpen, setIsServicesOpen] = useState(false);
+    const [isDonateVertical, setIsDonateVertical] = useState(false);
+    const donateSlotRef = useRef(null);
     const pathname = usePathname();
+
+    useEffect(() => {
+        const donateSlot = donateSlotRef.current;
+        if (!donateSlot) return;
+
+        const updateDonateOrientation = () => {
+            const shouldBeVertical = donateSlot.getBoundingClientRect().bottom <= 0;
+            setIsDonateVertical((isVertical) => (
+                isVertical === shouldBeVertical ? isVertical : shouldBeVertical
+            ));
+        };
+
+        updateDonateOrientation();
+        window.addEventListener('scroll', updateDonateOrientation, { passive: true });
+        window.addEventListener('resize', updateDonateOrientation);
+
+        return () => {
+            window.removeEventListener('scroll', updateDonateOrientation);
+            window.removeEventListener('resize', updateDonateOrientation);
+        };
+    }, []);
 
     const closeNavigation = () => {
         setIsMobileMenuOpen(false);
@@ -73,10 +99,20 @@ const Header = ({ headerData }) => {
                             <a className={styles.phone} href="tel:+9221111012014"><span className={styles.navText}>021 111 012 014</span></a>
                         </div>
 
-                        <Link href="/donate" className={styles.donateBtn}>Donate</Link>
+                        <span ref={donateSlotRef} className={styles.donateSlot} aria-hidden="true" />
                     </div>
                 </div>
             </div>
+
+            <Link
+                href="/donate"
+                className={`${styles.donateButton} ${isDonateVertical ? styles.donateButtonDocked : styles.donateButtonTop} ${isMobileMenuOpen ? 'pointer-events-none opacity-0' : ''}`}
+                aria-label="Donate to Fatimiyah Hospital"
+                aria-hidden={isMobileMenuOpen}
+                tabIndex={isMobileMenuOpen ? -1 : undefined}
+            >
+                <span className="whitespace-nowrap">Donate</span>
+            </Link>
 
 
             <div className={`${styles.navbar} mt-[16px] max-[800px]:mt-[12px]`}>
