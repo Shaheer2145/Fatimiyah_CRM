@@ -47,8 +47,8 @@ export default function InfoCard({ title, description, icon, iconName, href, onA
     };
     const heading = `${variant === 'wellness' ? 'mb-3' : variant === 'serviceCompact' || variant === 'service' ? 'mb-2' : variant === 'capability' || variant === 'aboutBenefit' || variant === 'careerBenefit' ? 'mb-[14px]' : 'mb-4'} text-[30px] max-[768px]:text-[24px] ${variant === 'wellness' ? 'font-semibold leading-snug' : ''}`;
     const actionClass = variant === 'wellness'
-        ? 'mt-5 inline-flex text-sm font-semibold text-[#d0474f] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63]'
-        : `${variant === 'service' ? 'm-0 p-0' : 'mt-auto pt-6'} cursor-pointer border-0 bg-transparent font-[family-name:var(--font-poppins)] text-[16px] font-medium leading-[1.5] text-[#d0474f] no-underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63]`;
+        ? 'mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#d0474f] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63]'
+        : `${variant === 'service' ? 'm-0 p-0' : 'mt-auto pt-6'} inline-flex items-center gap-2 cursor-pointer border-0 bg-transparent font-[family-name:var(--font-poppins)] text-[16px] font-medium leading-[1.5] text-[#d0474f] no-underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63]`;
     const WellnessIcon = iconName ? iconComponents[iconName] : null;
     const rawIconSource = typeof icon === 'string' ? icon : icon?.url || icon?.src || null;
     const iconSource = typeof rawIconSource === 'string' && /^(\/|https?:\/\/|data:image\/|blob:)/i.test(rawIconSource)
@@ -65,7 +65,7 @@ export default function InfoCard({ title, description, icon, iconName, href, onA
             <h3 className={`font-semibold text-[#292929] ${variant === 'serviceCompact' ? 'leading-[1.5] max-[768px]:leading-[1.4]' : 'leading-[1.35]'} ${heading}`}>{title}</h3>
             {description && <p className={`${variant === 'wellness' ? 'text-sm leading-6' : variant === 'serviceCompact' ? 'font-[family-name:var(--font-poppins)] text-[16px] leading-6 max-[768px]:text-[14px] max-[768px]:leading-5' : 'text-[15px] leading-[1.6]'} text-[#555]`}>{description}</p>}
         </div>
-        {href && <Link href={href} className={actionClass}>{actionLabel}<span aria-hidden="true" className="inline-block transition-[translate] duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none"> →</span></Link>}
-        {onAction && <button type="button" className={actionClass} onClick={onAction} aria-label={`${actionLabel} about ${title}`}>{actionLabel}<span aria-hidden="true" className="inline-block transition-[translate] duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none"> →</span></button>}
+        {href && <Link href={href} className={actionClass}>{actionLabel}<span aria-hidden="true" className="inline-block transition-[translate] duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none">→</span></Link>}
+        {onAction && <button type="button" className={actionClass} onClick={onAction} aria-label={`${actionLabel} about ${title}`}>{actionLabel}<span aria-hidden="true" className="inline-block transition-[translate] duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none">→</span></button>}
     </ScrollReveal>;
 }
