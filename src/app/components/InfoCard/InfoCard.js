@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useRef, useState } from 'react';
 import Image from '../SiteImage';
 import Link from 'next/link';
 import styles from './InfoCard.module.css';
@@ -11,36 +11,27 @@ const iconComponents = { handHeart: HandHeart, syringe: Syringe, apple: Apple, c
 const revealDelayClasses = ['[--card-enter-delay:0ms]', '[--card-enter-delay:45ms]', '[--card-enter-delay:90ms]', '[--card-enter-delay:135ms]', '[--card-enter-delay:180ms]', '[--card-enter-delay:225ms]', '[--card-enter-delay:270ms]', '[--card-enter-delay:315ms]'];
 
 export default function InfoCard({ title, description, icon, iconName, href, onAction, actionLabel = 'Learn More', variant = 'home', number, index }) {
-    const animationFrameRef = useRef(null);
-    const pointerPositionRef = useRef(null);
+    const pointerZoneRef = useRef('center');
+    const [pointerZone, setPointerZone] = useState('center');
 
-    useEffect(() => () => {
-        if (animationFrameRef.current !== null) {
-            window.cancelAnimationFrame(animationFrameRef.current);
-        }
-    }, []);
+    const updatePointerZone = (zone) => {
+        if (pointerZoneRef.current === zone) return;
+        pointerZoneRef.current = zone;
+        setPointerZone(zone);
+    };
 
     const handlePointerMove = (event) => {
         if ((event.pointerType !== 'mouse' && event.pointerType !== 'pen') || !event.isPrimary) return;
 
-        const card = event.currentTarget;
-        const bounds = card.getBoundingClientRect();
-        pointerPositionRef.current = {
-            card,
-            x: event.clientX - bounds.left,
-            y: event.clientY - bounds.top,
-        };
+        const bounds = event.currentTarget.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
 
-        if (animationFrameRef.current !== null) return;
+        const horizontal = (event.clientX - bounds.left) / bounds.width;
+        const vertical = (event.clientY - bounds.top) / bounds.height;
+        const column = horizontal < 0.34 ? 'left' : horizontal > 0.66 ? 'right' : '';
+        const row = vertical < 0.34 ? 'top' : vertical > 0.66 ? 'bottom' : '';
 
-        animationFrameRef.current = window.requestAnimationFrame(() => {
-            const position = pointerPositionRef.current;
-            if (position?.card?.isConnected) {
-                position.card.style.setProperty('--x', `${position.x}px`);
-                position.card.style.setProperty('--y', `${position.y}px`);
-            }
-            animationFrameRef.current = null;
-        });
+        updatePointerZone([row, column].filter(Boolean).join('-') || 'center');
     };
 
     const variants = {
@@ -51,8 +42,8 @@ export default function InfoCard({ title, description, icon, iconName, href, onA
         serviceCompact: 'min-h-[234px] rounded-lg border border-[#e8edf1] shadow-[0_3px_10px_#174c630b] max-[580px]:min-h-[210px]',
         aboutBenefit: 'min-h-[210px] rounded-xl shadow-[0_4px_14px_#0000000d] max-[580px]:min-h-0',
         careerBenefit: 'min-h-[220px] rounded-xl border border-[#e5e7eb] shadow-[0_4px_14px_#0000000d] max-[580px]:min-h-0',
-        wellness: 'min-h-[280px] rounded-2xl border border-[#e7eaf0] shadow-[0_4px_18px_#00000008] hover:border-[#d0474f]/30 hover:shadow-lg',
-        welfare: 'min-h-[220px] rounded-xl shadow-[0_4px_14px_#174c6312] hover:shadow-lg',
+        wellness: 'min-h-[280px] rounded-2xl border border-[#e7eaf0] shadow-[0_4px_18px_#00000008]',
+        welfare: 'min-h-[220px] rounded-xl shadow-[0_4px_14px_#174c6312]',
     };
     const heading = `${variant === 'wellness' ? 'mb-3' : variant === 'serviceCompact' || variant === 'service' ? 'mb-2' : variant === 'capability' || variant === 'aboutBenefit' || variant === 'careerBenefit' ? 'mb-[14px]' : 'mb-4'} text-[30px] max-[768px]:text-[24px] ${variant === 'wellness' ? 'font-semibold leading-snug' : ''}`;
     const actionClass = variant === 'wellness'
@@ -66,7 +57,7 @@ export default function InfoCard({ title, description, icon, iconName, href, onA
     const CardIcon = WellnessIcon || (!iconSource && icon ? Stethoscope : null);
     const padding = variant === 'serviceCompact' ? 'p-6' : variant === 'wellness' ? 'p-6 sm:p-8' : variant === 'service' || variant === 'capability' || variant === 'aboutBenefit' || variant === 'careerBenefit' ? 'p-7' : 'rounded-[10px] p-8';
     const revealDelayClass = Number.isInteger(index) ? revealDelayClasses[index % revealDelayClasses.length] : '';
-    return <ScrollReveal as="article" onPointerMove={handlePointerMove} transitionClassName={styles.scrollRevealTransition} className={`${styles.spotlightCard} group relative flex h-full min-w-0 flex-col items-start bg-white ${padding} ${variant !== 'wellness' ? 'hover:shadow-[0_12px_28px_#174c631c] focus-within:shadow-[0_12px_28px_#174c631c] max-[768px]:p-6' : ''} ${variants[variant] || ''} ${revealDelayClass}`}>
+    return <ScrollReveal as="article" onPointerMove={handlePointerMove} onPointerLeave={() => updatePointerZone('center')} data-hover-zone={pointerZone} transitionClassName={styles.scrollRevealTransition} className={`${styles.spotlightCard} group relative flex h-full min-w-0 flex-col items-start bg-white ${padding} ${variant !== 'wellness' ? 'focus-within:shadow-[0_12px_28px_#174c631c] max-[768px]:p-6' : ''} ${variants[variant] || ''} ${revealDelayClass}`}>
         {(iconSource || CardIcon || number) && <div className={variant === 'serviceCompact' ? 'mb-4 flex h-12 w-12 shrink-0 items-center text-[#d0474f]' : variant === 'welfare' ? `mb-5 flex h-12 w-12 shrink-0 items-center justify-center ${number ? 'rounded-full bg-[#174c63] text-white' : 'text-[#d0474f]'}` : variant === 'wellness' ? 'mb-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fdf0f1] text-[#d0474f]' : `mb-5 flex h-12 shrink-0 items-center ${variant === 'service' ? 'w-12' : ''} ${variant === 'aboutBenefit' || variant === 'careerBenefit' ? 'text-[#d0474f]' : ''}`}>
             {number ? <span className="text-lg font-semibold">{number}</span> : CardIcon ? <CardIcon aria-hidden="true" className="text-[#d0474f]" size={variant === 'serviceCompact' ? 24 : 26} /> : iconSource ? <Image className={variant === 'serviceCompact' ? 'h-12 w-12 object-contain' : 'h-10 w-10 object-contain'} src={iconSource} alt="" width={48} height={48} /> : null}
         </div>}
