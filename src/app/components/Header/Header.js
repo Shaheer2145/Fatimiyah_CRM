@@ -20,7 +20,7 @@ const styles = {
     phoneImage: 'h-6 w-6 max-[426px]:h-4 max-[426px]:w-4',
     donateButton: 'fixed z-[1200] flex h-[33px] w-[102px] items-center justify-center rounded border-0 bg-[#09b200] px-5 py-[6px] font-[family-name:var(--font-poppins)] text-[16px] font-medium text-white transition-[top,right,rotate] duration-500 ease-[cubic-bezier(.39,-.16,.4,1.21)] hover:bg-[#10164f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] motion-reduce:transition-none max-[1600px]:h-[30px] max-[1600px]:w-[90px] max-[1600px]:text-[14px] max-[1024px]:h-5 max-[1024px]:w-[60px] max-[1024px]:text-xs max-[800px]:h-[26px] max-[800px]:w-[58px] max-[800px]:px-[5px] max-[800px]:py-0 max-[800px]:text-[11px]',
     donateButtonTop: 'right-[72px] top-2 max-[1600px]:right-[72px] max-[1600px]:top-3 max-[1024px]:right-16 max-[800px]:right-16 max-[800px]:top-[6px] max-[426px]:right-3',
-    donateButtonDocked: 'right-[-28px] top-[98px] -rotate-90 max-[1600px]:right-[-23px] max-[1600px]:top-[94px] max-[1024px]:right-[-13px] max-[1024px]:top-[84px] max-[800px]:right-[-9px] max-[800px]:top-[calc(50vh-10px)] max-[426px]:right-[-9px] max-[426px]:top-[calc(50vh-13px)]',
+    donateButtonDocked: 'right-[-28px] top-[98px] -rotate-90 max-[1600px]:right-[-23px] max-[1600px]:top-[94px] max-[1024px]:right-[-13px] max-[1024px]:top-[84px] max-[800px]:right-[-9px]',
     donateSlot: 'ml-2 h-[33px] w-[114px] shrink-0 max-[1600px]:h-[30px] max-[1600px]:w-[102px] max-[1024px]:h-5 max-[1024px]:w-[72px] max-[800px]:h-[26px] max-[800px]:w-[70px] max-[426px]:ml-1 max-[800px]:flex-[0_0_70px]',
     navbar: 'sticky mb-8 flex h-[131px] items-center justify-center px-16 max-[1600px]:mb-7 max-[1600px]:h-[110px] max-[1440px]:mb-6 max-[1440px]:h-[100px] max-[1024px]:mb-5 max-[1024px]:h-20 max-[800px]:mb-[14px] max-[800px]:h-auto max-[800px]:px-6 max-[800px]:py-[15px] max-[426px]:px-5 max-[426px]:py-3 max-[376px]:px-4 max-[376px]:py-[10px] max-[320px]:px-3 max-[320px]:py-2',
     navContent: 'mx-auto flex w-full max-w-[1920px] items-center justify-between min-[1921px]:max-[2560px]:px-[60px] min-[1921px]:max-[2560px]:py-5 max-[1600px]:max-w-[1440px] max-[1440px]:max-w-[1280px]',
@@ -28,17 +28,19 @@ const styles = {
     image: 'block h-[107px] w-[203px] max-[1600px]:h-[90px] max-[1600px]:w-[180px] max-[1440px]:h-20 max-[1440px]:w-40 max-[1024px]:h-[60px] max-[1024px]:w-[120px] max-[800px]:h-auto max-[800px]:w-full',
     mobileToggle: 'z-[1100] hidden cursor-pointer border-0 bg-transparent p-0 outline-none max-[800px]:block',
     desktopOnlyContact: 'flex items-center gap-3 max-[800px]:hidden',
-    nav: 'flex items-center justify-center max-[800px]:fixed max-[800px]:top-0 max-[800px]:z-[1000] max-[800px]:h-screen max-[800px]:w-full max-[800px]:max-w-[320px] max-[800px]:flex-col max-[800px]:gap-[30px] max-[800px]:border-l max-[800px]:border-[#f0f0f0] max-[800px]:bg-white max-[800px]:px-10 max-[800px]:py-[100px] max-[800px]:shadow-[-10px_0_30px_rgba(0,0,0,.1)] max-[800px]:transition-[right] max-[800px]:duration-[400ms] max-[426px]:w-[280px] max-[426px]:px-6 max-[426px]:py-[70px] max-[376px]:w-[250px] max-[320px]:w-full motion-reduce:transition-none',
+    nav: 'flex items-center justify-center max-[800px]:fixed max-[800px]:top-0 max-[800px]:z-[1000] max-[800px]:h-dvh max-[800px]:w-full max-[800px]:max-w-[320px] max-[800px]:flex-col max-[800px]:items-stretch max-[800px]:justify-start max-[800px]:gap-0 max-[800px]:overflow-y-auto max-[800px]:border-l max-[800px]:border-[#f0f0f0] max-[800px]:bg-white max-[800px]:px-6 max-[800px]:py-6 max-[800px]:shadow-[-10px_0_30px_rgba(0,0,0,.1)] max-[800px]:transition-[right] max-[800px]:duration-[400ms] max-[426px]:w-[280px] max-[426px]:px-6 max-[426px]:py-6 max-[376px]:w-[250px] max-[320px]:w-full motion-reduce:transition-none',
     mobileNavOpen: 'max-[800px]:right-0',
+    mobileNavBrand: 'hidden max-[800px]:mb-8 max-[800px]:flex max-[800px]:w-full max-[800px]:shrink-0 max-[800px]:items-center max-[800px]:justify-between',
+    mobileNavLogo: 'block h-auto w-[120px] max-[426px]:w-[110px] max-[376px]:w-[100px] max-[320px]:w-[90px]',
     navLinks: 'flex items-center gap-7 max-[1600px]:gap-8 max-[1440px]:gap-6 max-[1024px]:gap-5 [&>li>a]:relative [&>li>a]:flex [&>li>a]:items-center [&>li>a]:whitespace-nowrap [&>li>a]:text-[16px] [&>li>a]:font-normal [&>li>a]:leading-[26px] [&>li>a]:text-[#222] [&>li>a]:no-underline [&>li>a:hover]:font-bold [&>li>a:focus-visible]:rounded-sm [&>li>a:focus-visible]:outline-2 [&>li>a:focus-visible]:outline-offset-4 [&>li>a:focus-visible]:outline-[#174c63] max-[1600px]:[&>li>a]:text-[15px] max-[1024px]:[&>li>a]:text-[13px]',
     navLabel: 'grid [&>span]:col-start-1 [&>span]:row-start-1 [&>span]:whitespace-nowrap after:invisible after:pointer-events-none after:col-start-1 after:row-start-1 after:whitespace-nowrap after:font-bold after:content-[attr(data-label)]',
     active: '!font-bold after:absolute after:-bottom-[15px] after:left-0 after:h-0.5 after:w-full after:bg-[#d0474f] after:content-[\'\']',
     dropdownContainer: 'group relative',
     dropdownOpen: 'is-open',
     dropdownTrigger: 'relative flex cursor-pointer items-center gap-[5px] whitespace-nowrap border-0 bg-transparent p-0 font-[family-name:var(--font-poppins)] text-[16px] font-normal leading-[26px] text-[#222] hover:font-bold focus-visible:rounded-sm focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] max-[1600px]:text-[15px] max-[1024px]:text-[13px] max-[800px]:min-h-7 max-[800px]:w-full max-[800px]:justify-between',
-    dropdownMenu: 'absolute top-full left-1/2 z-20 m-0 min-w-[160px] -translate-x-1/2 translate-y-[6px] list-none rounded-md border border-[#e8e8e8] bg-white p-2 opacity-0 invisible pointer-events-none shadow-[0_8px_24px_rgba(0,0,0,.12)] transition-[opacity,transform,visibility] duration-[160ms] min-[801px]:group-hover:visible min-[801px]:group-hover:pointer-events-auto min-[801px]:group-hover:translate-y-0 min-[801px]:group-hover:opacity-100 min-[801px]:group-focus-within:visible min-[801px]:group-focus-within:pointer-events-auto min-[801px]:group-focus-within:translate-y-0 min-[801px]:group-focus-within:opacity-100 max-[800px]:static max-[800px]:mt-2 max-[800px]:w-full max-[800px]:min-w-0 max-[800px]:translate-x-0 max-[800px]:translate-y-0 max-[800px]:rounded-none max-[800px]:border-0 max-[800px]:bg-[#f9f9f9] max-[800px]:py-0 max-[800px]:pr-0 max-[800px]:pl-3 max-[800px]:shadow-none [&_a]:block [&_a]:whitespace-nowrap [&_a]:rounded [&_a]:px-3 [&_a]:py-2 [&_a]:text-[14px] [&_a]:font-normal [&_a]:leading-[22px] [&_a]:text-[#222] [&_a:hover]:bg-[#f5f7f8] [&_a:hover]:font-semibold [&_a:hover]:text-[#174c63] [&_a:focus-visible]:bg-[#f5f7f8] [&_a:focus-visible]:font-semibold [&_a:focus-visible]:text-[#174c63] motion-reduce:transition-none',
-    mobileActions: 'hidden max-[800px]:mt-2 max-[800px]:flex max-[800px]:flex-col max-[800px]:gap-3 max-[800px]:[&_a]:h-11 max-[800px]:[&_a]:min-h-11 max-[800px]:[&_a]:w-full max-[800px]:[&_a]:!text-[14px]',
-    contactBtnNav: 'inline-flex box-border h-12 min-h-12 items-center justify-center gap-[10px] rounded-md border-0 bg-[#174c63] px-9 py-[15px] font-[family-name:var(--font-poppins)] text-[16px] !font-bold text-white outline-none transition-[background-color,box-shadow] duration-300 hover:bg-[#123c4f] hover:shadow-[0_4px_12px_rgba(23,76,99,.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] max-[1600px]:px-7 max-[1600px]:py-3 max-[1600px]:text-[15px] max-[1024px]:px-5 max-[1024px]:py-[10px] max-[1024px]:text-[12px] motion-reduce:transition-none',
+    dropdownMenu: 'absolute top-full left-1/2 z-20 m-0 min-w-[160px] -translate-x-1/2 translate-y-[6px] list-none rounded-md border border-[#e8e8e8] bg-white p-2 opacity-0 invisible pointer-events-none shadow-[0_8px_24px_rgba(0,0,0,.12)] transition-[opacity,transform,visibility] duration-[160ms] min-[801px]:group-hover:visible min-[801px]:group-hover:pointer-events-auto min-[801px]:group-hover:translate-y-0 min-[801px]:group-hover:opacity-100 min-[801px]:group-focus-within:visible min-[801px]:group-focus-within:pointer-events-auto min-[801px]:group-focus-within:translate-y-0 min-[801px]:group-focus-within:opacity-100 max-[800px]:visible max-[800px]:static max-[800px]:mt-0 max-[800px]:max-h-0 max-[800px]:w-full max-[800px]:min-w-0 max-[800px]:translate-x-0 max-[800px]:translate-y-0 max-[800px]:overflow-hidden max-[800px]:rounded-none max-[800px]:border-0 max-[800px]:bg-[#f9f9f9] max-[800px]:py-0 max-[800px]:pr-0 max-[800px]:pl-3 max-[800px]:shadow-none max-[800px]:opacity-0 max-[800px]:pointer-events-none max-[800px]:transition-[max-height,margin,opacity] max-[800px]:duration-300 max-[800px]:ease-in-out [&_a]:block [&_a]:whitespace-nowrap [&_a]:rounded [&_a]:px-3 [&_a]:py-2 [&_a]:text-[14px] [&_a]:font-normal [&_a]:leading-[22px] [&_a]:text-[#222] [&_a:hover]:bg-[#f5f7f8] [&_a:hover]:font-semibold [&_a:hover]:text-[#174c63] [&_a:focus-visible]:bg-[#f5f7f8] [&_a:focus-visible]:font-semibold [&_a:focus-visible]:text-[#174c63] motion-reduce:transition-none',
+    mobileActions: 'hidden max-[800px]:mt-8 max-[800px]:flex max-[800px]:flex-col max-[800px]:gap-3 max-[800px]:[&_a]:h-11 max-[800px]:[&_a]:min-h-11 max-[800px]:[&_a]:w-full max-[800px]:[&_a]:!text-[14px]',
+    contactBtnNav: 'inline-flex box-border h-12 min-h-12 items-center justify-center gap-[10px] rounded-md border-0 bg-[#174c63] px-9 py-[15px] font-[family-name:var(--font-poppins)] text-[16px] !font-bold !text-white outline-none transition-[background-color,box-shadow] duration-300 hover:bg-[#123c4f] hover:shadow-[0_4px_12px_rgba(23,76,99,.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] max-[1600px]:px-7 max-[1600px]:py-3 max-[1600px]:text-[15px] max-[1024px]:px-5 max-[1024px]:py-[10px] max-[1024px]:text-[12px] motion-reduce:transition-none',
     findDoctorBtn: 'inline-flex box-border h-12 min-h-12 items-center justify-center whitespace-nowrap rounded-md border border-[#174c63] bg-white px-6 font-[family-name:var(--font-poppins)] text-[14px] font-semibold text-[#174c63] transition-colors duration-200 hover:bg-[#174c63] hover:text-white focus-visible:bg-[#174c63] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] motion-reduce:transition-none',
 };
 
@@ -48,6 +50,37 @@ const Header = ({ headerData }) => {
     const [isDonateVertical, setIsDonateVertical] = useState(false);
     const donateSlotRef = useRef(null);
     const pathname = usePathname();
+
+    useEffect(() => {
+        if (!isMobileMenuOpen) return undefined;
+
+        const root = document.documentElement;
+        root.classList.add('mobile-nav-open');
+        document.body.classList.add('mobile-nav-open');
+
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                setIsMobileMenuOpen(false);
+                setIsServicesOpen(false);
+            }
+        };
+        const handleResize = () => {
+            if (window.innerWidth > 800) {
+                setIsMobileMenuOpen(false);
+                setIsServicesOpen(false);
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        window.addEventListener('resize', handleResize);
+
+        return () => {
+            root.classList.remove('mobile-nav-open');
+            document.body.classList.remove('mobile-nav-open');
+            window.removeEventListener('keydown', handleKeyDown);
+            window.removeEventListener('resize', handleResize);
+        };
+    }, [isMobileMenuOpen]);
 
     useEffect(() => {
         const donateSlot = donateSlotRef.current;
@@ -136,7 +169,7 @@ const Header = ({ headerData }) => {
 
                     <button
                         type="button"
-                        className={styles.mobileToggle}
+                        className={`${styles.mobileToggle} ${isMobileMenuOpen ? 'max-[800px]:hidden' : ''}`}
                         onClick={() => setIsMobileMenuOpen((open) => !open)}
                         aria-label={isMobileMenuOpen ? 'Close navigation' : 'Open navigation'}
                         aria-expanded={isMobileMenuOpen}
@@ -145,7 +178,38 @@ const Header = ({ headerData }) => {
                     </button>
 
 
+                    {isMobileMenuOpen && (
+                        <button
+                            type="button"
+                            aria-label="Close navigation menu"
+                            className="fixed inset-0 z-[950] cursor-default border-0 bg-[#101820]/20 p-0 backdrop-blur-[3px] min-[801px]:hidden"
+                            onClick={closeNavigation}
+                        />
+                    )}
+
                     <nav className={`${styles.nav} ${isMobileMenuOpen ? styles.mobileNavOpen : 'max-[800px]:-right-full'}`}>
+                        <div className={styles.mobileNavBrand}>
+                            <Link href="/" onClick={closeNavigation} aria-label="Fatimiyah Hospital home">
+                                {headerData?.media?.url && (
+                                    <Image
+                                        src={`${PAYLOAD_URL}${headerData.media.url}`}
+                                        alt={headerData.media.alt || 'Fatimiyah Hospital'}
+                                        className={styles.mobileNavLogo}
+                                        width={headerData.media.width || 203}
+                                        height={headerData.media.height || 107}
+                                        unoptimized
+                                    />
+                                )}
+                            </Link>
+                            <button
+                                type="button"
+                                aria-label="Close navigation menu"
+                                className="flex h-10 w-10 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-[#222]"
+                                onClick={closeNavigation}
+                            >
+                                <X size={28} aria-hidden="true" />
+                            </button>
+                        </div>
                         <ul className={`${styles.navLinks} ${isMobileMenuOpen ? 'max-[800px]:flex max-[800px]:w-full max-[800px]:flex-col max-[800px]:items-start max-[800px]:gap-6 max-[426px]:gap-5 max-[320px]:gap-4 max-[800px]:[&>li]:w-full max-[800px]:[&>li>a]:min-h-7' : 'max-[800px]:hidden'}`}>
                             <li>
                                 <Link
@@ -179,7 +243,9 @@ const Header = ({ headerData }) => {
                             </li>
                             <li
                                 className={`${styles.dropdownContainer} ${isServicesOpen ? styles.dropdownOpen : ''}`}
-                                onMouseLeave={() => setIsServicesOpen(false)}
+                                onMouseLeave={() => {
+                                    if (window.innerWidth > 800) setIsServicesOpen(false);
+                                }}
                             >
                                 <button
                                     type="button"
@@ -193,9 +259,9 @@ const Header = ({ headerData }) => {
                                     }}
                                 >
                                     <span className={styles.navLabel} data-label="Services"><span>Services</span></span>
-                                    <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
+                                    <ChevronDown size={16} strokeWidth={2} aria-hidden="true" className={`transition-transform duration-300 ease-in-out motion-reduce:transition-none ${isServicesOpen ? 'rotate-180' : 'rotate-0'}`} />
                                 </button>
-                                <ul id="services-menu" className={`${styles.dropdownMenu} ${isServicesOpen ? 'visible pointer-events-auto translate-y-0 opacity-100 max-[800px]:block' : 'max-[800px]:hidden'}`}>
+                                <ul id="services-menu" aria-hidden={isMobileMenuOpen && !isServicesOpen} inert={isMobileMenuOpen && !isServicesOpen} className={`${styles.dropdownMenu} ${isServicesOpen ? 'visible pointer-events-auto translate-y-0 opacity-100 max-[800px]:mt-2 max-[800px]:!max-h-[240px] max-[800px]:opacity-100 max-[800px]:pointer-events-auto' : ''}`}>
                                     <li><Link href="/diagnostic-services" onClick={closeNavigation}>Diagnostic Services</Link></li>
                                     {[1, 2, 3].map((option) => (
                                         <li key={option}>

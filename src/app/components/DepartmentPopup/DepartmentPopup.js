@@ -48,7 +48,7 @@ export default function DepartmentPopup({ dialogRef, selectedDepartment }) {
         <>
             <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,391px)] gap-8 p-8 max-[700px]:grid-cols-1 max-[700px]:gap-6 max-[700px]:px-5 max-[700px]:py-6">
             <div className="flex min-w-0 flex-col items-start gap-5 text-[16px] leading-[1.5] text-[#555]">
-                <div><p className="flex items-center gap-[5px] text-[14px] font-semibold uppercase text-[#d0474f] [&_svg]:h-auto [&_svg]:w-[27px]">Department Overview <HeartbeatIcon /></p><h3 className="mt-3 text-[24px] font-medium leading-[1.4] text-[#2b2b2b]">{departmentName || 'Internal Medicine'}</h3></div>
+                <div><p className="flex items-center text-[14px] font-semibold uppercase text-[#d0474f] [&_svg]:h-auto [&_svg]:w-[27px]">Department Overview <HeartbeatIcon /></p><h3 className="mt-3 text-[24px] font-medium leading-[1.4] text-[#2b2b2b]">{departmentName || 'Internal Medicine'}</h3></div>
                 <p className="text-[12px] text-[#555]">{overviewText}</p>
                 <p>{careDetails}</p>
                 <p>{serviceDetails}</p>

@@ -31,7 +31,7 @@ const processSteps = ['Book a Test', 'Sample Collection', 'Labelling & Registrat
 
 function SectionHeading({ eyebrow, title, description }) {
     return <header className="flex w-full flex-col items-center gap-3 text-center">
-        <p className="flex items-center gap-1 text-[20px] font-semibold uppercase tracking-[.3px] text-[#d0474f]">{eyebrow}<HeartbeatIcon /></p>
+        <p className="flex items-center text-[20px] font-semibold uppercase tracking-[.3px] text-[#d0474f]">{eyebrow}<HeartbeatIcon /></p>
         <h2 className="text-[clamp(32px,2.5vw,48px)] font-semibold leading-[1.2] text-[#2b2b2b] max-[768px]:text-[clamp(28px,6vw,40px)]">{title}</h2>
         {description && <p className="max-w-[800px] text-[16px] leading-[26px] text-[#555] max-[768px]:text-[15px]">{description}</p>}
     </header>;
@@ -44,7 +44,7 @@ export default function LaboratoryServicesPage() {
         <section className="bg-white px-16 py-[100px] max-[768px]:px-6 max-[768px]:py-16 max-[580px]:px-4 max-[580px]:py-12" aria-labelledby="lab-overview-title">
             <div className="mx-auto grid w-full max-w-[1792px] grid-cols-[minmax(0,1fr)_minmax(360px,760px)] items-center gap-20 max-[1100px]:grid-cols-2 max-[1100px]:gap-10 max-[768px]:grid-cols-1 max-[768px]:gap-9">
                 <div className="flex flex-col items-start gap-7 max-[580px]:gap-5">
-                    <p className="flex items-center gap-1 text-[14px] font-semibold uppercase tracking-[.21px] text-[#d0474f]">About Our Lab <HeartbeatIcon /></p>
+                    <p className="flex items-center text-[14px] font-semibold uppercase tracking-[.21px] text-[#d0474f]">About Our Lab <HeartbeatIcon /></p>
                     <h2 className="text-[clamp(32px,2.5vw,48px)] font-semibold leading-[1.2] text-[#2b2b2b]" id="lab-overview-title">Laboratory Testing You Can Rely On</h2>
                     <div className="grid gap-5 text-[16px] leading-[1.6] text-[#555]">
                         <p>Fatimiyah Labs follows standard procedures of testing for each sample, whether it is drawn at our collection counter, Emergency or Ward room, or at your doorstep.</p>

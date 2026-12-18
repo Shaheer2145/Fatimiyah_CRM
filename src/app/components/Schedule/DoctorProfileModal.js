@@ -26,7 +26,8 @@ export default function DoctorProfileModal({ doctor, onClose }) {
     useEffect(() => {
         if (!doctor) return undefined;
         returnFocusRef.current = document.activeElement;
-        document.body.classList.add('overflow-hidden');
+        document.documentElement.classList.add('overflow-hidden', 'overscroll-none');
+        document.body.classList.add('overflow-hidden', 'overscroll-none');
         const frame = window.requestAnimationFrame(() => setIsVisible(true));
         closeButtonRef.current?.focus();
 
@@ -53,7 +54,8 @@ export default function DoctorProfileModal({ doctor, onClose }) {
         return () => {
             window.cancelAnimationFrame(frame);
             document.removeEventListener('keydown', handleKeyDown);
-            document.body.classList.remove('overflow-hidden');
+            document.documentElement.classList.remove('overflow-hidden', 'overscroll-none');
+            document.body.classList.remove('overflow-hidden', 'overscroll-none');
             window.clearTimeout(closeTimerRef.current);
             returnFocusRef.current?.focus?.();
         };

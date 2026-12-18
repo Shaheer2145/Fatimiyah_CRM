@@ -35,14 +35,14 @@ const wellness = [
 
 function SectionHeading({ eyebrow, children, description, light = false }) {
   return <header className="mx-auto mb-14 max-w-[1792px] px-8 text-center sm:px-10 lg:px-16">
-    <p className="mb-3 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#d0474f] sm:text-base">{eyebrow}<HeartbeatIcon className="h-3 w-8 shrink-0" /></p>
+    <p className="mb-3 flex items-center justify-center text-sm font-semibold uppercase tracking-wide text-[#d0474f] sm:text-base">{eyebrow}<HeartbeatIcon className="h-3 w-8 shrink-0" /></p>
     <h2 className={`text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl ${light ? 'text-white' : 'text-[#2b2b2b]'}`}>{children}</h2>
     {description && <p className="mx-auto mt-3 max-w-3xl text-sm text-[#555] sm:text-base">{description}</p>}
   </header>;
 }
 
 function StoryCard({ item, variant = 'article' }) {
-  return <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_#0000000d] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_#00000018] motion-reduce:transform-none motion-reduce:transition-none">
+  return <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_#0000000d] transition-shadow duration-300 hover:shadow-[0_16px_36px_#00000018]">
     <div className={`${variant === 'campaign' ? 'h-[280px]' : 'h-[220px]'} relative w-full overflow-hidden`}>
       <Image src={item.image} alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 560px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none" />
     </div>
@@ -60,7 +60,7 @@ export default function NewsAndEventsPage() {
   <PageHero title="Fatimiyah News & Events" description="Hospital updates, Health Camps, and Community News" image="/news/news-hero-background.png" breadcrumb={['News & Events']} variant="news" />
   <section className="bg-white py-16 sm:py-20 lg:py-[100px]" aria-labelledby="featured-story">
     <div className="mx-auto max-w-[1792px] px-5 sm:px-10 lg:px-16">
-      <p id="featured-story" className="mb-12 flex items-center justify-center gap-2 text-center text-base font-semibold uppercase tracking-wide text-[#d0474f]">Featured Story <HeartbeatIcon className="h-3 w-8 shrink-0" /></p>
+      <p id="featured-story" className="mb-12 flex items-center justify-center text-center text-base font-semibold uppercase tracking-wide text-[#d0474f]">Featured Story <HeartbeatIcon className="h-3 w-8 shrink-0" /></p>
       <article className="grid overflow-hidden rounded-2xl bg-white shadow-[0_4px_24px_#00000014] lg:min-h-[480px] lg:grid-cols-[1.49fr_1fr]">
        <div className="relative min-h-[260px] sm:min-h-[360px] lg:min-h-full"><Image src="/news/featured-story-large.png" alt="Fatimiyah Hospital team at a community health event" fill priority sizes="(max-width: 1024px) 100vw, 56vw" className="object-cover" /></div>
        <div className="flex flex-col items-start justify-center gap-6 p-6 sm:p-10 lg:p-12">

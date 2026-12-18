@@ -13,7 +13,7 @@ import HeartbeatIcon from '../HeartbeatIcon';
 function SectionHeading({ eyebrow, title, id }) {
     return (
         <header className="mb-9 sm:mb-12">
-            <p className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#d0474f] sm:text-base">{eyebrow}<HeartbeatIcon className="h-3 w-8 shrink-0" /></p>
+            <p className="mb-3 flex items-center text-sm font-semibold uppercase tracking-wide text-[#d0474f] sm:text-base">{eyebrow}<HeartbeatIcon className="h-3 w-8 shrink-0" /></p>
             <h2 id={id} className="text-3xl font-semibold leading-tight text-[#2b2b2b] sm:text-4xl">{title}</h2>
         </header>
     );

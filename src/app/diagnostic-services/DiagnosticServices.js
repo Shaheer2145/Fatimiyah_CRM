@@ -26,7 +26,7 @@ export default function DiagnosticServices() {
         <section className="bg-[#fbfcfd] px-16 py-20 max-[768px]:px-6 max-[768px]:py-12 max-[580px]:px-4 max-[580px]:py-10" aria-labelledby="specialties-title">
             <div className="mx-auto max-w-[1792px]">
                 <div className="mb-12 flex flex-col items-center gap-3 text-center max-[768px]:mb-8">
-                    <p className="flex items-center gap-1 text-[20px] font-semibold uppercase leading-[1.5] text-[#d0474f] max-[768px]:text-[16px]">Our Departments <HeartbeatIcon /></p>
+                    <p className="flex items-center text-[20px] font-semibold uppercase leading-[1.5] text-[#d0474f] max-[768px]:text-[16px]">Our Departments <HeartbeatIcon /></p>
                     <h2 id="specialties-title" className="text-[clamp(30px,2.5vw,48px)] font-semibold leading-[1.25] text-[#2b2b2b]">Our Specialties &amp; Services</h2>
                     <p className="max-w-[800px] text-[16px] leading-[1.5] text-[#555]">From routine blood work to advanced imaging, our diagnostic services deliver timely and accurate results you can trust.</p>
                 </div>

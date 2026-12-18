@@ -108,7 +108,7 @@ export default function DoctorsDirectory({ doctors }) {
 
             <section className="mx-auto w-full max-w-[1792px] px-6 pb-16 pt-10 sm:px-10 sm:pb-20 sm:pt-14 lg:px-16 lg:pt-36" aria-labelledby="clinical-team-title">
                 <header className="mb-10 text-center sm:mb-14">
-                    <p className="mb-3 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#d0474f] sm:text-base">Our Consultants <HeartbeatIcon className="h-3 w-8 shrink-0" /></p>
+                    <p className="mb-3 flex items-center justify-center text-sm font-semibold uppercase tracking-wide text-[#d0474f] sm:text-base">Our Consultants <HeartbeatIcon className="h-3 w-8 shrink-0" /></p>
                     <h2 id="clinical-team-title" className="text-3xl font-semibold leading-tight text-[#2b2b2b] sm:text-4xl lg:text-5xl">Meet Our Clinical Team</h2>
                 </header>
                 <div className="mt-10 space-y-10 sm:mt-14 sm:space-y-12">

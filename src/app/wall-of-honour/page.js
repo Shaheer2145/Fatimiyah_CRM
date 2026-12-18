@@ -120,6 +120,7 @@ export default function WallOfHonourPage() {
                 connectors
                 connectorStyle="solid"
                 align="left"
+                headingClassName="text-2xl"
                 spacing="pt-4 pb-14 sm:pt-5 sm:pb-14 lg:pt-6 lg:pb-14"
                 itemAlign="start"
             />
