@@ -12,5 +12,5 @@ export default function PageHero({ title, description, image, breadcrumb, varian
             <h1 className="text-[clamp(40px,4.17vw,80px)] font-extrabold leading-[1.2] max-[768px]:text-[clamp(36px,8vw,52px)]">{title}</h1>
             {description && <p className="mt-2 max-w-[700px] text-[18px] leading-[1.5] opacity-80 max-[768px]:text-[16px]">{description}</p>}
         </div>
-    </section>;
+    </section>
 }

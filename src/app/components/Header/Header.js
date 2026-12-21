@@ -6,6 +6,7 @@ import Letter from "../../assets/Letter.png";
 import phone from "../../assets/phone.png";
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import FatmiyahLogo from '../../assets/fatmiyahLogo.svg';
 
 const styles = {
     header: 'relative z-[1100] w-full bg-white',
@@ -113,7 +114,7 @@ const Header = ({ headerData }) => {
     const departmentsAreActive = pathname.startsWith('/departments');
     const servicesAreActive = pathname === '/diagnostic-services' || pathname === '/services';
 
-    const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+    // const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
     return (
         <header className={styles.header}>
@@ -153,16 +154,16 @@ const Header = ({ headerData }) => {
 
                     <div className={styles.logo}>
                         <Link href="/">
-                            {headerData?.media?.url && (
-                                <Image
-                                    src={headerData?.media?.url ? `${PAYLOAD_URL}${headerData?.media?.url}` : 'no image'}
-                                    alt={headerData?.media.alt}
-                                    className={styles.image}
-                                    width={headerData?.media.width || 203}
-                                    height={headerData?.media.height || 107}
-                                    unoptimized
-                                />
-                            )}
+
+                            <Image
+                                src={FatmiyahLogo}
+                                alt="logo"
+                                className={styles.image}
+                                width={203}
+                                height={107}
+                                unoptimized
+                            />
+
                         </Link>
                     </div>
 

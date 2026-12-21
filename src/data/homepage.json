@@ -1,0 +1,2311 @@
+{
+    "createdAt": "2026-02-25T10:03:37.888Z",
+    "updatedAt": "2026-12-14T11:21:53.354Z",
+    "hero": {
+        "type": "highImpact",
+        "richText": {
+            "root": {
+                "children": [
+                    {
+                        "children": [
+                            {
+                                "detail": 0,
+                                "format": 0,
+                                "mode": "normal",
+                                "style": "",
+                                "text": "Health Solutions ",
+                                "type": "text",
+                                "version": 1
+                            },
+                            {
+                                "type": "linebreak",
+                                "version": 1
+                            },
+                            {
+                                "detail": 0,
+                                "format": 0,
+                                "mode": "normal",
+                                "style": "",
+                                "text": "In every stages of life",
+                                "type": "text",
+                                "version": 1
+                            }
+                        ],
+                        "direction": null,
+                        "format": "",
+                        "indent": 0,
+                        "type": "heading",
+                        "version": 1,
+                        "tag": "h2"
+                    }
+                ],
+                "direction": null,
+                "format": "",
+                "indent": 0,
+                "type": "root",
+                "version": 1
+            }
+        },
+        "links": [],
+        "media": {
+            "createdAt": "2026-02-25T10:08:19.843Z",
+            "updatedAt": "2026-02-25T10:08:19.843Z",
+            "alt": "heroImage",
+            "url": "/api/media/file/HeroImageORg.png",
+            "filename": "HeroImageORg.png",
+            "mimeType": "image/png",
+            "filesize": 4644502,
+            "width": 3584,
+            "height": 1362,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+                "thumbnail": {
+                    "url": "/api/media/file/HeroImageORg-300x114.png",
+                    "width": 300,
+                    "height": 114,
+                    "mimeType": "image/png",
+                    "filesize": 73999,
+                    "filename": "HeroImageORg-300x114.png"
+                },
+                "square": {
+                    "url": "/api/media/file/HeroImageORg-500x500.png",
+                    "width": 500,
+                    "height": 500,
+                    "mimeType": "image/png",
+                    "filesize": 450243,
+                    "filename": "HeroImageORg-500x500.png"
+                },
+                "small": {
+                    "url": "/api/media/file/HeroImageORg-600x228.png",
+                    "width": 600,
+                    "height": 228,
+                    "mimeType": "image/png",
+                    "filesize": 270294,
+                    "filename": "HeroImageORg-600x228.png"
+                },
+                "medium": {
+                    "url": "/api/media/file/HeroImageORg-900x342.png",
+                    "width": 900,
+                    "height": 342,
+                    "mimeType": "image/png",
+                    "filesize": 584266,
+                    "filename": "HeroImageORg-900x342.png"
+                },
+                "large": {
+                    "url": "/api/media/file/HeroImageORg-1400x532.png",
+                    "width": 1400,
+                    "height": 532,
+                    "mimeType": "image/png",
+                    "filesize": 1395475,
+                    "filename": "HeroImageORg-1400x532.png"
+                },
+                "xlarge": {
+                    "url": "/api/media/file/HeroImageORg-1920x730.png",
+                    "width": 1920,
+                    "height": 730,
+                    "mimeType": "image/png",
+                    "filesize": 2507482,
+                    "filename": "HeroImageORg-1920x730.png"
+                },
+                "og": {
+                    "url": "/api/media/file/HeroImageORg-1200x630.png",
+                    "width": 1200,
+                    "height": 630,
+                    "mimeType": "image/png",
+                    "filesize": 1459906,
+                    "filename": "HeroImageORg-1200x630.png"
+                }
+            },
+            "id": "699eca13ab2a9047c2066bf7",
+            "thumbnailURL": "/api/media/file/HeroImageORg-300x114.png"
+        }
+    },
+    "meta": {
+        "title": "home"
+    },
+    "generateSlug": false,
+    "_status": "published",
+    "layout": [
+        {
+            "blockType": "content",
+            "columns": [
+                {
+                    "size": "half",
+                    "type": "media",
+                    "media": {
+                        "createdAt": "2026-02-26T07:31:01.933Z",
+                        "updatedAt": "2026-02-26T07:31:01.934Z",
+                        "alt": "aboutDoctorImage",
+                        "url": "/api/media/file/AboutImage.png",
+                        "filename": "AboutImage.png",
+                        "mimeType": "image/png",
+                        "filesize": 708959,
+                        "width": 865,
+                        "height": 1111,
+                        "focalX": 50,
+                        "focalY": 50,
+                        "sizes": {
+                            "thumbnail": {
+                                "url": "/api/media/file/AboutImage-300x385.png",
+                                "width": 300,
+                                "height": 385,
+                                "mimeType": "image/png",
+                                "filesize": 176648,
+                                "filename": "AboutImage-300x385.png"
+                            },
+                            "square": {
+                                "url": "/api/media/file/AboutImage-500x500.png",
+                                "width": 500,
+                                "height": 500,
+                                "mimeType": "image/png",
+                                "filesize": 349726,
+                                "filename": "AboutImage-500x500.png"
+                            },
+                            "small": {
+                                "url": "/api/media/file/AboutImage-600x771.png",
+                                "width": 600,
+                                "height": 771,
+                                "mimeType": "image/png",
+                                "filesize": 591687,
+                                "filename": "AboutImage-600x771.png"
+                            },
+                            "medium": {
+                                "url": null,
+                                "width": null,
+                                "height": null,
+                                "mimeType": null,
+                                "filesize": null,
+                                "filename": null
+                            },
+                            "large": {
+                                "url": null,
+                                "width": null,
+                                "height": null,
+                                "mimeType": null,
+                                "filesize": null,
+                                "filename": null
+                            },
+                            "xlarge": {
+                                "url": null,
+                                "width": null,
+                                "height": null,
+                                "mimeType": null,
+                                "filesize": null,
+                                "filename": null
+                            },
+                            "og": {
+                                "url": "/api/media/file/AboutImage-1200x630.png",
+                                "width": 1200,
+                                "height": 630,
+                                "mimeType": "image/png",
+                                "filesize": 796630,
+                                "filename": "AboutImage-1200x630.png"
+                            }
+                        },
+                        "id": "699ff6b57668294512a0bd49",
+                        "thumbnailURL": "/api/media/file/AboutImage-300x385.png"
+                    },
+                    "groupSection": {
+                        "features": []
+                    },
+                    "arraySection": [],
+                    "enableLink": false,
+                    "link": {
+                        "type": "reference",
+                        "appearance": "default"
+                    },
+                    "id": "699ffa6d7d038c8aebcb9e9f"
+                },
+                {
+                    "size": "half",
+                    "type": "group",
+                    "groupSection": {
+                        "badgeText": "About Us",
+                        "mainTitle": "Fatimiyah Hospital KarachiExcellence with Quality at it's Best!",
+                        "description": {
+                            "root": {
+                                "children": [
+                                    {
+                                        "children": [
+                                            {
+                                                "detail": 0,
+                                                "format": 0,
+                                                "mode": "normal",
+                                                "style": "",
+                                                "text": "Started with a modest outpatient facility in July 2006, Fatimiyah Hospital today stands as a 106-bedded multi-disciplinary, secondary health care facility, constructed on a 2000 square yards land, located in Soldier Bazar. Today, Alhamdulillah, Fatimiyah Hospital Karachi enjoys a respectable status, not only in the community, but also amongst the general public at large ensuring nominal and affordable healthcare within the reach of a common man.",
+                                                "type": "text",
+                                                "version": 1
+                                            }
+                                        ],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "paragraph",
+                                        "version": 1,
+                                        "textFormat": 0,
+                                        "textStyle": ""
+                                    }
+                                ],
+                                "direction": null,
+                                "format": "",
+                                "indent": 0,
+                                "type": "root",
+                                "version": 1
+                            }
+                        },
+                        "features": [
+                            {
+                                "FeatureText": "118-Bed Healthcare Facility",
+                                "id": "69afe32de96c7dbfb28cc504"
+                            },
+                            {
+                                "FeatureText": "Multidisciplinary Services",
+                                "id": "69afe33ae96c7dbfb28cc506"
+                            },
+                            {
+                                "FeatureText": "Affordable Quality Care",
+                                "id": "69afe34fe96c7dbfb28cc508"
+                            },
+                            {
+                                "FeatureText": "PNC-Recognized Nursing School",
+                                "id": "69afe355e96c7dbfb28cc50a"
+                            }
+                        ]
+                    },
+                    "arraySection": [],
+                    "link": {
+                        "type": "reference",
+                        "appearance": "default"
+                    },
+                    "id": "699ffb819c37ac3510af2bfa"
+                }
+            ],
+            "id": "699ffa6a7d038c8aebcb9e9d",
+            "blockName": "about"
+        },
+        {
+            "blockType": "archive",
+            "introContent": {
+                "root": {
+                    "children": [
+                        {
+                            "children": [
+                                {
+                                    "detail": 0,
+                                    "format": 0,
+                                    "mode": "normal",
+                                    "style": "",
+                                    "text": "Areas we deal with",
+                                    "type": "text",
+                                    "version": 1
+                                }
+                            ],
+                            "direction": null,
+                            "format": "",
+                            "indent": 0,
+                            "type": "paragraph",
+                            "version": 1,
+                            "textFormat": 0,
+                            "textStyle": ""
+                        },
+                        {
+                            "children": [
+                                {
+                                    "detail": 0,
+                                    "format": 0,
+                                    "mode": "normal",
+                                    "style": "",
+                                    "text": "Medical Departments",
+                                    "type": "text",
+                                    "version": 1
+                                }
+                            ],
+                            "direction": null,
+                            "format": "",
+                            "indent": 0,
+                            "type": "heading",
+                            "version": 1,
+                            "tag": "h1"
+                        }
+                    ],
+                    "direction": null,
+                    "format": "",
+                    "indent": 0,
+                    "type": "root",
+                    "version": 1
+                }
+            },
+            "populateBy": "selection",
+            "relationTo": "departments",
+            "limit": 8,
+            "selectedDocs": [
+                {
+                    "relationTo": "departments",
+                    "value": {
+                        "createdAt": "2026-02-26T08:46:17.788Z",
+                        "updatedAt": "2026-12-14T11:07:15.971Z",
+                        "title": "Adult & Pediatric Emergency",
+                        "description": "We offer 24/7 Emergency Care with prompt medical attention for urgent health concerns.",
+                        "icon": "6b1fc70cd1a4489dfe6f4f0a",
+                        "id": "69a00859ed538424031398a0"
+                    }
+                },
+                {
+                    "relationTo": "departments",
+                    "value": {
+                        "createdAt": "2026-02-26T08:49:09.297Z",
+                        "updatedAt": "2026-12-14T11:09:48.714Z",
+                        "title": "General Medicine",
+                        "description": "Our Experienced Physicians diagnose and manage acute and chronic conditions in adults.",
+                        "icon": "6b1fc676d1a4489dfe6f4e6b",
+                        "id": "69a00905ed538424031398d7"
+                    }
+                },
+                {
+                    "relationTo": "departments",
+                    "value": {
+                        "createdAt": "2026-02-26T08:50:41.141Z",
+                        "updatedAt": "2026-12-14T11:14:01.519Z",
+                        "title": "General Surgery",
+                        "description": "We offer Advanced Surgical Procedures performed by Experienced General Surgeons.",
+                        "icon": "6b1fcf51d1a4489dfe6f57e9",
+                        "id": "69a00961ed53842403139921"
+                    }
+                },
+                {
+                    "relationTo": "departments",
+                    "value": {
+                        "createdAt": "2026-02-26T08:51:51.422Z",
+                        "updatedAt": "2026-12-14T11:16:11.071Z",
+                        "title": "Orthopaedics",
+                        "description": "Our Orthopaedics Department diagnoses, treats, and rehabilitates musculoskeletal conditions.",
+                        "icon": "6b1fc6f6d1a4489dfe6f4ef6",
+                        "id": "69a009a7ed53842403139965"
+                    }
+                },
+                {
+                    "relationTo": "departments",
+                    "value": {
+                        "createdAt": "2026-02-26T08:53:44.462Z",
+                        "updatedAt": "2026-12-14T11:17:11.461Z",
+                        "title": "Gynaecology & Obstetrics",
+                        "description": "We provide Specialized Women's Healthcare, including maternity and obstetric services.",
+                        "icon": "6b1fc6f6d1a4489dfe6f4ef6",
+                        "id": "69a00a18ed538424031399a2"
+                    }
+                },
+                {
+                    "relationTo": "departments",
+                    "value": {
+                        "createdAt": "2026-02-26T08:55:18.740Z",
+                        "updatedAt": "2026-12-14T11:18:53.441Z",
+                        "title": "Paediatrics",
+                        "description": "We provide diagnosis and treatment for a wide range of Childhood Illnesses and Conditions..",
+                        "icon": "6b1fd08ed1a4489dfe6f5ac5",
+                        "id": "69a00a76ed538424031399e0"
+                    }
+                },
+                {
+                    "relationTo": "departments",
+                    "value": {
+                        "createdAt": "2026-02-26T08:56:29.227Z",
+                        "updatedAt": "2026-12-14T11:19:36.823Z",
+                        "title": "Dental",
+                        "description": "Our Dental Department offers preventive, restorative, and surgical care for all ages.",
+                        "icon": "6b1fc2c2d1a4489dfe6f4c6d",
+                        "id": "69a00abded53842403139a21"
+                    }
+                },
+                {
+                    "relationTo": "departments",
+                    "value": {
+                        "createdAt": "2026-02-26T08:58:07.218Z",
+                        "updatedAt": "2026-12-14T11:20:43.086Z",
+                        "title": "Laboratory Services",
+                        "description": "We offer Laboratory Testing to support diagnosis, treatment, and ongoing patient care.",
+                        "icon": "6b1fd101d1a4489dfe6f5b99",
+                        "id": "69a00b1fed53842403139a63"
+                    }
+                }
+            ],
+            "id": "699ffbef9c37ac3510af2bfc",
+            "blockName": "medical"
+        },
+        {
+            "blockType": "content",
+            "columns": [
+                {
+                    "size": "half",
+                    "type": "array",
+                    "text": {
+                        "root": {
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "detail": 0,
+                                            "format": 0,
+                                            "mode": "normal",
+                                            "style": "",
+                                            "text": "Services 24/7",
+                                            "type": "text",
+                                            "version": 1
+                                        }
+                                    ],
+                                    "direction": null,
+                                    "format": "",
+                                    "indent": 0,
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "textFormat": 0,
+                                    "textStyle": ""
+                                },
+                                {
+                                    "children": [
+                                        {
+                                            "detail": 0,
+                                            "format": 0,
+                                            "mode": "normal",
+                                            "style": "",
+                                            "text": "We Serve 24/7",
+                                            "type": "text",
+                                            "version": 1
+                                        }
+                                    ],
+                                    "direction": null,
+                                    "format": "",
+                                    "indent": 0,
+                                    "type": "heading",
+                                    "version": 1,
+                                    "tag": "h2"
+                                }
+                            ],
+                            "direction": null,
+                            "format": "",
+                            "indent": 0,
+                            "type": "root",
+                            "version": 1
+                        }
+                    },
+                    "groupSection": {
+                        "features": []
+                    },
+                    "arraySection": [
+                        {
+                            "mainBox": {
+                                "root": {
+                                    "children": [
+                                        {
+                                            "children": [
+                                                {
+                                                    "detail": 0,
+                                                    "format": 0,
+                                                    "mode": "normal",
+                                                    "style": "",
+                                                    "text": "Services",
+                                                    "type": "text",
+                                                    "version": 1
+                                                }
+                                            ],
+                                            "direction": null,
+                                            "format": "",
+                                            "indent": 0,
+                                            "type": "paragraph",
+                                            "version": 1,
+                                            "textFormat": 0,
+                                            "textStyle": ""
+                                        },
+                                        {
+                                            "children": [
+                                                {
+                                                    "detail": 0,
+                                                    "format": 0,
+                                                    "mode": "normal",
+                                                    "style": "",
+                                                    "text": "We Serve 24/7",
+                                                    "type": "text",
+                                                    "version": 1
+                                                }
+                                            ],
+                                            "direction": null,
+                                            "format": "",
+                                            "indent": 0,
+                                            "type": "heading",
+                                            "version": 1,
+                                            "tag": "h2"
+                                        }
+                                    ],
+                                    "direction": null,
+                                    "format": "",
+                                    "indent": 0,
+                                    "type": "root",
+                                    "version": 1
+                                }
+                            },
+                            "features": [
+                                {
+                                    "title": "24/7 X-Ray",
+                                    "icon": {
+                                        "createdAt": "2026-03-05T10:23:31.651Z",
+                                        "updatedAt": "2026-03-05T10:23:31.656Z",
+                                        "alt": "x-ray",
+                                        "url": "/api/media/file/X-ray.svg",
+                                        "filename": "X-ray.svg",
+                                        "mimeType": "image/svg+xml",
+                                        "filesize": 6747,
+                                        "width": 60,
+                                        "height": 60,
+                                        "sizes": {
+                                            "thumbnail": {
+                                                "url": null
+                                            },
+                                            "square": {
+                                                "url": null
+                                            },
+                                            "small": {
+                                                "url": null
+                                            },
+                                            "medium": {
+                                                "url": null
+                                            },
+                                            "large": {
+                                                "url": null
+                                            },
+                                            "xlarge": {
+                                                "url": null
+                                            },
+                                            "og": {
+                                                "url": null
+                                            }
+                                        },
+                                        "id": "69a959a3c774056c8c53ed95",
+                                        "thumbnailURL": null
+                                    },
+                                    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.  It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.",
+                                    "id": "69afe3d2e96c7dbfb28cc50e"
+                                },
+                                {
+                                    "title": "24/7 Laboratory",
+                                    "icon": {
+                                        "createdAt": "2026-03-05T10:27:08.772Z",
+                                        "updatedAt": "2026-03-05T10:27:08.772Z",
+                                        "alt": "laboratory",
+                                        "url": "/api/media/file/Laboratory.svg",
+                                        "filename": "Laboratory.svg",
+                                        "mimeType": "image/svg+xml",
+                                        "filesize": 4466,
+                                        "width": 60,
+                                        "height": 60,
+                                        "sizes": {
+                                            "thumbnail": {
+                                                "url": null
+                                            },
+                                            "square": {
+                                                "url": null
+                                            },
+                                            "small": {
+                                                "url": null
+                                            },
+                                            "medium": {
+                                                "url": null
+                                            },
+                                            "large": {
+                                                "url": null
+                                            },
+                                            "xlarge": {
+                                                "url": null
+                                            },
+                                            "og": {
+                                                "url": null
+                                            }
+                                        },
+                                        "id": "69a95a7cc774056c8c53ee84",
+                                        "thumbnailURL": null
+                                    },
+                                    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.  It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.",
+                                    "id": "69afe3f7e96c7dbfb28cc510"
+                                },
+                                {
+                                    "title": "24/7 Pharmacy",
+                                    "icon": {
+                                        "createdAt": "2026-03-05T10:29:27.206Z",
+                                        "updatedAt": "2026-03-05T10:29:27.206Z",
+                                        "alt": "pharmacy",
+                                        "url": "/api/media/file/Pharmacy.svg",
+                                        "filename": "Pharmacy.svg",
+                                        "mimeType": "image/svg+xml",
+                                        "filesize": 5741,
+                                        "width": 60,
+                                        "height": 60,
+                                        "sizes": {
+                                            "thumbnail": {
+                                                "url": null
+                                            },
+                                            "square": {
+                                                "url": null
+                                            },
+                                            "small": {
+                                                "url": null
+                                            },
+                                            "medium": {
+                                                "url": null
+                                            },
+                                            "large": {
+                                                "url": null
+                                            },
+                                            "xlarge": {
+                                                "url": null
+                                            },
+                                            "og": {
+                                                "url": null
+                                            }
+                                        },
+                                        "id": "69a95b07c774056c8c53ef22",
+                                        "thumbnailURL": null
+                                    },
+                                    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.  It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.",
+                                    "id": "69afe411e96c7dbfb28cc512"
+                                }
+                            ],
+                            "id": "69afe3ace96c7dbfb28cc50c"
+                        }
+                    ],
+                    "link": {
+                        "type": "reference",
+                        "appearance": "default"
+                    },
+                    "id": "69a924bffe50cbcfacf2e4d0"
+                },
+                {
+                    "size": "half",
+                    "type": "media",
+                    "media": {
+                        "createdAt": "2026-02-26T09:14:37.508Z",
+                        "updatedAt": "2026-02-26T09:14:37.515Z",
+                        "alt": "servicesImage",
+                        "url": "/api/media/file/ServiceImageORg2.png",
+                        "filename": "ServiceImageORg2.png",
+                        "mimeType": "image/png",
+                        "filesize": 1543482,
+                        "width": 1116,
+                        "height": 1188,
+                        "focalX": 50,
+                        "focalY": 50,
+                        "sizes": {
+                            "thumbnail": {
+                                "url": "/api/media/file/ServiceImageORg2-300x319.png",
+                                "width": 300,
+                                "height": 319,
+                                "mimeType": "image/png",
+                                "filesize": 228207,
+                                "filename": "ServiceImageORg2-300x319.png"
+                            },
+                            "square": {
+                                "url": "/api/media/file/ServiceImageORg2-500x500.png",
+                                "width": 500,
+                                "height": 500,
+                                "mimeType": "image/png",
+                                "filesize": 553727,
+                                "filename": "ServiceImageORg2-500x500.png"
+                            },
+                            "small": {
+                                "url": "/api/media/file/ServiceImageORg2-600x639.png",
+                                "width": 600,
+                                "height": 639,
+                                "mimeType": "image/png",
+                                "filesize": 825015,
+                                "filename": "ServiceImageORg2-600x639.png"
+                            },
+                            "medium": {
+                                "url": "/api/media/file/ServiceImageORg2-900x958.png",
+                                "width": 900,
+                                "height": 958,
+                                "mimeType": "image/png",
+                                "filesize": 1720969,
+                                "filename": "ServiceImageORg2-900x958.png"
+                            },
+                            "large": {
+                                "url": null,
+                                "width": null,
+                                "height": null,
+                                "mimeType": null,
+                                "filesize": null,
+                                "filename": null
+                            },
+                            "xlarge": {
+                                "url": null,
+                                "width": null,
+                                "height": null,
+                                "mimeType": null,
+                                "filesize": null,
+                                "filename": null
+                            },
+                            "og": {
+                                "url": "/api/media/file/ServiceImageORg2-1200x630.png",
+                                "width": 1200,
+                                "height": 630,
+                                "mimeType": "image/png",
+                                "filesize": 1474170,
+                                "filename": "ServiceImageORg2-1200x630.png"
+                            }
+                        },
+                        "id": "69a00efded53842403139d5b",
+                        "thumbnailURL": "/api/media/file/ServiceImageORg2-300x319.png"
+                    },
+                    "groupSection": {
+                        "features": []
+                    },
+                    "arraySection": [],
+                    "link": {
+                        "type": "reference",
+                        "appearance": "default"
+                    },
+                    "id": "69a92661ecc381ceaa4111fe"
+                }
+            ],
+            "id": "69a924bbfe50cbcfacf2e4ce",
+            "blockName": "services"
+        },
+        {
+            "blockType": "archive",
+            "introContent": {
+                "root": {
+                    "children": [
+                        {
+                            "children": [
+                                {
+                                    "detail": 0,
+                                    "format": 0,
+                                    "mode": "normal",
+                                    "style": "",
+                                    "text": "Updates",
+                                    "type": "text",
+                                    "version": 1
+                                }
+                            ],
+                            "direction": null,
+                            "format": "",
+                            "indent": 0,
+                            "type": "paragraph",
+                            "version": 1,
+                            "textFormat": 0,
+                            "textStyle": ""
+                        },
+                        {
+                            "children": [
+                                {
+                                    "detail": 0,
+                                    "format": 0,
+                                    "mode": "normal",
+                                    "style": "",
+                                    "text": "Our News Room",
+                                    "type": "text",
+                                    "version": 1
+                                }
+                            ],
+                            "direction": null,
+                            "format": "",
+                            "indent": 0,
+                            "type": "heading",
+                            "version": 1,
+                            "tag": "h1"
+                        }
+                    ],
+                    "direction": null,
+                    "format": "",
+                    "indent": 0,
+                    "type": "root",
+                    "version": 1
+                }
+            },
+            "populateBy": "selection",
+            "relationTo": "posts",
+            "limit": 4,
+            "selectedDocs": [
+                {
+                    "relationTo": "news",
+                    "value": {
+                        "createdAt": "2026-03-06T09:23:08.004Z",
+                        "updatedAt": "2026-03-10T07:31:11.718Z",
+                        "title": "Lorem Ipsum",
+                        "description": "Lorem Ipsum&nbsp;is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. Read more...",
+                        "icon": {
+                            "createdAt": "2026-03-10T07:25:32.587Z",
+                            "updatedAt": "2026-03-10T07:50:16.267Z",
+                            "alt": "articlemain",
+                            "url": "/api/media/file/articlemain.jpg",
+                            "filename": "articlemain.jpg",
+                            "mimeType": "image/jpeg",
+                            "filesize": 141423,
+                            "width": 1448,
+                            "height": 965,
+                            "focalX": 50,
+                            "focalY": 50,
+                            "sizes": {
+                                "thumbnail": {
+                                    "url": "/api/media/file/articlemain-300x200.jpg",
+                                    "width": 300,
+                                    "height": 200,
+                                    "mimeType": "image/jpeg",
+                                    "filesize": 8139,
+                                    "filename": "articlemain-300x200.jpg"
+                                },
+                                "square": {
+                                    "url": "/api/media/file/articlemain-500x500.jpg",
+                                    "width": 500,
+                                    "height": 500,
+                                    "mimeType": "image/jpeg",
+                                    "filesize": 23059,
+                                    "filename": "articlemain-500x500.jpg"
+                                },
+                                "small": {
+                                    "url": "/api/media/file/articlemain-600x400.jpg",
+                                    "width": 600,
+                                    "height": 400,
+                                    "mimeType": "image/jpeg",
+                                    "filesize": 21347,
+                                    "filename": "articlemain-600x400.jpg"
+                                },
+                                "medium": {
+                                    "url": "/api/media/file/articlemain-900x600.jpg",
+                                    "width": 900,
+                                    "height": 600,
+                                    "mimeType": "image/jpeg",
+                                    "filesize": 40849,
+                                    "filename": "articlemain-900x600.jpg"
+                                },
+                                "large": {
+                                    "url": "/api/media/file/articlemain-1400x933.jpg",
+                                    "width": 1400,
+                                    "height": 933,
+                                    "mimeType": "image/jpeg",
+                                    "filesize": 86068,
+                                    "filename": "articlemain-1400x933.jpg"
+                                },
+                                "xlarge": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "og": {
+                                    "url": "/api/media/file/articlemain-1200x630.jpg",
+                                    "width": 1200,
+                                    "height": 630,
+                                    "mimeType": "image/jpeg",
+                                    "filesize": 53933,
+                                    "filename": "articlemain-1200x630.jpg"
+                                }
+                            },
+                            "thumbnailURL": "/api/media/file/articlemain-300x200.jpg",
+                            "id": "69afc76c398d82beeeb5a630"
+                        },
+                        "id": "69aa9cfcb82123b21514ddbb"
+                    }
+                },
+                {
+                    "relationTo": "news",
+                    "value": {
+                        "createdAt": "2026-03-06T09:24:30.875Z",
+                        "updatedAt": "2026-03-06T09:24:30.876Z",
+                        "title": "Lorem Ipsum",
+                        "description": "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+                        "icon": {
+                            "createdAt": "2026-02-26T10:13:52.327Z",
+                            "updatedAt": "2026-02-26T10:13:52.328Z",
+                            "alt": "article3",
+                            "url": "/api/media/file/rightArticle3.png",
+                            "filename": "rightArticle3.png",
+                            "mimeType": "image/png",
+                            "filesize": 71612,
+                            "width": 282,
+                            "height": 200,
+                            "focalX": 50,
+                            "focalY": 50,
+                            "sizes": {
+                                "thumbnail": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "square": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "small": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "medium": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "large": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "xlarge": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "og": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                }
+                            },
+                            "id": "69a01ce0ed5384240313a4a9",
+                            "thumbnailURL": null
+                        },
+                        "id": "69aa9d4eb82123b21514de1b"
+                    }
+                },
+                {
+                    "relationTo": "news",
+                    "value": {
+                        "createdAt": "2026-03-06T09:31:30.597Z",
+                        "updatedAt": "2026-03-06T09:31:30.597Z",
+                        "title": "Lorem Ipsum",
+                        "description": "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+                        "icon": {
+                            "createdAt": "2026-02-26T10:10:50.256Z",
+                            "updatedAt": "2026-02-26T10:10:50.258Z",
+                            "alt": "article1",
+                            "url": "/api/media/file/rightArticle1.png",
+                            "filename": "rightArticle1.png",
+                            "mimeType": "image/png",
+                            "filesize": 77614,
+                            "width": 282,
+                            "height": 200,
+                            "focalX": 50,
+                            "focalY": 50,
+                            "sizes": {
+                                "thumbnail": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "square": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "small": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "medium": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "large": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "xlarge": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "og": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                }
+                            },
+                            "id": "69a01c2aed5384240313a20d",
+                            "thumbnailURL": null
+                        },
+                        "id": "69aa9ef2b82123b21514deff"
+                    }
+                },
+                {
+                    "relationTo": "news",
+                    "value": {
+                        "createdAt": "2026-03-06T09:27:43.913Z",
+                        "updatedAt": "2026-03-06T09:27:43.913Z",
+                        "title": "Lorem Ipsum",
+                        "description": "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+                        "icon": {
+                            "createdAt": "2026-02-26T10:12:32.982Z",
+                            "updatedAt": "2026-02-26T10:12:32.983Z",
+                            "alt": "article2",
+                            "url": "/api/media/file/rightArticle2.png",
+                            "filename": "rightArticle2.png",
+                            "mimeType": "image/png",
+                            "filesize": 93666,
+                            "width": 282,
+                            "height": 200,
+                            "focalX": 50,
+                            "focalY": 50,
+                            "sizes": {
+                                "thumbnail": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "square": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "small": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "medium": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "large": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "xlarge": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "og": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                }
+                            },
+                            "id": "69a01c90ed5384240313a352",
+                            "thumbnailURL": null
+                        },
+                        "id": "69aa9e0fb82123b21514de7f"
+                    }
+                }
+            ],
+            "id": "69a01f1c92a7f81f017b2a78",
+            "blockName": "news"
+        },
+        {
+            "blockType": "content",
+            "columns": [
+                {
+                    "size": "half",
+                    "type": "media",
+                    "media": {
+                        "createdAt": "2026-02-26T10:30:50.694Z",
+                        "updatedAt": "2026-02-26T10:30:50.694Z",
+                        "alt": "faqImage",
+                        "url": "/api/media/file/faqdoct.png",
+                        "filename": "faqdoct.png",
+                        "mimeType": "image/png",
+                        "filesize": 458775,
+                        "width": 655,
+                        "height": 650,
+                        "focalX": 50,
+                        "focalY": 50,
+                        "sizes": {
+                            "thumbnail": {
+                                "url": "/api/media/file/faqdoct-300x298.png",
+                                "width": 300,
+                                "height": 298,
+                                "mimeType": "image/png",
+                                "filesize": 168687,
+                                "filename": "faqdoct-300x298.png"
+                            },
+                            "square": {
+                                "url": "/api/media/file/faqdoct-500x500.png",
+                                "width": 500,
+                                "height": 500,
+                                "mimeType": "image/png",
+                                "filesize": 441602,
+                                "filename": "faqdoct-500x500.png"
+                            },
+                            "small": {
+                                "url": "/api/media/file/faqdoct-600x595.png",
+                                "width": 600,
+                                "height": 595,
+                                "mimeType": "image/png",
+                                "filesize": 607252,
+                                "filename": "faqdoct-600x595.png"
+                            },
+                            "medium": {
+                                "url": null,
+                                "width": null,
+                                "height": null,
+                                "mimeType": null,
+                                "filesize": null,
+                                "filename": null
+                            },
+                            "large": {
+                                "url": null,
+                                "width": null,
+                                "height": null,
+                                "mimeType": null,
+                                "filesize": null,
+                                "filename": null
+                            },
+                            "xlarge": {
+                                "url": null,
+                                "width": null,
+                                "height": null,
+                                "mimeType": null,
+                                "filesize": null,
+                                "filename": null
+                            },
+                            "og": {
+                                "url": "/api/media/file/faqdoct-1200x630.png",
+                                "width": 1200,
+                                "height": 630,
+                                "mimeType": "image/png",
+                                "filesize": 1331793,
+                                "filename": "faqdoct-1200x630.png"
+                            }
+                        },
+                        "id": "69a020daed5384240313a7ce",
+                        "thumbnailURL": "/api/media/file/faqdoct-300x298.png"
+                    },
+                    "groupSection": {
+                        "features": []
+                    },
+                    "arraySection": [],
+                    "link": {
+                        "type": "reference",
+                        "appearance": "default"
+                    },
+                    "id": "69a9379eecc381ceaa411204"
+                },
+                {
+                    "size": "half",
+                    "type": "group",
+                    "text": {
+                        "root": {
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "detail": 0,
+                                            "format": 0,
+                                            "mode": "normal",
+                                            "style": "",
+                                            "text": "FAQs",
+                                            "type": "text",
+                                            "version": 1
+                                        }
+                                    ],
+                                    "direction": null,
+                                    "format": "",
+                                    "indent": 0,
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "textFormat": 0,
+                                    "textStyle": ""
+                                },
+                                {
+                                    "children": [
+                                        {
+                                            "detail": 0,
+                                            "format": 0,
+                                            "mode": "normal",
+                                            "style": "",
+                                            "text": "Frequently Asked Questions",
+                                            "type": "text",
+                                            "version": 1
+                                        }
+                                    ],
+                                    "direction": null,
+                                    "format": "",
+                                    "indent": 0,
+                                    "type": "heading",
+                                    "version": 1,
+                                    "tag": "h2"
+                                }
+                            ],
+                            "direction": null,
+                            "format": "",
+                            "indent": 0,
+                            "type": "root",
+                            "version": 1
+                        }
+                    },
+                    "groupSection": {
+                        "badgeText": "FAQs",
+                        "mainTitle": "Frequently Asked Questions",
+                        "description": {
+                            "root": {
+                                "children": [
+                                    {
+                                        "children": [
+                                            {
+                                                "detail": 0,
+                                                "format": 1,
+                                                "mode": "normal",
+                                                "style": "",
+                                                "text": "How can I check online report?",
+                                                "type": "text",
+                                                "version": 1
+                                            }
+                                        ],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "heading",
+                                        "version": 1,
+                                        "tag": "h4"
+                                    },
+                                    {
+                                        "children": [
+                                            {
+                                                "detail": 0,
+                                                "format": 0,
+                                                "mode": "normal",
+                                                "style": "",
+                                                "text": "You can check your reports online by visiting the E-Services section and entering your MR number.",
+                                                "type": "text",
+                                                "version": 1
+                                            }
+                                        ],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "paragraph",
+                                        "version": 1,
+                                        "textFormat": 0,
+                                        "textStyle": ""
+                                    },
+                                    {
+                                        "children": [],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "paragraph",
+                                        "version": 1,
+                                        "textFormat": 0,
+                                        "textStyle": ""
+                                    },
+                                    {
+                                        "children": [
+                                            {
+                                                "detail": 0,
+                                                "format": 1,
+                                                "mode": "normal",
+                                                "style": "",
+                                                "text": "How to Get Online Appointment in Fatimiyah Hospital?",
+                                                "type": "text",
+                                                "version": 1
+                                            }
+                                        ],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "heading",
+                                        "version": 1,
+                                        "tag": "h4"
+                                    },
+                                    {
+                                        "children": [
+                                            {
+                                                "detail": 0,
+                                                "format": 0,
+                                                "mode": "normal",
+                                                "style": "",
+                                                "text": "Make an Appointment\" button on the homepage or call our 24/7 helpline.",
+                                                "type": "text",
+                                                "version": 1
+                                            }
+                                        ],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "paragraph",
+                                        "version": 1,
+                                        "textFormat": 0,
+                                        "textStyle": ""
+                                    },
+                                    {
+                                        "children": [],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "paragraph",
+                                        "version": 1,
+                                        "textFormat": 0,
+                                        "textStyle": ""
+                                    },
+                                    {
+                                        "children": [
+                                            {
+                                                "detail": 0,
+                                                "format": 1,
+                                                "mode": "normal",
+                                                "style": "",
+                                                "text": "Is the 24/7 Pharmacy open to general public?",
+                                                "type": "text",
+                                                "version": 1
+                                            }
+                                        ],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "heading",
+                                        "version": 1,
+                                        "tag": "h4"
+                                    },
+                                    {
+                                        "children": [
+                                            {
+                                                "detail": 0,
+                                                "format": 0,
+                                                "mode": "normal",
+                                                "style": "",
+                                                "text": "Yes, our pharmacy serves both inpatients and outpatients 24/7.",
+                                                "type": "text",
+                                                "version": 1
+                                            }
+                                        ],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "paragraph",
+                                        "version": 1,
+                                        "textFormat": 0,
+                                        "textStyle": ""
+                                    },
+                                    {
+                                        "children": [],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "paragraph",
+                                        "version": 1,
+                                        "textFormat": 0,
+                                        "textStyle": ""
+                                    },
+                                    {
+                                        "children": [
+                                            {
+                                                "detail": 0,
+                                                "format": 1,
+                                                "mode": "normal",
+                                                "style": "",
+                                                "text": "What are the visiting hours?",
+                                                "type": "text",
+                                                "version": 1
+                                            }
+                                        ],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "heading",
+                                        "version": 1,
+                                        "tag": "h4"
+                                    },
+                                    {
+                                        "children": [
+                                            {
+                                                "detail": 0,
+                                                "format": 0,
+                                                "mode": "normal",
+                                                "style": "",
+                                                "text": "Visiting hours are from 4:00 PM to 8:00 PM daily.",
+                                                "type": "text",
+                                                "version": 1
+                                            }
+                                        ],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "paragraph",
+                                        "version": 1,
+                                        "textFormat": 0,
+                                        "textStyle": ""
+                                    },
+                                    {
+                                        "children": [],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "paragraph",
+                                        "version": 1,
+                                        "textFormat": 0,
+                                        "textStyle": ""
+                                    },
+                                    {
+                                        "children": [
+                                            {
+                                                "detail": 0,
+                                                "format": 1,
+                                                "mode": "normal",
+                                                "style": "",
+                                                "text": "How to Get Online Appointment in Fatimiyah Hospital?",
+                                                "type": "text",
+                                                "version": 1
+                                            }
+                                        ],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "heading",
+                                        "version": 1,
+                                        "tag": "h4"
+                                    },
+                                    {
+                                        "children": [
+                                            {
+                                                "detail": 0,
+                                                "format": 0,
+                                                "mode": "normal",
+                                                "style": "",
+                                                "text": "Duplicate question from design text placeholder.",
+                                                "type": "text",
+                                                "version": 1
+                                            }
+                                        ],
+                                        "direction": null,
+                                        "format": "",
+                                        "indent": 0,
+                                        "type": "paragraph",
+                                        "version": 1,
+                                        "textFormat": 0,
+                                        "textStyle": ""
+                                    }
+                                ],
+                                "direction": null,
+                                "format": "",
+                                "indent": 0,
+                                "type": "root",
+                                "version": 1
+                            }
+                        },
+                        "features": []
+                    },
+                    "arraySection": [
+                        {
+                            "features": [
+                                {
+                                    "id": "69afe29ae96c7dbfb28cc500"
+                                }
+                            ],
+                            "id": "69afe272e96c7dbfb28cc4fe"
+                        }
+                    ],
+                    "link": {
+                        "type": "reference",
+                        "appearance": "default"
+                    },
+                    "id": "69a937b0ecc381ceaa411206"
+                }
+            ],
+            "id": "69a93795ecc381ceaa411202",
+            "blockName": "faq"
+        },
+        {
+            "blockType": "archive",
+            "introContent": {
+                "root": {
+                    "children": [
+                        {
+                            "children": [
+                                {
+                                    "detail": 0,
+                                    "format": 0,
+                                    "mode": "normal",
+                                    "style": "",
+                                    "text": "Our Success Stories",
+                                    "type": "text",
+                                    "version": 1
+                                }
+                            ],
+                            "direction": null,
+                            "format": "",
+                            "indent": 0,
+                            "type": "paragraph",
+                            "version": 1,
+                            "textFormat": 0,
+                            "textStyle": ""
+                        },
+                        {
+                            "children": [
+                                {
+                                    "detail": 0,
+                                    "format": 0,
+                                    "mode": "normal",
+                                    "style": "",
+                                    "text": "What Our Patients Say About Us",
+                                    "type": "text",
+                                    "version": 1
+                                }
+                            ],
+                            "direction": null,
+                            "format": "",
+                            "indent": 0,
+                            "type": "heading",
+                            "version": 1,
+                            "tag": "h1"
+                        }
+                    ],
+                    "direction": null,
+                    "format": "",
+                    "indent": 0,
+                    "type": "root",
+                    "version": 1
+                }
+            },
+            "populateBy": "selection",
+            "relationTo": "posts",
+            "limit": 10,
+            "selectedDocs": [
+                {
+                    "relationTo": "stories",
+                    "value": {
+                        "createdAt": "2026-06-28T12:06:26.175Z",
+                        "updatedAt": "2026-06-28T12:06:26.176Z",
+                        "name": "Ahmed Khan",
+                        "position": "Heart Care Patient",
+                        "description": "The cardiology team provided exceptional care throughout my treatment. Their expertise, compassion, and attention to detail gave me confidence every step of the way. Today, I am healthier and stronger thanks to their support.",
+                        "icon": {
+                            "createdAt": "2026-06-28T12:04:14.257Z",
+                            "updatedAt": "2026-06-28T12:04:14.259Z",
+                            "alt": "ahmed",
+                            "url": "/api/media/file/AhmedAli.png",
+                            "filename": "AhmedAli.png",
+                            "mimeType": "image/png",
+                            "filesize": 49611,
+                            "width": 172,
+                            "height": 172,
+                            "focalX": 50,
+                            "focalY": 50,
+                            "sizes": {
+                                "thumbnail": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "square": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "small": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "medium": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "large": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "xlarge": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "og": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                }
+                            },
+                            "id": "6a410dbeb7c89fb77a9d8062",
+                            "thumbnailURL": null
+                        },
+                        "id": "6a410e42b7c89fb77a9d80c7"
+                    }
+                },
+                {
+                    "relationTo": "stories",
+                    "value": {
+                        "createdAt": "2026-06-28T12:24:52.826Z",
+                        "updatedAt": "2026-06-28T12:24:52.826Z",
+                        "name": "Michael Johnson",
+                        "position": "Neurology Patient",
+                        "description": "The neurology specialists took the time to understand my condition and create a personalized treatment plan. Their dedication and advanced care significantly improved my quality of life.",
+                        "icon": {
+                            "createdAt": "2026-06-28T12:08:25.606Z",
+                            "updatedAt": "2026-06-28T12:08:25.606Z",
+                            "url": "/api/media/file/michaelJohnson.png",
+                            "filename": "michaelJohnson.png",
+                            "mimeType": "image/png",
+                            "filesize": 60365,
+                            "width": 172,
+                            "height": 172,
+                            "focalX": 50,
+                            "focalY": 50,
+                            "sizes": {
+                                "thumbnail": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "square": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "small": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "medium": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "large": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "xlarge": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "og": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                }
+                            },
+                            "id": "6a410eb9b7c89fb77a9d816b",
+                            "thumbnailURL": null
+                        },
+                        "id": "6a411294b7c89fb77a9d8206"
+                    }
+                },
+                {
+                    "relationTo": "stories",
+                    "value": {
+                        "createdAt": "2026-06-28T12:27:31.369Z",
+                        "updatedAt": "2026-06-28T12:27:31.370Z",
+                        "name": "Fatima Ali",
+                        "position": "Maternity Care Patient",
+                        "description": "From prenatal consultations to delivery, the maternity staff made me feel safe, comfortable, and supported. Their kindness and professionalism helped make one of the most important moments of my life unforgettable.",
+                        "icon": {
+                            "createdAt": "2026-06-28T12:08:20.164Z",
+                            "updatedAt": "2026-06-28T12:08:20.164Z",
+                            "url": "/api/media/file/FatimaAli.png",
+                            "filename": "FatimaAli.png",
+                            "mimeType": "image/png",
+                            "filesize": 60622,
+                            "width": 172,
+                            "height": 172,
+                            "focalX": 50,
+                            "focalY": 50,
+                            "sizes": {
+                                "thumbnail": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "square": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "small": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "medium": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "large": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "xlarge": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "og": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                }
+                            },
+                            "id": "6a410eb4b7c89fb77a9d815b",
+                            "thumbnailURL": null
+                        },
+                        "id": "6a411333b7c89fb77a9d8283"
+                    }
+                },
+                {
+                    "relationTo": "stories",
+                    "value": {
+                        "createdAt": "2026-06-28T12:28:33.790Z",
+                        "updatedAt": "2026-06-28T12:28:33.790Z",
+                        "name": "Williams",
+                        "position": "Orthopedic Surgery Patient",
+                        "description": "After my knee replacement surgery, the doctors and rehabilitation team helped me regain mobility and independence. The entire experience was smooth, professional, and truly life-changing.",
+                        "icon": {
+                            "createdAt": "2026-06-28T12:07:51.134Z",
+                            "updatedAt": "2026-06-28T12:07:51.134Z",
+                            "url": "/api/media/file/williams.png",
+                            "filename": "williams.png",
+                            "mimeType": "image/png",
+                            "filesize": 42271,
+                            "width": 172,
+                            "height": 172,
+                            "focalX": 50,
+                            "focalY": 50,
+                            "sizes": {
+                                "thumbnail": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "square": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "small": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "medium": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "large": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "xlarge": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "og": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                }
+                            },
+                            "id": "6a410e97b7c89fb77a9d814f",
+                            "thumbnailURL": null
+                        },
+                        "id": "6a411371b7c89fb77a9d82e7"
+                    }
+                }
+            ],
+            "id": "6a40fc4954ca9816bfee4d2c",
+            "blockName": "stories"
+        },
+        {
+            "blockType": "archive",
+            "populateBy": "selection",
+            "relationTo": "stats",
+            "limit": 10,
+            "selectedDocs": [
+                {
+                    "relationTo": "stats",
+                    "value": {
+                        "createdAt": "2026-06-28T15:22:13.078Z",
+                        "updatedAt": "2026-06-28T15:22:13.079Z",
+                        "value": "1,700,000+",
+                        "title": "TOTAL PATIENTS SERVED",
+                        "icon": {
+                            "createdAt": "2026-06-28T12:08:38.964Z",
+                            "updatedAt": "2026-06-28T12:08:38.965Z",
+                            "url": "/api/media/file/patientServed.png",
+                            "filename": "patientServed.png",
+                            "mimeType": "image/png",
+                            "filesize": 3077,
+                            "width": 128,
+                            "height": 128,
+                            "focalX": 50,
+                            "focalY": 50,
+                            "sizes": {
+                                "thumbnail": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "square": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "small": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "medium": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "large": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "xlarge": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "og": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                }
+                            },
+                            "id": "6a410ec6b7c89fb77a9d8175",
+                            "thumbnailURL": null
+                        },
+                        "id": "6a413c2572ef906b5833dc27"
+                    }
+                },
+                {
+                    "relationTo": "stats",
+                    "value": {
+                        "createdAt": "2026-06-28T15:23:04.562Z",
+                        "updatedAt": "2026-06-28T15:23:04.562Z",
+                        "value": "45,574",
+                        "title": "SCREENINGS CONDUCTED",
+                        "icon": {
+                            "createdAt": "2026-06-28T12:08:55.937Z",
+                            "updatedAt": "2026-06-28T12:08:55.937Z",
+                            "url": "/api/media/file/screeningConducted.png",
+                            "filename": "screeningConducted.png",
+                            "mimeType": "image/png",
+                            "filesize": 3084,
+                            "width": 128,
+                            "height": 128,
+                            "focalX": 50,
+                            "focalY": 50,
+                            "sizes": {
+                                "thumbnail": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "square": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "small": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "medium": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "large": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "xlarge": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "og": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                }
+                            },
+                            "id": "6a410ed7b7c89fb77a9d818f",
+                            "thumbnailURL": null
+                        },
+                        "id": "6a413c5872ef906b5833dc8e"
+                    }
+                },
+                {
+                    "relationTo": "stats",
+                    "value": {
+                        "createdAt": "2026-06-28T15:23:54.107Z",
+                        "updatedAt": "2026-06-28T15:23:54.107Z",
+                        "value": "429,000+",
+                        "title": "SUCCESSFUL PROCEDURES PERFORMED",
+                        "icon": {
+                            "createdAt": "2026-06-28T12:08:42.948Z",
+                            "updatedAt": "2026-06-28T12:08:42.949Z",
+                            "url": "/api/media/file/procedurePerformed.png",
+                            "filename": "procedurePerformed.png",
+                            "mimeType": "image/png",
+                            "filesize": 3208,
+                            "width": 128,
+                            "height": 128,
+                            "focalX": 50,
+                            "focalY": 50,
+                            "sizes": {
+                                "thumbnail": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "square": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "small": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "medium": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "large": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "xlarge": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "og": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                }
+                            },
+                            "id": "6a410ecab7c89fb77a9d8183",
+                            "thumbnailURL": null
+                        },
+                        "id": "6a413c8a72ef906b5833dcf1"
+                    }
+                },
+                {
+                    "relationTo": "stats",
+                    "value": {
+                        "createdAt": "2026-06-28T15:24:53.360Z",
+                        "updatedAt": "2026-06-28T15:24:53.361Z",
+                        "value": "18+",
+                        "title": "YEARS OF COMMUNITY SERVICE",
+                        "icon": {
+                            "createdAt": "2026-06-28T12:07:55.503Z",
+                            "updatedAt": "2026-06-28T12:07:55.504Z",
+                            "url": "/api/media/file/years.png",
+                            "filename": "years.png",
+                            "mimeType": "image/png",
+                            "filesize": 2795,
+                            "width": 128,
+                            "height": 128,
+                            "focalX": 50,
+                            "focalY": 50,
+                            "sizes": {
+                                "thumbnail": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "square": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "small": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "medium": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "large": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "xlarge": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                },
+                                "og": {
+                                    "url": null,
+                                    "width": null,
+                                    "height": null,
+                                    "mimeType": null,
+                                    "filesize": null,
+                                    "filename": null
+                                }
+                            },
+                            "id": "6a410e9bb7c89fb77a9d8153",
+                            "thumbnailURL": null
+                        },
+                        "id": "6a413cc572ef906b5833dd55"
+                    }
+                }
+            ],
+            "id": "6a413db636aa900212bff696",
+            "blockName": "stats"
+        }
+    ],
+    "publishedAt": "2026-02-25T10:03:44.961Z",
+    "slug": "/",
+    "title": "Home",
+    "id": "699ec8f9ab2a9047c20669f3"
+}

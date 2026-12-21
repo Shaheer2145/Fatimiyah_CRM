@@ -1,0 +1,405 @@
+{
+    "createdAt": "2026-02-26T10:45:00.956Z",
+    "updatedAt": "2026-12-11T11:37:42.347Z",
+    "globalType": "footer",
+    "address": {
+        "mapImage": {
+            "createdAt": "2026-02-27T07:06:24.064Z",
+            "updatedAt": "2026-02-27T07:06:24.064Z",
+            "alt": "footerMap",
+            "url": "/api/media/file/MAp.png",
+            "filename": "footerMap.png",
+            "mimeType": "image/png",
+            "filesize": 199851,
+            "width": 566,
+            "height": 314,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+                "thumbnail": {
+                    "url": "/api/media/file/MAp-300x166.png",
+                    "width": 300,
+                    "height": 166,
+                    "mimeType": "image/png",
+                    "filesize": 76739,
+                    "filename": "MAp-300x166.png"
+                },
+                "square": {
+                    "url": "/api/media/file/MAp-500x500.png",
+                    "width": 500,
+                    "height": 500,
+                    "mimeType": "image/png",
+                    "filesize": 304585,
+                    "filename": "MAp-500x500.png"
+                },
+                "small": {
+                    "url": null,
+                    "width": null,
+                    "height": null,
+                    "mimeType": null,
+                    "filesize": null,
+                    "filename": null
+                },
+                "medium": {
+                    "url": null,
+                    "width": null,
+                    "height": null,
+                    "mimeType": null,
+                    "filesize": null,
+                    "filename": null
+                },
+                "large": {
+                    "url": null,
+                    "width": null,
+                    "height": null,
+                    "mimeType": null,
+                    "filesize": null,
+                    "filename": null
+                },
+                "xlarge": {
+                    "url": null,
+                    "width": null,
+                    "height": null,
+                    "mimeType": null,
+                    "filesize": null,
+                    "filename": null
+                },
+                "og": {
+                    "url": null,
+                    "width": null,
+                    "height": null,
+                    "mimeType": null,
+                    "filesize": null,
+                    "filename": null
+                }
+            },
+            "id": "69a142704a4b3dc48d980ad2",
+            "thumbnailURL": "/api/media/file/MAp-300x166.png"
+        },
+        "email": "contact@fh.org.pk",
+        "phone": "021 111 012 014"
+    },
+    "columns": [
+        {
+            "label": "Quick Links",
+            "navItems": [
+                {
+                    "link": {
+                        "type": "reference",
+                        "reference": {
+                            "relationTo": "pages",
+                            "value": {
+                                "slug": "about",
+                                "title": "About",
+                                "id": "69a0035c7668294512a0c277"
+                            }
+                        },
+                        "label": "About"
+                    },
+                    "id": "69b12be67dfe1633352d0dbf"
+                },
+                {
+                    "link": {
+                        "type": "reference",
+                        "reference": {
+                            "relationTo": "pages",
+                            "value": {
+                                "slug": "departments",
+                                "title": "Departments ",
+                                "id": "69a003867668294512a0c30b"
+                            }
+                        },
+                        "label": "Departments"
+                    },
+                    "id": "69b12bf37dfe1633352d0dc1"
+                },
+                {
+                    "link": {
+                        "type": "reference",
+                        "reference": {
+                            "relationTo": "pages",
+                            "value": {
+                                "slug": "diagnostic-services",
+                                "title": "Diagnostic Services",
+                                "id": "69a140b04a4b3dc48d980935"
+                            }
+                        },
+                        "label": "Diagnostic Services"
+                    },
+                    "id": "69b12bfc7dfe1633352d0dc3"
+                }
+            ],
+            "id": "69b12bdd7dfe1633352d0dbd"
+        },
+        {
+            "label": "Other Links",
+            "navItems": [
+                {
+                    "link": {
+                        "type": "reference",
+                        "reference": {
+                            "relationTo": "pages",
+                            "value": {
+                                "slug": "careers",
+                                "title": "Careers",
+                                "id": "6b1bde191dea9131d2c9d266"
+                            }
+                        },
+                        "label": "Careers"
+                    },
+                    "id": "69b12c357dfe1633352d0dc9"
+                },
+                {
+                    "link": {
+                        "type": "reference",
+                        "reference": {
+                            "relationTo": "pages",
+                            "value": {
+                                "slug": "news-and-events",
+                                "title": "News & Events",
+                                "id": "6b1bdf6b1dea9131d2c9d4dc"
+                            }
+                        },
+                        "label": "News & Events"
+                    },
+                    "id": "6b1bddc3dd27b386bc26ae1d"
+                }
+            ],
+            "id": "69b12c0d7dfe1633352d0dc5"
+        }
+    ],
+    "description": "Serving 24/7 Emergency Service and\nother Health Care Facilities",
+    "logo": {
+        "createdAt": "2026-02-27T06:55:20.768Z",
+        "updatedAt": "2026-02-27T06:55:20.771Z",
+        "alt": "footerLogo",
+        "url": "/api/media/file/footerLogo.svg",
+        "filename": "footerLogo.svg",
+        "mimeType": "image/svg",
+        "filesize": 40130,
+        "width": 344,
+        "height": 180,
+        "focalX": 50,
+        "focalY": 50,
+        "sizes": {
+            "thumbnail": {
+                "url": "/api/media/file/footerLogo-1-300x157.svg",
+                "width": 300,
+                "height": 157,
+                "mimeType": "image/svg",
+                "filesize": 36239,
+                "filename": "footerLogo-1-300x157.svg"
+            },
+            "square": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+            },
+            "small": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+            },
+            "medium": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+            },
+            "large": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+            },
+            "xlarge": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+            },
+            "og": {
+                "url": null,
+                "width": null,
+                "height": null,
+                "mimeType": null,
+                "filesize": null,
+                "filename": null
+            }
+        },
+        "id": "69a13fd84a4b3dc48d98089f",
+        "thumbnailURL": "/api/media/file/footerLogo.svg"
+    },
+    "copyright": "© 2026 LifeCare. All rights reserved.",
+    "socialBlock": [
+        {
+            "testimonials": {
+                "createdAt": "2026-03-12T06:32:03.987Z",
+                "updatedAt": "2026-03-12T06:32:03.990Z",
+                "alt": "facebookLogo",
+                "url": "/api/media/file/FacebookLogo.svg",
+                "filename": "FacebookLogo.svg",
+                "mimeType": "image/svg+xml",
+                "filesize": 1761,
+                "width": 32,
+                "height": 32,
+                "sizes": {
+                    "thumbnail": {
+                        "url": null
+                    },
+                    "square": {
+                        "url": null
+                    },
+                    "small": {
+                        "url": null
+                    },
+                    "medium": {
+                        "url": null
+                    },
+                    "large": {
+                        "url": null
+                    },
+                    "xlarge": {
+                        "url": null
+                    },
+                    "og": {
+                        "url": null
+                    }
+                },
+                "id": "69b25de403b357a9d18671ab",
+                "thumbnailURL": null
+            },
+            "id": "69b2673bb0b30a43c439199f"
+        },
+        {
+            "testimonials": {
+                "createdAt": "2026-03-12T06:32:55.224Z",
+                "updatedAt": "2026-03-12T06:32:55.225Z",
+                "alt": "youtubeLogo",
+                "url": "/api/media/file/YoutubeLogo.svg",
+                "filename": "YoutubeLogo.svg",
+                "mimeType": "image/svg+xml",
+                "filesize": 2307,
+                "width": 32,
+                "height": 32,
+                "sizes": {
+                    "thumbnail": {
+                        "url": null
+                    },
+                    "square": {
+                        "url": null
+                    },
+                    "small": {
+                        "url": null
+                    },
+                    "medium": {
+                        "url": null
+                    },
+                    "large": {
+                        "url": null
+                    },
+                    "xlarge": {
+                        "url": null
+                    },
+                    "og": {
+                        "url": null
+                    }
+                },
+                "id": "69b25e1703b357a9d1867217",
+                "thumbnailURL": null
+            },
+            "id": "69b26749b0b30a43c43919a1"
+        },
+        {
+            "testimonials": {
+                "createdAt": "2026-03-12T06:33:27.061Z",
+                "updatedAt": "2026-03-12T06:33:27.061Z",
+                "alt": "instagramLogo",
+                "url": "/api/media/file/InstagramLogo.svg",
+                "filename": "InstagramLogo.svg",
+                "mimeType": "image/svg+xml",
+                "filesize": 2431,
+                "width": 32,
+                "height": 32,
+                "sizes": {
+                    "thumbnail": {
+                        "url": null
+                    },
+                    "square": {
+                        "url": null
+                    },
+                    "small": {
+                        "url": null
+                    },
+                    "medium": {
+                        "url": null
+                    },
+                    "large": {
+                        "url": null
+                    },
+                    "xlarge": {
+                        "url": null
+                    },
+                    "og": {
+                        "url": null
+                    }
+                },
+                "id": "69b25e3703b357a9d1867268",
+                "thumbnailURL": null
+            },
+            "id": "69b26774b0b30a43c43919a3"
+        },
+        {
+            "testimonials": {
+                "createdAt": "2026-03-12T06:33:59.721Z",
+                "updatedAt": "2026-03-12T06:33:59.721Z",
+                "alt": "linkedinLogo",
+                "url": "/api/media/file/LinkedinLogo.svg",
+                "filename": "LinkedinLogo.svg",
+                "mimeType": "image/svg+xml",
+                "filesize": 2473,
+                "width": 32,
+                "height": 32,
+                "sizes": {
+                    "thumbnail": {
+                        "url": null
+                    },
+                    "square": {
+                        "url": null
+                    },
+                    "small": {
+                        "url": null
+                    },
+                    "medium": {
+                        "url": null
+                    },
+                    "large": {
+                        "url": null
+                    },
+                    "xlarge": {
+                        "url": null
+                    },
+                    "og": {
+                        "url": null
+                    }
+                },
+                "id": "69b25e5703b357a9d18672b6",
+                "thumbnailURL": null
+            },
+            "id": "69b26789b0b30a43c43919a5"
+        }
+    ],
+    "id": "69a0242ced5384240313abbd"
+}
