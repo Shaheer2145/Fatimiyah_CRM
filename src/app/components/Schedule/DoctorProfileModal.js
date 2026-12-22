@@ -69,7 +69,10 @@ export default function DoctorProfileModal({ doctor, onClose }) {
     const reviews = Array.isArray(doctor.reviews) ? doctor.reviews : [];
     const rating = doctor.rating;
     const reviewCount = doctor.reviewCount;
-    const schedule = doctor.schedule?.slice(0, 4) || [];
+    const schedule = (doctor.schedule || []).flatMap((slot) => {
+        const days = Array.isArray(slot.days) ? slot.days : [slot.days].filter(Boolean);
+        return days.map((day) => ({ ...slot, days: day }));
+    });
     const appointmentMessage = encodeURIComponent(`Hello Fatimiyah Hospital, I would like to book an appointment with ${doctor.name}.`);
 
     return (
@@ -85,15 +88,17 @@ export default function DoctorProfileModal({ doctor, onClose }) {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="doctor-profile-title"
-                className={`relative my-auto w-full max-w-[1550px] overflow-hidden rounded-2xl border border-[#dbe4e9] bg-white shadow-2xl transition-[transform,opacity] duration-200 motion-reduce:transition-none sm:rounded-[22px] ${isVisible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-3 scale-[0.99] opacity-0'}`}
+                className={`relative my-auto w-[88vw] max-w-[1588px] overflow-hidden rounded-2xl border border-[#dbe4e9] bg-white shadow-2xl transition-[transform,opacity] duration-200 motion-reduce:transition-none sm:rounded-[22px] ${isVisible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-3 scale-[0.99] opacity-0'}`}
             >
                 <button ref={closeButtonRef} type="button" onClick={closeWithTransition} aria-label="Close doctor profile" className="absolute right-4 top-4 z-10 inline-flex size-11 items-center justify-center rounded-full bg-[#174c63] text-white transition-colors hover:bg-[#123d50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d0474f] sm:right-6 sm:top-6">
                     <X size={22} aria-hidden="true" />
                 </button>
 
-                <div className="grid max-h-[92vh] overflow-y-auto lg:grid-cols-[minmax(250px,0.55fr)_1fr] lg:gap-0">
-                    <div className="relative min-h-[280px] bg-[#d9e7ec] sm:min-h-[380px] lg:min-h-full">
-                        <SiteImage src={doctor.image} alt={doctor.profileImageAlt || `${doctor.name} portrait`} fill sizes="(max-width: 1024px) 100vw, 38vw" className="object-contain object-bottom" />
+                <div className="grid max-h-[92vh] overflow-y-auto md:grid-cols-[minmax(250px,0.5fr)_1fr] md:gap-0">
+                    <div className="flex items-start justify-center p-4 sm:p-5">
+                        <div className="relative aspect-[45/58] w-full max-w-[450px] overflow-hidden rounded-lg bg-[#d9e7ec]">
+                            <SiteImage src={doctor.image} alt={doctor.profileImageAlt || `${doctor.name} portrait`} fill sizes="(max-width: 767px) 100vw, 30vw" className="object-contain object-bottom" />
+                        </div>
                     </div>
 
                     <div className="space-y-5 p-5 sm:space-y-6 sm:p-7 lg:p-9">

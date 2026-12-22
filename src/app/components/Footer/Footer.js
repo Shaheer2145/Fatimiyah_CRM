@@ -26,13 +26,13 @@ const styles = {
 
     links: 'flex list-none flex-col gap-[5px] p-0 [&_a]:inline-block [&_a]:text-[16px] [&_a]:font-normal [&_a]:leading-[30px] [&_a]:text-[#c8c8c8] [&_a]:no-underline [&_a]:transition-all [&_a]:duration-200 [&_a:hover]:translate-x-[5px] [&_a:hover]:text-white [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-[3px] [&_a:focus-visible]:outline-white [&_span]:inline-block [&_span]:text-[16px] [&_span]:leading-[30px] [&_span]:text-[#c8c8c8] min-[1921px]:[&_a]:text-[18px] min-[1921px]:[&_span]:text-[18px] max-[1440px]:[&_a]:text-[14px] max-[1440px]:[&_span]:text-[14px]',
 
-    contactInfo: 'flex w-full flex-col justify-center gap-[19px] [&_p]:m-0 [&_p]:flex [&_p]:w-auto [&_p]:items-start [&_p]:gap-3 [&_p]:text-[16px] [&_p]:leading-normal [&_p]:tracking-[.24px] [&_p]:text-white [&_svg]:shrink-0 min-[1921px]:[&_p]:text-[18px] max-[1440px]:text-[14px] max-[768px]:[&_p]:justify-center',
+    contactInfo: 'flex w-full flex-col justify-center gap-[19px] [&_p]:m-0 [&_p]:flex [&_p]:w-auto [&_p]:items-start [&_p]:gap-3 [&_p]:text-[16px] [&_p]:leading-normal [&_p]:tracking-[.24px] [&_p]:text-white [&_svg]:shrink-0 min-[1921px]:[&_p]:text-[18px] max-[1440px]:text-[14px] max-[768px]:items-center max-[768px]:[&_li]:w-full max-[768px]:[&_li]:justify-center',
 
-    mapImg: 'h-auto w-[283px] max-w-full max-[1440px]:w-[193px]',
+    mapImg: 'block h-auto w-[283px] max-w-full max-[1440px]:w-[193px] max-[768px]:w-full',
 
-    copyright: 'flex w-full items-center justify-center gap-[100px] bg-[#cc2b30] px-6 py-5 max-[1024px]:py-4 max-[768px]:px-4 max-[768px]:py-3 max-[320px]:px-2 max-[320px]:py-4 max-[320px]:text-[12px]',
+    copyright: 'flex w-full items-center justify-center bg-[#cc2b30] px-6 py-5 max-[1024px]:py-4 max-[768px]:px-2 max-[768px]:py-3',
 
-    copyrightContent: 'text-center text-[16px] font-light leading-[26px] text-white',
+    copyrightContent: 'whitespace-nowrap text-center text-[16px] font-light leading-[26px] text-white max-[425px]:text-[14px] max-[320px]:text-[12px]',
 };
 
 // Use local images from public/images instead of Payload URLs
@@ -204,6 +204,7 @@ const Footer = () => {
                                 href="https://www.google.com/maps/place/Fatimiyah+Hospital/@24.8780215,67.0315823,887m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3eb33e4340000001:0xe1b798a8bc2cf067!8m2!3d24.8780215!4d67.0341626!16s%2Fg%2F1tfjtrlx?entry=ttu"
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className="block w-full max-[768px]:mx-auto max-[768px]:max-w-[340px]"
                             >
                                 {address?.mapImage && (
                                     <Image
@@ -226,7 +227,7 @@ const Footer = () => {
 
             {/* Copyright */}
             <div className={styles.copyright}>
-                <div className="container">
+                <div className="w-full px-2 text-center">
                     <p className={styles.copyrightContent}>
                         {footerData?.copyright || `© ${new Date().getFullYear()}`}
                     </p>

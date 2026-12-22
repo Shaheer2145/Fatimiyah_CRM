@@ -11,14 +11,14 @@ export default function DoctorCard({ doctor, onViewProfile }) {
     const appointmentLink = `https://wa.me/9221111012014?text=${appointmentMessage}`;
 
     return (
-        <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_8px_28px_rgba(19,58,75,0.09)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(19,58,75,0.14)] motion-reduce:transform-none motion-reduce:transition-none">
+        <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_8px_28px_rgba(19,58,75,0.09)] transition-[transform,box-shadow] duration-300 ease-in-out hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(19,58,75,0.14)] motion-reduce:transform-none motion-reduce:transition-none">
             <div className="relative aspect-[2.14/1] overflow-hidden bg-[#d9e7ec]">
                 <SiteImage
                     src={doctor.image}
                     alt={doctor.profileImageAlt || `${doctor.name} portrait`}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-contain object-bottom transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none"
+                    className="object-contain object-bottom transition-transform duration-300 ease-in-out group-hover:scale-[1.025] motion-reduce:transition-none"
                 />
             </div>
 
@@ -38,7 +38,7 @@ export default function DoctorCard({ doctor, onViewProfile }) {
                     {schedule.length ? schedule.map((slot, index) => (
                         <p key={`${slot.days}-${slot.time}-${index}`} className="flex gap-1.5">
                             {index === 0 ? <Clock3 className="mt-1 size-3.5 shrink-0 text-[#174c63]" aria-hidden="true" /> : <MapPin className="mt-1 size-3.5 shrink-0 text-[#174c63]" aria-hidden="true" />}
-                            <span>{[slot.days, slot.time].filter(Boolean).join(': ')}</span>
+                            <span>{[slot.cardDays || slot.days, slot.time].filter(Boolean).join(': ')}{slot.clinic ? ` (${slot.clinic})` : ''}</span>
                         </p>
                     )) : <p className="text-[#65727e]">Contact the hospital for current consultation timings.</p>}
                 </div>

@@ -31,21 +31,21 @@ const styles = {
     desktopOnlyContact: 'flex items-center gap-3 max-[800px]:hidden',
     nav: 'flex items-center justify-center max-[800px]:fixed max-[800px]:top-0 max-[800px]:z-[1000] max-[800px]:h-dvh max-[800px]:w-full max-[800px]:max-w-[320px] max-[800px]:flex-col max-[800px]:items-stretch max-[800px]:justify-start max-[800px]:gap-0 max-[800px]:overflow-y-auto max-[800px]:border-l max-[800px]:border-[#f0f0f0] max-[800px]:bg-white max-[800px]:px-6 max-[800px]:py-6 max-[800px]:shadow-[-10px_0_30px_rgba(0,0,0,.1)] max-[800px]:transition-[right] max-[800px]:duration-[400ms] max-[426px]:w-[280px] max-[426px]:px-6 max-[426px]:py-6 max-[376px]:w-[250px] max-[320px]:w-full motion-reduce:transition-none',
     mobileNavOpen: 'max-[800px]:right-0',
-    mobileNavBrand: 'hidden max-[800px]:mb-8 max-[800px]:flex max-[800px]:w-full max-[800px]:shrink-0 max-[800px]:items-center max-[800px]:justify-between',
-    mobileNavLogo: 'block h-auto w-[120px] max-[426px]:w-[110px] max-[376px]:w-[100px] max-[320px]:w-[90px]',
-    navLinks: 'flex items-center gap-7 max-[1600px]:gap-8 max-[1440px]:gap-6 max-[1024px]:gap-5 [&>li>a]:relative [&>li>a]:flex [&>li>a]:items-center [&>li>a]:whitespace-nowrap [&>li>a]:text-[16px] [&>li>a]:font-normal [&>li>a]:leading-[26px] [&>li>a]:text-[#222] [&>li>a]:no-underline [&>li>a:hover]:font-bold [&>li>a:focus-visible]:rounded-sm [&>li>a:focus-visible]:outline-2 [&>li>a:focus-visible]:outline-offset-4 [&>li>a:focus-visible]:outline-[#174c63] max-[1600px]:[&>li>a]:text-[15px] max-[1024px]:[&>li>a]:text-[13px]',
+    mobileNavBrand: 'hidden max-[800px]:mb-5 max-[800px]:flex max-[800px]:w-full max-[800px]:shrink-0 max-[800px]:items-center max-[800px]:justify-between max-[800px]:border-b max-[800px]:border-[#e8eef1] max-[800px]:pb-4',
+    mobileNavLogo: 'block h-auto w-[136px] max-[426px]:w-[124px] max-[376px]:w-[112px] max-[320px]:w-[100px]',
+    navLinks: 'flex items-center gap-7 max-[1600px]:gap-8 max-[1440px]:gap-6 max-[1024px]:gap-5 [&>li>a]:relative [&>li>a]:flex [&>li>a]:items-center [&>li>a]:whitespace-nowrap [&>li>a]:text-[16px] [&>li>a]:font-normal [&>li>a]:leading-[26px] [&>li>a]:text-[#222] [&>li>a]:no-underline [&>li>a:hover]:font-bold [&>li>a:focus-visible]:rounded-sm [&>li>a:focus-visible]:outline-2 [&>li>a:focus-visible]:outline-offset-4 [&>li>a:focus-visible]:outline-[#174c63] max-[1600px]:[&>li>a]:text-[15px] max-[1024px]:[&>li>a]:text-[13px] max-[800px]:gap-2 max-[800px]:[&>li>a]:min-h-11 max-[800px]:[&>li>a]:rounded-lg max-[800px]:[&>li>a]:px-3 max-[800px]:[&>li>a]:text-[15px] max-[800px]:[&>li>a]:font-medium max-[800px]:[&>li>a]:leading-6 max-[800px]:[&>li>a:hover]:bg-[#f7f9fa]',
     navLabel: 'grid [&>span]:col-start-1 [&>span]:row-start-1 [&>span]:whitespace-nowrap after:invisible after:pointer-events-none after:col-start-1 after:row-start-1 after:whitespace-nowrap after:font-bold after:content-[attr(data-label)]',
-    active: '!font-bold after:absolute after:-bottom-[15px] after:left-0 after:h-0.5 after:w-full after:bg-[#d0474f] after:content-[\'\']',
+    active: '!font-bold after:absolute after:-bottom-[15px] after:left-0 after:h-0.5 after:w-full after:bg-[#d0474f] after:content-[\'\'] max-[800px]:!bg-[#fff1f2] max-[800px]:!text-[#d0474f] max-[800px]:after:hidden',
     dropdownContainer: 'group relative',
     dropdownOpen: 'is-open',
-    dropdownTrigger: 'relative flex cursor-pointer items-center gap-[5px] whitespace-nowrap border-0 bg-transparent p-0 font-[family-name:var(--font-poppins)] text-[16px] font-normal leading-[26px] text-[#222] hover:font-bold focus-visible:rounded-sm focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] max-[1600px]:text-[15px] max-[1024px]:text-[13px] max-[800px]:min-h-7 max-[800px]:w-full max-[800px]:justify-between',
+    dropdownTrigger: 'relative flex cursor-pointer items-center gap-[5px] whitespace-nowrap border-0 bg-transparent p-0 font-[family-name:var(--font-poppins)] text-[16px] font-normal leading-[26px] text-[#222] hover:font-bold focus-visible:rounded-sm focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] max-[1600px]:text-[15px] max-[1024px]:text-[13px] max-[800px]:min-h-11 max-[800px]:w-full max-[800px]:justify-between max-[800px]:rounded-lg max-[800px]:px-3 max-[800px]:text-[15px] max-[800px]:leading-6',
     dropdownMenu: 'absolute top-full left-1/2 z-20 m-0 min-w-[160px] -translate-x-1/2 translate-y-[6px] list-none rounded-md border border-[#e8e8e8] bg-white p-2 opacity-0 invisible pointer-events-none shadow-[0_8px_24px_rgba(0,0,0,.12)] transition-[opacity,transform,visibility] duration-[160ms] min-[801px]:group-hover:visible min-[801px]:group-hover:pointer-events-auto min-[801px]:group-hover:translate-y-0 min-[801px]:group-hover:opacity-100 min-[801px]:group-focus-within:visible min-[801px]:group-focus-within:pointer-events-auto min-[801px]:group-focus-within:translate-y-0 min-[801px]:group-focus-within:opacity-100 max-[800px]:visible max-[800px]:static max-[800px]:mt-0 max-[800px]:max-h-0 max-[800px]:w-full max-[800px]:min-w-0 max-[800px]:translate-x-0 max-[800px]:translate-y-0 max-[800px]:overflow-hidden max-[800px]:rounded-none max-[800px]:border-0 max-[800px]:bg-[#f9f9f9] max-[800px]:py-0 max-[800px]:pr-0 max-[800px]:pl-3 max-[800px]:shadow-none max-[800px]:opacity-0 max-[800px]:pointer-events-none max-[800px]:transition-[max-height,margin,opacity] max-[800px]:duration-300 max-[800px]:ease-in-out [&_a]:block [&_a]:whitespace-nowrap [&_a]:rounded [&_a]:px-3 [&_a]:py-2 [&_a]:text-[14px] [&_a]:font-normal [&_a]:leading-[22px] [&_a]:text-[#222] [&_a:hover]:bg-[#f5f7f8] [&_a:hover]:font-semibold [&_a:hover]:text-[#174c63] [&_a:focus-visible]:bg-[#f5f7f8] [&_a:focus-visible]:font-semibold [&_a:focus-visible]:text-[#174c63] motion-reduce:transition-none',
-    mobileActions: 'hidden max-[800px]:mt-8 max-[800px]:flex max-[800px]:flex-col max-[800px]:gap-3 max-[800px]:[&_a]:h-11 max-[800px]:[&_a]:min-h-11 max-[800px]:[&_a]:w-full max-[800px]:[&_a]:!text-[14px]',
+    mobileActions: 'hidden max-[800px]:mt-5 max-[800px]:flex max-[800px]:flex-col max-[800px]:gap-3 max-[800px]:border-t max-[800px]:border-[#e8eef1] max-[800px]:pt-4 max-[800px]:[&_a]:h-11 max-[800px]:[&_a]:min-h-11 max-[800px]:[&_a]:w-full max-[800px]:[&_a]:!text-[14px]',
     contactBtnNav: 'inline-flex box-border h-12 min-h-12 items-center justify-center gap-[10px] rounded-md border-0 bg-[#174c63] px-9 py-[15px] font-[family-name:var(--font-poppins)] text-[16px] !font-bold !text-white outline-none transition-[background-color,box-shadow] duration-300 hover:bg-[#123c4f] hover:shadow-[0_4px_12px_rgba(23,76,99,.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] max-[1600px]:px-7 max-[1600px]:py-3 max-[1600px]:text-[15px] max-[1024px]:px-5 max-[1024px]:py-[10px] max-[1024px]:text-[12px] motion-reduce:transition-none',
     findDoctorBtn: 'inline-flex box-border h-12 min-h-12 items-center justify-center whitespace-nowrap rounded-md border border-[#174c63] bg-white px-6 font-[family-name:var(--font-poppins)] text-[14px] font-semibold text-[#174c63] transition-colors duration-200 hover:bg-[#174c63] hover:text-white focus-visible:bg-[#174c63] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] motion-reduce:transition-none',
 };
 
-const Header = ({ headerData }) => {
+const Header = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isServicesOpen, setIsServicesOpen] = useState(false);
     const [isDonateVertical, setIsDonateVertical] = useState(false);
@@ -188,19 +188,17 @@ const Header = ({ headerData }) => {
                         />
                     )}
 
-                    <nav className={`${styles.nav} ${isMobileMenuOpen ? styles.mobileNavOpen : 'max-[800px]:-right-full'}`}>
+                    <nav aria-label="Main navigation" className={`${styles.nav} ${isMobileMenuOpen ? styles.mobileNavOpen : 'max-[800px]:-right-full'}`}>
                         <div className={styles.mobileNavBrand}>
                             <Link href="/" onClick={closeNavigation} aria-label="Fatimiyah Hospital home">
-                                {headerData?.media?.url && (
-                                    <Image
-                                        src={`${PAYLOAD_URL}${headerData.media.url}`}
-                                        alt={headerData.media.alt || 'Fatimiyah Hospital'}
-                                        className={styles.mobileNavLogo}
-                                        width={headerData.media.width || 203}
-                                        height={headerData.media.height || 107}
-                                        unoptimized
-                                    />
-                                )}
+                                <Image
+                                    src={FatmiyahLogo}
+                                    alt="Fatimiyah Hospital"
+                                    className={styles.mobileNavLogo}
+                                    width={203}
+                                    height={107}
+                                    unoptimized
+                                />
                             </Link>
                             <button
                                 type="button"

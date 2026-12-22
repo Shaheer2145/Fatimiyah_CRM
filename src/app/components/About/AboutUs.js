@@ -185,12 +185,12 @@ const styles = {
     badgeWrapper: 'flex h-[34px] w-[200.05px] items-center gap-1 max-[768px]:w-[30%]',
     badge: 'shrink-0 font-[family-name:sans-serif] text-[16px] font-semibold leading-[26px] tracking-[.24px] text-[#d0474f] [&_svg]:aspect-[44/15] [&_svg]:h-[15px] [&_svg]:w-11',
     titleContainer: 'flex flex-col max-[768px]:w-[30%] max-[768px]:items-center',
-    title: 'text-[48px] font-semibold leading-[1.3] tracking-[.72px] text-black max-[1600px]:text-[35px] max-[1440px]:w-[560px] max-[1440px]:text-[32px] max-[1280px]:text-[36px] max-[1024px]:w-[430px] max-[1024px]:text-[24px] max-[768px]:w-[320px] max-[425px]:text-[28px] max-[375px]:text-[26px] max-[320px]:w-[200%] max-[320px]:text-[24px]',
-    desc: 'max-w-[861px] text-[16px] font-normal leading-[26px] tracking-[.24px] text-[#141414] max-[1600px]:w-[640px] max-[1600px]:text-[14px] max-[1600px]:leading-[1.6] max-[1440px]:w-[560px] max-[1024px]:w-[400px] max-[1024px]:text-[10px] max-[1024px]:leading-[18px] max-[768px]:w-[320px] max-[768px]:text-center max-[425px]:w-full max-[425px]:text-[14px] max-[425px]:leading-[1.5] max-[375px]:text-[13px]',
-    checkbox: 'flex w-[586px] flex-wrap content-start items-start gap-x-[111px] gap-y-[38px] max-[1600px]:w-full max-[1024px]:gap-x-[60px] max-[1024px]:gap-y-[10px] max-[768px]:flex-row max-[768px]:items-center max-[768px]:justify-center max-[768px]:gap-5 max-[425px]:w-full max-[425px]:gap-3 max-[320px]:gap-[10px]',
-    box: 'flex w-[200.75px] shrink-0 items-center gap-3 max-[1024px]:w-[120px] max-[425px]:w-full max-[425px]:max-w-[240px] max-[425px]:justify-start',
+    title: 'text-[48px] font-semibold leading-[1.3] tracking-[.72px] text-black max-[1600px]:text-[36px] max-[1440px]:w-[560px] max-[1440px]:text-[32px] max-[1024px]:w-[430px] max-[1024px]:text-[28px] max-[768px]:w-[320px] max-[425px]:text-[28px] max-[375px]:text-[26px] max-[320px]:w-[200%] max-[320px]:text-[24px]',
+    desc: 'max-w-[861px] text-[16px] font-normal leading-[26px] tracking-[.24px] text-[#141414] max-[1600px]:w-[640px] max-[1600px]:leading-[1.6] max-[1440px]:w-[560px] max-[1024px]:w-[400px] max-[768px]:w-[320px] max-[768px]:text-center max-[425px]:w-full max-[425px]:text-[14px] max-[425px]:leading-[1.5]',
+    checkbox: 'flex w-[586px] flex-wrap content-start items-start gap-x-[111px] gap-y-[38px] max-[1600px]:w-full max-[1024px]:gap-x-[60px] max-[1024px]:gap-y-[10px] max-[768px]:grid max-[768px]:w-full max-[768px]:grid-cols-2 max-[768px]:items-center max-[768px]:gap-x-5 max-[768px]:gap-y-4 max-[425px]:grid-cols-1 max-[425px]:gap-y-3',
+    box: 'flex min-w-0 w-[200.75px] shrink-0 items-center gap-3 max-[1024px]:w-[120px] max-[768px]:w-full max-[768px]:gap-2 max-[425px]:max-w-none',
     tickBox: 'flex aspect-square h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e6f0fd] max-[1024px]:h-7 max-[1024px]:w-7',
-    checkDesc: 'text-[16px] font-normal leading-[26px] tracking-[.24px] text-black max-[1024px]:text-[12px] max-[320px]:text-[14px]',
+    checkDesc: 'min-w-0 text-[16px] font-normal leading-[26px] tracking-[.24px] text-black max-[768px]:leading-6',
 };
 
 // Static content renderer for Lexical JSON

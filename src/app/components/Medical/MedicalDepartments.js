@@ -180,7 +180,7 @@ const MedicalDepartmentsStatic = ({ data }) => {
                     </div>
 
                     <div className="mt-3 flex items-baseline justify-between gap-5">
-                        <h2 className="text-[48px] font-semibold leading-[1.2] text-[#292929] max-[768px]:text-[32px] max-[580px]:text-[26px]">
+                        <h2 className="min-w-0 text-[48px] font-semibold leading-[1.2] text-[#292929] max-[768px]:text-[32px] max-[580px]:text-[26px]">
                             {renderContent(introContent, 'heading')}
                         </h2>
 

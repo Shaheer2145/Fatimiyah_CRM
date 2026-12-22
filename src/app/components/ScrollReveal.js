@@ -22,8 +22,8 @@ export default function ScrollReveal({
 
         const bounds = element.getBoundingClientRect();
         if (bounds.bottom <= 0) {
-            setHasEntered(true);
-            return;
+            const frame = requestAnimationFrame(() => setHasEntered(true));
+            return () => cancelAnimationFrame(frame);
         }
 
         const observer = new IntersectionObserver(([entry]) => {

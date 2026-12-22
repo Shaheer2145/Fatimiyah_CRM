@@ -35,7 +35,7 @@ export default function InfoCard({ title, description, icon, iconName, href, onA
     };
 
     const variants = {
-        home: 'min-h-[320px] aspect-[1.06] max-[1200px]:min-h-[280px] max-[1200px]:aspect-auto max-[580px]:min-h-0',
+        home: 'min-h-[400px] aspect-auto max-[1200px]:min-h-[340px] max-[580px]:min-h-[320px]',
         directory: 'min-h-[383px] shadow-[0_10px_15px_#0000000a] max-[580px]:min-h-0',
         service: 'min-h-[348px] gap-4 rounded-[16px] shadow-[0_4px_12px_#00000014] max-[768px]:min-h-[270px]',
         capability: 'min-h-[254px] rounded-xl shadow-[0_4px_14px_#174c6312] max-[580px]:min-h-0',
@@ -62,7 +62,7 @@ export default function InfoCard({ title, description, icon, iconName, href, onA
         {(iconSource || CardIcon || number) && <div className={variant === 'serviceCompact' ? 'mb-4 flex h-12 w-12 shrink-0 items-center text-[#d0474f]' : variant === 'welfare' ? `mb-4 flex h-12 w-12 shrink-0 items-center justify-center ${number ? 'rounded-full bg-[#174c63] text-white' : 'text-[#d0474f]'}` : variant === 'wellness' ? 'mb-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fdf0f1] text-[#d0474f]' : `${variant === 'service' ? 'mb-0' : 'mb-5'} flex h-12 shrink-0 items-center ${variant === 'service' ? 'w-12' : ''} ${variant === 'aboutBenefit' || variant === 'careerBenefit' ? 'text-[#d0474f]' : ''}`}>
             {number ? <span className="text-lg font-semibold">{number}</span> : CardIcon ? <CardIcon aria-hidden="true" className="text-[#d0474f]" size={variant === 'serviceCompact' ? 24 : 26} /> : iconSource ? <Image className={variant === 'serviceCompact' ? 'h-12 w-12 object-contain' : 'h-10 w-10 object-contain'} src={iconSource} alt="" width={48} height={48} /> : null}
         </div>}
-        <div className="w-full">
+        <div className="flex w-full min-w-0 flex-1 flex-col">
             <h3 className={`font-semibold text-[#292929] ${variant === 'serviceCompact' ? 'leading-[1.5] max-[768px]:leading-[1.4]' : 'leading-[1.35]'} ${heading}`}>{title}</h3>
         {description && <p className={`${variant === 'wellness' ? 'text-sm leading-6' : variant === 'serviceCompact' || variant === 'welfare' || variant === 'welfareFeature' ? 'font-[family-name:var(--font-poppins)] text-[16px] leading-6 max-[768px]:text-[14px] max-[768px]:leading-5' : 'text-[15px] leading-[1.6]'} ${variant === 'service' ? 'mt-3' : ''} text-[#555]`}>{description}</p>}
         </div>

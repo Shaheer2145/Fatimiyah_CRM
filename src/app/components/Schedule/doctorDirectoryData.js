@@ -1,5 +1,5 @@
-// Names and specialty groups transcribed from the supplied Doctors Directory PDF.
-// Profile and schedule details remain empty until the verified directory feed is available.
+// Clinician names come from the supplied directory. Profile details below are
+// transcribed from the Internal Medicine designs shared for this page.
 const directoryGroups = [
     ['Internal Medicine', ['Dr. Pyar Ali', 'Dr. Arjan Kumar', 'Dr. Tahira Naqvi', 'Dr. Huda Naim']],
     ['Chest Specialists', ['Dr. Syed Ali Abbas', 'Dr. Muhammad Umair', 'Dr. Ashfaque Ahmed']],
@@ -39,6 +39,93 @@ const directoryGroups = [
 export const DOCTOR_COUNT = directoryGroups.reduce((count, [, names]) => count + names.length, 0);
 export const SPECIALTY_COUNT = directoryGroups.length;
 
+const doctorProfiles = {
+    'Dr. Pyar Ali': {
+        title: 'FCPS Consultant Physician (Internal Medicine)',
+        services: ['OPD'],
+        qualifications: ['FCPS'],
+        experience: [
+            'Expert in diagnosing and managing adult medical conditions',
+            'General Internal Medicine',
+            'Management of chronic conditions',
+            'Prevention and Acute Adult Care',
+        ],
+        schedule: [
+            { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], cardDays: 'Mon through Fri', time: '12:00 Noon – 02:00 pm', clinic: 'Clinic 13' },
+        ],
+    },
+    'Dr. Arjan Kumar': {
+        title: 'FCPS Consultant Physician (Internal Medicine)',
+        services: ['OPD'],
+        qualifications: ['FCPS'],
+        experience: [
+            'Expert in diagnosing and managing adult medical conditions',
+            'General Internal Medicine',
+            'Management of chronic conditions',
+            'Prevention and Acute Adult Care',
+        ],
+        schedule: [
+            { days: ['Tuesday', 'Thursday', 'Saturday'], cardDays: 'Tues, Thurs & Sat', time: '04:00 pm – 06:00 pm', clinic: 'Clinic 2' },
+            { days: ['Wednesday', 'Friday'], cardDays: 'Wed, Fri', time: '08:00 pm – 09:30 pm', clinic: 'Clinic 13' },
+        ],
+    },
+    'Dr. Tahira Naqvi': {
+        title: 'FCPS Consultant Physician (Internal Medicine)',
+        services: ['OPD'],
+        qualifications: ['FCPS'],
+        experience: [
+            'Expert in diagnosing and managing adult medical conditions',
+            'General Internal Medicine',
+            'Management of chronic conditions',
+            'Prevention and Acute Adult Care',
+        ],
+        schedule: [
+            { days: ['Monday', 'Tuesday', 'Thursday', 'Saturday'], cardDays: 'Mon, Tues, Thurs & Sat', time: '02:00 pm – 04:00 pm', clinic: 'Clinic 12 / 5' },
+        ],
+        notice: 'Confirm clinic allocation with the hospital.',
+    },
+    'Dr. Huda Naim': {
+        title: 'Consultant Physician, Internal Medicine; Faculty Member in Internal Medicine',
+        services: ['OPD · Internal Medicine · Chronic Disease Management'],
+        qualifications: [],
+        experience: [
+            'Expert in Adult Medical Conditions and Chronic Disease Management',
+            'Accurate Diagnosis and Personalized Treatment',
+            'Long-Term Disease Management',
+            'Medical Education and Clinical Research',
+            'Committed to patient-centered, evidence-based care and improving patient outcomes through the latest advances in medical care',
+        ],
+        schedule: [
+            { days: ['Monday', 'Wednesday', 'Thursday', 'Friday'], cardDays: 'Mon, Wed, Thurs & Fri', time: '06:00 pm – 08:00 pm', clinic: 'Clinic 4' },
+        ],
+        notice: 'Qualifications pending.',
+    },
+    'Dr. Kanwal Butani': {
+        title: 'MBBS, FCPS (Gastroenterology) Consultant Gastroenterologist, Hepatologist and Endoscopist',
+        services: ['OPD', 'Endoscopy', 'Hepatology Clinic'],
+        qualifications: [
+            'MBBS – Dow University of Health Sciences, 2001',
+            'FCPS (Cardiology) – CPSP, 2006',
+            'Fellowship Interventional Cardiology – London, 2009',
+        ],
+        experience: [
+            '22+ Years of Clinical Excellence',
+            'Formerly Senior Cardiologist at Aga Khan University Hospital',
+            'Expert in Cardiac Catheterization & Preventive Care',
+        ],
+        schedule: [
+            { days: ['Monday', 'Tuesday', 'Thursday', 'Saturday'], cardDays: 'Mon, Tues, Thurs & Sat', time: '02:00 PM – 04:00 PM', clinic: 'Clinic 12 / 5' },
+        ],
+        rating: '4.9/5',
+        reviewCount: '450+',
+        reviews: [
+            { id: 'saleem-k', comment: 'Very professional doctor, highly recommended for cardiac issues.', author: 'Saleem K.' },
+            { id: 'amina-t', comment: 'Detailed checkup and extremely polite behavior.', author: 'Amina T.' },
+            { id: 'faraz-a', comment: 'Best cardiologist in Karachi, truly life-saving treatment.', author: 'Faraz A.' },
+        ],
+    },
+};
+
 export const DOCTOR_DIRECTORY = directoryGroups.flatMap(([department, names]) => names.map((name) => ({
     id: `${department}-${name}`.toLocaleLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
     name,
@@ -55,4 +142,5 @@ export const DOCTOR_DIRECTORY = directoryGroups.flatMap(([department, names]) =>
     reviews: [],
     rating: '',
     reviewCount: '',
+    ...doctorProfiles[name],
 })));
