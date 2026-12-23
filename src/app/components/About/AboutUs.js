@@ -247,7 +247,16 @@ const AboutUs = ({ data }) => {
         once: true,
     });
 
-    // Static JSON data — no Payload API dependency
+    const mediaCol = data?.columns?.find(
+        col => col.type === 'media' || col.contentType === 'media'
+    );
+    const aboutMedia = mediaCol?.media;
+    const mediaUrl = aboutMedia?.url;
+    const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL;
+    const aboutImageSource = mediaUrl && apiBaseUrl
+        ? (/^(https?:)?\/\//.test(mediaUrl) ? mediaUrl : new URL(mediaUrl, apiBaseUrl).toString())
+        : aboutImg;
+
     const textCol =
         data?.columns?.find(
             col => col.type === 'group' || col.contentType === 'text'
@@ -265,7 +274,6 @@ const AboutUs = ({ data }) => {
             <div className={styles.container}>
                 <div className={styles.contentWrapper}>
 
-                    {/* Local static image */}
                     <div ref={imageRef} className={styles.imageWrapper}>
                         <div
                             className={`${styles.rect1} ${animationStyles.decoration} ${animationStyles.topDecoration} ${imageVisible ? animationStyles.decorationVisible : ''}`}
@@ -278,12 +286,13 @@ const AboutUs = ({ data }) => {
                         />
 
                         <Image
-                            src={aboutImg}
-                            alt="About Fatimiyah Hospital"
+                            src={aboutImageSource}
+                            alt={aboutMedia?.alt || 'About Fatimiyah Hospital'}
                             className={`${styles.image} ${animationStyles.imageReveal} ${imageVisible ? animationStyles.imageVisible : ''}`}
                             priority
                             width={1920}
                             height={1080}
+                            unoptimized={Boolean(mediaUrl && apiBaseUrl)}
                         />
                     </div>
 
@@ -321,7 +330,6 @@ const AboutUs = ({ data }) => {
                             {renderContent(textCol?.description)}
                         </div>
 
-                        {/* Static features from homepage.json */}
                         {features.length > 0 && (
                             <div className={styles.checkbox}>
                                 {features.slice(0, 4).map((feature, index) => {
@@ -334,18 +342,7 @@ const AboutUs = ({ data }) => {
                                     return (
                                         <div className={styles.box} key={index}>
                                             <div className={styles.tickBox}>
-                                                <svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    width="18"
-                                                    height="8"
-                                                    viewBox="0 0 18 8"
-                                                    fill="none"
-                                                >
-                                                    <path
-                                                        d="M10.6208 1.02876L3.90084 7.62876C3.78862 7.73914 3.63751 7.80101 3.48009 7.80101C3.32267 7.80101 3.17156 7.73914 3.05934 7.62876L0.17934 4.80051C0.12315 4.74525 0.0783942 4.67947 0.0476267 4.60692C0.0168592 4.53437 0.00068277 4.45647 2.11514e-05 4.37767C-0.000640467 4.29887 0.0142256 4.22071 0.0437706 4.14765C0.0733156 4.07459 0.116961 4.00807 0.172215 3.95188C0.227468 3.89569 0.293248 3.85093 0.365799 3.82017C0.438349 3.7894 0.516249 3.77322 0.595051 3.77256C0.673854 3.7719 0.752014 3.78677 0.825071 3.81631C0.898128 3.84586 0.96465 3.8895 1.02084 3.94475L3.48009 6.35975L9.78009 0.172255C9.89367 0.060665 10.0469 -0.00123491 10.2061 0.000171613C10.285 0.000868 10.3629 0.017085 10.4355 0.047898C10.508 0.078711 10.5738 0.123517 10.6291 0.179755C10.6843 0.235994 10.728 0.302565 10.7575 0.375667C10.787 0.448769 10.8019 0.526971 10.8012 0.605808C10.8005 0.684645 10.7843 0.762573 10.7534 0.835142C10.7226 0.907712 10.6778 0.973501 10.6216 1.02876H10.6208ZM17.8283 0.179755C17.7731 0.123474 17.7073 0.078632 17.6348 0.047792C17.5622 0.016952 17.4842 0.000719 17.4054 0.000023C17.3265 -0.000673 17.2483 0.014179 17.1752 0.043732C17.1021 0.073285 17.0356 0.116959 16.9793 0.172255C16.923 0.227511 16.8782 0.293248 16.8473 0.365799C16.8164 0.438349 16.8002 0.516249 16.7995 0.595051C16.7988 0.673854 16.8137 0.752014 16.8432 0.825071C16.8728 0.898128 16.9164 0.96465 16.9717 1.02084L3.48009 6.35975L9.78009 0.172255C9.89367 0.060665 10.0469 -0.00123491 10.2061 0.000171613C10.285 0.000868 10.3629 0.017085 10.4355 0.047898C10.508 0.078711 10.5738 0.123517 10.6291 0.179755C10.6843 0.235994 10.728 0.302565 10.7575 0.375667C10.787 0.448769 10.8019 0.526971 10.8012 0.605808C10.8005 0.684645 10.7843 0.762573 10.7534 0.835142C10.7226 0.907712 10.6778 0.973501 10.6216 1.02876H10.6208Z"
-                                                        fill="#D0474F"
-                                                    />
-                                                </svg>
+                                                <Image src="/double-check.svg" alt="" width={18} height={8} />
                                             </div>
                                             <p className={styles.checkDesc}>
                                                 {displayValue}

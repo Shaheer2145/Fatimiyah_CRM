@@ -7,10 +7,11 @@ import herobgImage from "../../assets/HeroImageORg.png";
 import BookingControls from './BookingControls';
 
 const Hero = ({ data }) => {
-    // data is the Payload hero group field: { type, richText, media, links }
-    // The visual layout below is custom-designed and hardcoded.
-    // Payload data can be used to override specific fields in the future.
-    // const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+    const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL;
+    const mediaUrl = data?.media?.url;
+    const heroImageSource = mediaUrl
+        ? (/^(https?:)?\/\//.test(mediaUrl) ? mediaUrl : new URL(mediaUrl, apiBaseUrl).toString())
+        : herobgImage;
 
     const cmsHeadingLines = data?.richText?.root?.children
         ?.map((block) => block.children?.map((child) => child.text).filter(Boolean).join(' '))
@@ -23,19 +24,13 @@ const Hero = ({ data }) => {
                 <div className={styles.heroImage} >
                     <div className={`${styles.imageWrapper} motion-safe:animate-[heroImageIn_.8s_ease_both]`}>
                         <Image
-                            // src={data?.media ? `${PAYLOAD_URL}${data.media.url}` : herobgImage}
-                            src={herobgImage}
+                            src={heroImageSource}
                             alt={data?.media?.alt || 'Hero Image'}
                             width={data?.media?.sizes?.xlarge?.width || 1920}
                             height={data?.media?.sizes?.xlarge?.height || 752}
                             className={styles.image}
                             priority
-                        // unoptimized={true}
-                        // onError={(e) => {
-                        //     console.error("Hero Image failed to load:", e);
-                        //     // Fallback is already set in src if data.media is null, 
-                        //     // but we could also dynamically swap here if needed.
-                        // }}
+                            unoptimized={Boolean(mediaUrl)}
                         />
                         <div className={styles.overlay}></div>
 
