@@ -252,10 +252,7 @@ const AboutUs = ({ data }) => {
     );
     const aboutMedia = mediaCol?.media;
     const mediaUrl = aboutMedia?.url;
-    const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL;
-    const aboutImageSource = mediaUrl && apiBaseUrl
-        ? (/^(https?:)?\/\//.test(mediaUrl) ? mediaUrl : new URL(mediaUrl, apiBaseUrl).toString())
-        : aboutImg;
+    const aboutImageSource = mediaUrl || aboutImg;
 
     const textCol =
         data?.columns?.find(
@@ -292,7 +289,6 @@ const AboutUs = ({ data }) => {
                             priority
                             width={1920}
                             height={1080}
-                            unoptimized={Boolean(mediaUrl && apiBaseUrl)}
                         />
                     </div>
 

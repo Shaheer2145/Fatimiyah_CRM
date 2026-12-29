@@ -56,7 +56,7 @@
 
 /** @type {import('next').NextConfig} */
 
-const cmsUrl = process.env.NEXT_PUBLIC_API_URL;
+const cmsUrl = process.env.CMS_API_URL;
 
 const cmsImagePattern = cmsUrl
   ? (() => {

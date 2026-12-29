@@ -7,11 +7,8 @@ import herobgImage from "../../assets/HeroImageORg.png";
 import BookingControls from './BookingControls';
 
 const Hero = ({ data }) => {
-    const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL;
     const mediaUrl = data?.media?.url;
-    const heroImageSource = mediaUrl
-        ? (/^(https?:)?\/\//.test(mediaUrl) ? mediaUrl : new URL(mediaUrl, apiBaseUrl).toString())
-        : herobgImage;
+    const heroImageSource = mediaUrl || herobgImage;
 
     const cmsHeadingLines = data?.richText?.root?.children
         ?.map((block) => block.children?.map((child) => child.text).filter(Boolean).join(' '))
