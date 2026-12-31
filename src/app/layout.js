@@ -4,6 +4,8 @@ import Header from './components/Header/Header';
 import Footer from './components/Footer/Footer';
 import SiteScrollAnimations from './components/SiteScrollAnimations';
 import { inter, poppins } from './fonts';
+import { getGlobalBySlug } from '../lib/cms/client';
+import { globalSlugs } from '../lib/cms/globalSlugs';
 
 export const metadata = {
     metadataBase: new URL('https://fh.org.pk'),
@@ -20,14 +22,19 @@ export const metadata = {
         : { index: true, follow: true },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+    const [headerData, footerData] = await Promise.all([
+        getGlobalBySlug(globalSlugs.header),
+        getGlobalBySlug(globalSlugs.footer),
+    ]);
+
     return (
         <html lang="en-PK" className={`${inter.variable} ${poppins.variable} overflow-x-clip`}>
             <body>
-                <Header />
+                <Header data={headerData} contactData={footerData?.address} />
                 <SiteScrollAnimations />
                 {children}
-                <Footer />
+                <Footer data={footerData} />
             </body>
         </html>
     );

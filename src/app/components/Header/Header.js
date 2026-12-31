@@ -6,7 +6,7 @@ import Letter from "../../assets/Letter.png";
 import phone from "../../assets/phone.png";
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import FatmiyahLogo from '../../assets/fatmiyahLogo.svg';
+import { getCmsLinkHref } from '../../../lib/cms/routes';
 
 const styles = {
     header: 'relative z-[1100] w-full bg-white',
@@ -46,7 +46,7 @@ const styles = {
     findDoctorBtn: 'inline-flex box-border h-12 min-h-12 items-center justify-center whitespace-nowrap rounded-md border border-[#174c63] bg-white px-6 font-[family-name:var(--font-poppins)] text-[14px] font-semibold text-[#174c63] transition-colors duration-200 hover:bg-[#174c63] hover:text-white focus-visible:bg-[#174c63] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] motion-reduce:transition-none',
 };
 
-const Header = () => {
+const Header = ({ data: headerData, contactData }) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isServicesOpen, setIsServicesOpen] = useState(false);
     const [isDonateVertical, setIsDonateVertical] = useState(false);
@@ -114,6 +114,16 @@ const Header = () => {
     const aboutIsActive = pathname === '/about';
     const departmentsAreActive = pathname.startsWith('/departments');
     const servicesAreActive = pathname === '/diagnostic-services' || pathname === '/laboratory-services' || pathname === '/services';
+    const apiNavItems = headerData?.navItems || [];
+    const getNavItem = (labels) => apiNavItems.find((item) => labels.includes(item?.link?.label?.trim().toLowerCase()));
+    const homeItem = getNavItem(['home']);
+    const aboutItem = getNavItem(['about', 'about us']);
+    const departmentsItem = getNavItem(['departments']);
+    const scheduleItem = getNavItem(['schedule', 'find a doctor']);
+    const headerLogo = headerData?.media?.url;
+    const email = contactData?.email;
+    const phoneNumber = contactData?.phone;
+    const getNavHref = (item, fallback) => getCmsLinkHref(item?.link) || fallback;
 
     // const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
@@ -126,12 +136,12 @@ const Header = () => {
 
                         <div className={styles.linkItem}>
                             <Image src={Letter} alt='' className={styles.letterImage} />
-                            <a className={styles.letter} href="mailto:contact@fh.org.pk"><span className={styles.navText}>contact@fh.org.pk</span></a>
+                            {email && <a className={styles.letter} href={`mailto:${email}`}><span className={styles.navText}>{email}</span></a>}
                         </div>
 
                         <div className={styles.linkItem}>
                             <Image src={phone} alt='' className={styles.phoneImage} />
-                            <a className={styles.phone} href="tel:+9221111012014"><span className={styles.navText}>021 111 012 014</span></a>
+                            {phoneNumber && <a className={styles.phone} href={`tel:${phoneNumber.replace(/[^+\d]/g, '')}`}><span className={styles.navText}>{phoneNumber}</span></a>}
                         </div>
 
                         <span ref={donateSlotRef} className={styles.donateSlot} aria-hidden="true" />
@@ -156,14 +166,7 @@ const Header = () => {
                     <div className={styles.logo}>
                         <Link href="/">
 
-                            <Image
-                                src={FatmiyahLogo}
-                                alt="logo"
-                                className={styles.image}
-                                width={203}
-                                height={107}
-                                unoptimized
-                            />
+                            {headerLogo && <Image src={headerLogo} alt={headerData?.media?.alt || 'Fatimiyah Hospital'} className={styles.image} width={headerData.media.width || 203} height={headerData.media.height || 107} unoptimized />}
 
                         </Link>
                     </div>
@@ -192,14 +195,7 @@ const Header = () => {
                     <nav aria-label="Main navigation" className={`${styles.nav} ${isMobileMenuOpen ? styles.mobileNavOpen : 'max-[800px]:-right-full'}`}>
                         <div className={styles.mobileNavBrand}>
                             <Link href="/" onClick={closeNavigation} aria-label="Fatimiyah Hospital home">
-                                <Image
-                                    src={FatmiyahLogo}
-                                    alt="Fatimiyah Hospital"
-                                    className={styles.mobileNavLogo}
-                                    width={203}
-                                    height={107}
-                                    unoptimized
-                                />
+                                {headerLogo && <Image src={headerLogo} alt={headerData?.media?.alt || 'Fatimiyah Hospital'} className={styles.mobileNavLogo} width={headerData.media.width || 203} height={headerData.media.height || 107} unoptimized />}
                             </Link>
                             <button
                                 type="button"
@@ -213,32 +209,32 @@ const Header = () => {
                         <ul className={`${styles.navLinks} ${isMobileMenuOpen ? 'max-[800px]:flex max-[800px]:w-full max-[800px]:flex-col max-[800px]:items-start max-[800px]:gap-6 max-[426px]:gap-5 max-[320px]:gap-4 max-[800px]:[&>li]:w-full max-[800px]:[&>li>a]:min-h-7' : 'max-[800px]:hidden'}`}>
                             <li>
                                 <Link
-                                    href="/"
+                                    href={getNavHref(homeItem, '/')}
                                     className={`${styles.navUnderline} ${homeIsActive ? styles.active : ''}`}
                                     aria-current={homeIsActive ? 'page' : undefined}
                                     onClick={closeNavigation}
                                 >
-                                    <span className={styles.navLabel} data-label="Home"><span>Home</span></span>
+                                    <span className={styles.navLabel} data-label={homeItem?.link?.label || 'Home'}><span>{homeItem?.link?.label || 'Home'}</span></span>
                                 </Link>
                             </li>
                             <li>
                                 <Link
-                                    href="/about"
+                                    href={getNavHref(aboutItem, '/about')}
                                     className={`${styles.navUnderline} ${aboutIsActive ? styles.active : ''}`}
                                     aria-current={aboutIsActive ? 'page' : undefined}
                                     onClick={closeNavigation}
                                 >
-                                    <span className={styles.navLabel} data-label="About Us"><span>About Us</span></span>
+                                    <span className={styles.navLabel} data-label={aboutItem?.link?.label || 'About Us'}><span>{aboutItem?.link?.label || 'About Us'}</span></span>
                                 </Link>
                             </li>
                             <li>
                                 <Link
-                                    href="/departments"
+                                    href={getNavHref(departmentsItem, '/departments')}
                                     className={`${styles.navUnderline} ${departmentsAreActive ? styles.active : ''}`}
                                     aria-current={departmentsAreActive ? 'page' : undefined}
                                     onClick={closeNavigation}
                                 >
-                                    <span className={styles.navLabel} data-label="Departments"><span>Departments</span></span>
+                                    <span className={styles.navLabel} data-label={departmentsItem?.link?.label || 'Departments'}><span>{departmentsItem?.link?.label || 'Departments'}</span></span>
                                 </Link>
                             </li>
                             <li
@@ -275,7 +271,7 @@ const Header = () => {
                         </ul>
                     </nav>
                     <div className={styles.desktopOnlyContact}>
-                        <Link href="/schedule" className={styles.findDoctorBtn}>Find A Doctor</Link>
+                        <Link href={getNavHref(scheduleItem, '/schedule')} className={styles.findDoctorBtn}>Find A Doctor</Link>
                         <Link href="/contact" className={styles.contactBtnNav}>Contact Us</Link>
                     </div>
                 </div>

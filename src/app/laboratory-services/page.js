@@ -4,6 +4,7 @@ import InfoCard from '../components/InfoCard/InfoCard';
 import PageHero from '../components/PageHero/PageHero';
 import VisitCTA from '../components/VisitCTA/VisitCTA';
 import HealthPackageCard from '../components/Laboratory/HealthPackageCard';
+import ScrollReveal from '../components/ScrollReveal';
 import HeartbeatIcon from '../components/HeartbeatIcon';
 import styles from './LaboratoryServices.module.css';
 import { getPageById } from '../../lib/cms/client';
@@ -139,10 +140,10 @@ export default async function LaboratoryServicesPage() {
         {processHeading.length > 0 && <section className="flex flex-col items-center gap-20 bg-white px-16 py-[100px] max-[768px]:gap-10 max-[768px]:px-6 max-[768px]:py-16 max-[580px]:gap-8 max-[580px]:px-4 max-[580px]:py-12" aria-labelledby="lab-process-title">
             <SectionHeading eyebrow={processHeading.find(({ tag }) => tag === 'h4')?.text} title={processHeading.find(({ tag }) => tag === 'h2')?.text} id="lab-process-title" />
             <ol className="grid w-full max-w-[1792px] grid-cols-6 gap-[22px] max-[1100px]:grid-cols-3 max-[1100px]:gap-y-10 max-[580px]:grid-cols-2 max-[580px]:gap-x-4 max-[580px]:gap-y-8">
-                {processSteps.map((step, index) => <li className={`${styles.step} relative flex min-w-0 flex-col items-center gap-5 text-center`} key={`${index}-${step}`}>
+                {processSteps.map((step, index) => <ScrollReveal as="li" transitionClassName="" className={`${styles.step} relative flex min-w-0 flex-col items-center gap-5 text-center`} key={`${index}-${step}`}>
                     <span className="z-[1] grid h-16 w-16 place-items-center rounded-full bg-[#174c63] font-[family-name:var(--font-inter)] text-[28px] font-extrabold leading-none text-white max-[580px]:h-14 max-[580px]:w-14 max-[580px]:text-[24px]">{index + 1}</span>
                     <h3 className={`${processStepWidths[index] || 'max-w-[198px]'} text-[24px] font-semibold leading-[1.35] text-[#2b2b2b] max-[768px]:text-[17px] max-[580px]:text-[16px]`}>{step}</h3>
-                </li>)}
+                </ScrollReveal>)}
             </ol>
         </section>}
 

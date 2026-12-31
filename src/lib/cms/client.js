@@ -59,3 +59,35 @@ export async function getPageById(pageId) {
     return null;
   }
 }
+
+/** @param {string} slug */
+export async function getGlobalBySlug(slug) {
+  if (!apiBaseUrl) {
+    console.error('CMS_API_URL is not configured.');
+    return null;
+  }
+
+  try {
+    const endpoint = new URL(`/api/globals/${encodeURIComponent(slug)}`, apiBaseUrl);
+    endpoint.searchParams.set('depth', '3');
+
+    const response = await fetch(endpoint, {
+      signal: AbortSignal.timeout(requestTimeoutMs),
+      next: { revalidate: 60 },
+    });
+
+    if (!response.ok) {
+      throw new Error(`CMS global request failed (${response.status}).`);
+    }
+
+    const payload = await response.json();
+    if (!payload || typeof payload !== 'object' || payload.globalType !== slug) {
+      throw new Error('CMS returned an invalid global response.');
+    }
+
+    return resolveMediaUrls(payload);
+  } catch (error) {
+    console.error(`Could not load CMS global ${slug}:`, error);
+    return null;
+  }
+}

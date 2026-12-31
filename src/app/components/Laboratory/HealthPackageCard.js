@@ -2,7 +2,7 @@ import Image from '../SiteImage';
 import Link from 'next/link';
 
 export default function HealthPackageCard({ title, description, icon, tests = [], buttonLabel = 'Book a Test Now', href = '/schedule' }) {
-    return <article className="flex min-w-0 min-h-[520px] flex-col items-start rounded-[16px] bg-white px-6 py-8 shadow-[0_4px_24px_#00000014] transition-[transform,box-shadow] duration-200 hover:-translate-y-[5px] hover:shadow-[0_12px_28px_#174c631f] focus-within:-translate-y-[5px] focus-within:shadow-[0_12px_28px_#174c631f] max-[768px]:min-h-0 motion-reduce:transform-none motion-reduce:transition-none">
+    return <article className="box-border flex min-w-0 min-h-[520px] flex-col items-start rounded-[16px] border border-transparent bg-white px-6 py-8 shadow-[0_4px_24px_#00000014] transition-[border-color] duration-300 ease-out hover:border-[#174c63] focus-within:border-[#174c63] max-[768px]:min-h-0 motion-reduce:transition-none">
         <Image src={icon} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
         <h3 className="mt-4 text-[28px] font-medium leading-[1.3] text-[#2b2b2b] max-[768px]:text-[24px]">{title}</h3>
         <p className="mt-3 text-[16px] leading-normal text-[#555]">{description}</p>
