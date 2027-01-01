@@ -259,9 +259,7 @@ const Header = ({ data: headerData, contactData }) => {
                                 </button>
                                 <ul id="services-menu" aria-hidden={isMobileMenuOpen && !isServicesOpen} inert={isMobileMenuOpen && !isServicesOpen} className={`${styles.dropdownMenu} ${isServicesOpen ? 'visible pointer-events-auto translate-y-0 opacity-100 max-[800px]:mt-2 max-[800px]:!max-h-[240px] max-[800px]:opacity-100 max-[800px]:pointer-events-auto' : ''}`}>
                                     <li><Link href="/diagnostic-services" onClick={closeNavigation}>Diagnostic Services</Link></li>
-                                    <li><Link href="/#services" onClick={closeNavigation}>Option 1</Link></li>
                                     <li><Link href="/laboratory-services" onClick={closeNavigation}>Laboratory Services</Link></li>
-                                    <li><Link href="/#services" onClick={closeNavigation}>Option 3</Link></li>
                                 </ul>
                             </li>
                             <li className={styles.mobileActions}>

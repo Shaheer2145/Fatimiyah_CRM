@@ -91,6 +91,10 @@ const nextConfig = {
     ];
   },
   images: {
+    localPatterns: [
+      { pathname: '/cms-media/**' },
+      { pathname: '/**', search: '' },
+    ],
     remotePatterns: [
       ...(cmsImagePattern ? [cmsImagePattern] : []),
     ],
