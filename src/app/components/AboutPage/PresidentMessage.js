@@ -6,7 +6,7 @@ export default function PresidentMessage({ badge, title, message, image, imageAl
         <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-[100px]" aria-labelledby="president-message-title">
             <div className="mx-auto grid w-full max-w-[1792px] items-center gap-10 xl:grid-cols-[450px_minmax(0,1fr)] xl:gap-16">
                 <figure className="mx-auto flex w-full max-w-[450px] flex-col items-center gap-5 text-center">
-                    <div className="relative aspect-[4/5] w-full max-w-[400px] overflow-hidden rounded-[12px] bg-[#eef2f5] shadow-[0_10px_24px_#0000000d]">
+                    <div className="relative aspect-[4/5] w-full max-w-[400px] self-start overflow-hidden rounded-[12px] bg-[#eef2f5] shadow-[0_10px_24px_#0000000d]">
                         {image && <Image src={image} alt={imageAlt || ''} fill sizes="(max-width: 439px) calc(100vw - 40px), 400px" className="object-cover object-top" />}
                     </div>
                     {(personName || personRole) && <figcaption className="flex flex-col gap-1">

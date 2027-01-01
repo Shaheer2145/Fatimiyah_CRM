@@ -104,7 +104,7 @@ export default function AboutContent({ page }) {
     const leadershipParts = richTextParts(leadershipBlock?.introContent);
     const leadershipTeam = getSelectedDocs(leadershipBlock, 'leadership').map((person) => ({
         id: person.id,
-        name: person.name,
+        name: person.name?.trim(),
         role: person.roleTitle,
         department: person.division,
         image: person.photo?.url,
@@ -200,6 +200,19 @@ export default function AboutContent({ page }) {
                 personName={presidentName}
                 personRole={presidentRole}
             />}
+
+            {leadershipTeam.length > 0 && <section className="bg-[#f5f8fb] px-5 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-24" aria-labelledby="leadership-heading">
+                <div className="mx-auto max-w-[1792px]">
+                    <SectionHeading
+                        id="leadership-heading"
+                        eyebrow={leadershipParts.find(({ tag }) => tag === 'h4')?.text}
+                        title={leadershipParts.find(({ tag }) => tag === 'h2' || tag === 'h1')?.text}
+                    />
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+                        {leadershipTeam.map((person) => <LeadershipCard key={person.id || person.name} person={person} />)}
+                    </div>
+                </div>
+            </section>}
 
             {whyChooseSection && patientBenefits.length > 0 && <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-24" aria-labelledby="patient-benefits-heading">
                 <div className="mx-auto max-w-[1792px]">
