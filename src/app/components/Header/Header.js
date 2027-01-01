@@ -6,7 +6,7 @@ import Letter from "../../assets/Letter.png";
 import phone from "../../assets/phone.png";
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import FatmiyahLogo from '../../assets/fatmiyahLogo.svg';
+import { getCmsLinkHref } from '../../../lib/cms/routes';
 
 const styles = {
     header: 'relative z-[1100] w-full bg-white',
@@ -33,19 +33,20 @@ const styles = {
     mobileNavOpen: 'max-[800px]:right-0',
     mobileNavBrand: 'hidden max-[800px]:mb-5 max-[800px]:flex max-[800px]:w-full max-[800px]:shrink-0 max-[800px]:items-center max-[800px]:justify-between max-[800px]:border-b max-[800px]:border-[#e8eef1] max-[800px]:pb-4',
     mobileNavLogo: 'block h-auto w-[136px] max-[426px]:w-[124px] max-[376px]:w-[112px] max-[320px]:w-[100px]',
-    navLinks: 'flex items-center gap-7 max-[1600px]:gap-8 max-[1440px]:gap-6 max-[1024px]:gap-5 [&>li>a]:relative [&>li>a]:flex [&>li>a]:items-center [&>li>a]:whitespace-nowrap [&>li>a]:text-[16px] [&>li>a]:font-normal [&>li>a]:leading-[26px] [&>li>a]:text-[#222] [&>li>a]:no-underline [&>li>a:hover]:font-bold [&>li>a:focus-visible]:rounded-sm [&>li>a:focus-visible]:outline-2 [&>li>a:focus-visible]:outline-offset-4 [&>li>a:focus-visible]:outline-[#174c63] max-[1600px]:[&>li>a]:text-[15px] max-[1024px]:[&>li>a]:text-[13px] max-[800px]:gap-2 max-[800px]:[&>li>a]:min-h-11 max-[800px]:[&>li>a]:rounded-lg max-[800px]:[&>li>a]:px-3 max-[800px]:[&>li>a]:text-[15px] max-[800px]:[&>li>a]:font-medium max-[800px]:[&>li>a]:leading-6 max-[800px]:[&>li>a:hover]:bg-[#f7f9fa]',
+    navLinks: 'flex items-center gap-7 max-[1600px]:gap-8 max-[1440px]:gap-6 max-[1024px]:gap-5 [&>li>a]:relative [&>li>a]:flex [&>li>a]:items-center [&>li>a]:whitespace-nowrap [&>li>a]:text-[16px] [&>li>a]:font-normal [&>li>a]:leading-[26px] [&>li>a]:text-[#222] [&>li>a]:no-underline [&>li>a:focus-visible]:rounded-sm [&>li>a:focus-visible]:outline-2 [&>li>a:focus-visible]:outline-offset-4 [&>li>a:focus-visible]:outline-[#174c63] max-[1600px]:[&>li>a]:text-[15px] max-[1024px]:[&>li>a]:text-[13px] max-[800px]:gap-2 max-[800px]:[&>li>a]:min-h-11 max-[800px]:[&>li>a]:rounded-lg max-[800px]:[&>li>a]:px-3 max-[800px]:[&>li>a]:text-[15px] max-[800px]:[&>li>a]:font-medium max-[800px]:[&>li>a]:leading-6 max-[800px]:[&>li>a:hover]:bg-[#f7f9fa]',
     navLabel: 'grid [&>span]:col-start-1 [&>span]:row-start-1 [&>span]:whitespace-nowrap after:invisible after:pointer-events-none after:col-start-1 after:row-start-1 after:whitespace-nowrap after:font-bold after:content-[attr(data-label)]',
-    active: '!font-bold after:absolute after:-bottom-[15px] after:left-0 after:h-0.5 after:w-full after:bg-[#d0474f] after:content-[\'\'] max-[800px]:!bg-[#fff1f2] max-[800px]:!text-[#d0474f] max-[800px]:after:hidden',
+    navUnderline: 'after:pointer-events-none after:absolute after:-bottom-[15px] after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[#d0474f] after:transition-transform after:duration-300 after:ease-out after:content-[\'\'] hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none max-[800px]:after:hidden',
+    active: '!font-bold after:!scale-x-100 max-[800px]:!bg-[#fff1f2] max-[800px]:!text-[#d0474f]',
     dropdownContainer: 'group relative',
     dropdownOpen: 'is-open',
-    dropdownTrigger: 'relative flex cursor-pointer items-center gap-[5px] whitespace-nowrap border-0 bg-transparent p-0 font-[family-name:var(--font-poppins)] text-[16px] font-normal leading-[26px] text-[#222] hover:font-bold focus-visible:rounded-sm focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] max-[1600px]:text-[15px] max-[1024px]:text-[13px] max-[800px]:min-h-11 max-[800px]:w-full max-[800px]:justify-between max-[800px]:rounded-lg max-[800px]:px-3 max-[800px]:text-[15px] max-[800px]:leading-6',
-    dropdownMenu: 'absolute top-full left-1/2 z-20 m-0 min-w-[160px] -translate-x-1/2 translate-y-[6px] list-none rounded-md border border-[#e8e8e8] bg-white p-2 opacity-0 invisible pointer-events-none shadow-[0_8px_24px_rgba(0,0,0,.12)] transition-[opacity,transform,visibility] duration-[160ms] min-[801px]:group-hover:visible min-[801px]:group-hover:pointer-events-auto min-[801px]:group-hover:translate-y-0 min-[801px]:group-hover:opacity-100 min-[801px]:group-focus-within:visible min-[801px]:group-focus-within:pointer-events-auto min-[801px]:group-focus-within:translate-y-0 min-[801px]:group-focus-within:opacity-100 max-[800px]:visible max-[800px]:static max-[800px]:mt-0 max-[800px]:max-h-0 max-[800px]:w-full max-[800px]:min-w-0 max-[800px]:translate-x-0 max-[800px]:translate-y-0 max-[800px]:overflow-hidden max-[800px]:rounded-none max-[800px]:border-0 max-[800px]:bg-[#f9f9f9] max-[800px]:py-0 max-[800px]:pr-0 max-[800px]:pl-3 max-[800px]:shadow-none max-[800px]:opacity-0 max-[800px]:pointer-events-none max-[800px]:transition-[max-height,margin,opacity] max-[800px]:duration-300 max-[800px]:ease-in-out [&_a]:block [&_a]:whitespace-nowrap [&_a]:rounded [&_a]:px-3 [&_a]:py-2 [&_a]:text-[14px] [&_a]:font-normal [&_a]:leading-[22px] [&_a]:text-[#222] [&_a:hover]:bg-[#f5f7f8] [&_a:hover]:font-semibold [&_a:hover]:text-[#174c63] [&_a:focus-visible]:bg-[#f5f7f8] [&_a:focus-visible]:font-semibold [&_a:focus-visible]:text-[#174c63] motion-reduce:transition-none',
+    dropdownTrigger: 'relative flex cursor-pointer items-center gap-[5px] whitespace-nowrap border-0 bg-transparent p-0 font-[family-name:var(--font-poppins)] text-[16px] font-normal leading-[26px] text-[#222] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] max-[1600px]:text-[15px] max-[1024px]:text-[13px] max-[800px]:min-h-11 max-[800px]:w-full max-[800px]:justify-between max-[800px]:rounded-lg max-[800px]:px-3 max-[800px]:text-[15px] max-[800px]:leading-6',
+    dropdownMenu: 'absolute top-full left-1/2 z-20 m-0 min-w-[160px] -translate-x-1/2 translate-y-[6px] list-none rounded-md border border-[#e8e8e8] bg-white p-2 opacity-0 invisible pointer-events-none shadow-[0_8px_24px_rgba(0,0,0,.12)] transition-[opacity,transform,visibility] duration-[160ms] min-[801px]:group-hover:visible min-[801px]:group-hover:pointer-events-auto min-[801px]:group-hover:translate-y-0 min-[801px]:group-hover:opacity-100 min-[801px]:group-focus-within:visible min-[801px]:group-focus-within:pointer-events-auto min-[801px]:group-focus-within:translate-y-0 min-[801px]:group-focus-within:opacity-100 max-[800px]:visible max-[800px]:static max-[800px]:mt-0 max-[800px]:max-h-0 max-[800px]:w-full max-[800px]:min-w-0 max-[800px]:translate-x-0 max-[800px]:translate-y-0 max-[800px]:overflow-hidden max-[800px]:rounded-none max-[800px]:border-0 max-[800px]:bg-[#f9f9f9] max-[800px]:py-0 max-[800px]:pr-0 max-[800px]:pl-3 max-[800px]:shadow-none max-[800px]:opacity-0 max-[800px]:pointer-events-none max-[800px]:transition-[max-height,margin,opacity] max-[800px]:duration-300 max-[800px]:ease-in-out [&_a]:block [&_a]:whitespace-nowrap [&_a]:rounded [&_a]:px-3 [&_a]:py-2 [&_a]:text-[14px] [&_a]:font-normal [&_a]:leading-[22px] [&_a]:text-[#222] [&_a:hover]:bg-[#f5f7f8] [&_a:hover]:text-[#174c63] [&_a:focus-visible]:bg-[#f5f7f8] [&_a:focus-visible]:text-[#174c63] motion-reduce:transition-none',
     mobileActions: 'hidden max-[800px]:mt-5 max-[800px]:flex max-[800px]:flex-col max-[800px]:gap-3 max-[800px]:border-t max-[800px]:border-[#e8eef1] max-[800px]:pt-4 max-[800px]:[&_a]:h-11 max-[800px]:[&_a]:min-h-11 max-[800px]:[&_a]:w-full max-[800px]:[&_a]:!text-[14px]',
     contactBtnNav: 'inline-flex box-border h-12 min-h-12 items-center justify-center gap-[10px] rounded-md border-0 bg-[#174c63] px-9 py-[15px] font-[family-name:var(--font-poppins)] text-[16px] !font-bold !text-white outline-none transition-[background-color,box-shadow] duration-300 hover:bg-[#123c4f] hover:shadow-[0_4px_12px_rgba(23,76,99,.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] max-[1600px]:px-7 max-[1600px]:py-3 max-[1600px]:text-[15px] max-[1024px]:px-5 max-[1024px]:py-[10px] max-[1024px]:text-[12px] motion-reduce:transition-none',
     findDoctorBtn: 'inline-flex box-border h-12 min-h-12 items-center justify-center whitespace-nowrap rounded-md border border-[#174c63] bg-white px-6 font-[family-name:var(--font-poppins)] text-[14px] font-semibold text-[#174c63] transition-colors duration-200 hover:bg-[#174c63] hover:text-white focus-visible:bg-[#174c63] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] motion-reduce:transition-none',
 };
 
-const Header = () => {
+const Header = ({ data: headerData, contactData }) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isServicesOpen, setIsServicesOpen] = useState(false);
     const [isDonateVertical, setIsDonateVertical] = useState(false);
@@ -112,7 +113,17 @@ const Header = () => {
     const homeIsActive = pathname === '/';
     const aboutIsActive = pathname === '/about';
     const departmentsAreActive = pathname.startsWith('/departments');
-    const servicesAreActive = pathname === '/diagnostic-services' || pathname === '/services';
+    const servicesAreActive = pathname === '/diagnostic-services' || pathname === '/laboratory-services' || pathname === '/services';
+    const apiNavItems = headerData?.navItems || [];
+    const getNavItem = (labels) => apiNavItems.find((item) => labels.includes(item?.link?.label?.trim().toLowerCase()));
+    const homeItem = getNavItem(['home']);
+    const aboutItem = getNavItem(['about', 'about us']);
+    const departmentsItem = getNavItem(['departments']);
+    const scheduleItem = getNavItem(['schedule', 'find a doctor']);
+    const headerLogo = headerData?.media?.url;
+    const email = contactData?.email;
+    const phoneNumber = contactData?.phone;
+    const getNavHref = (item, fallback) => getCmsLinkHref(item?.link) || fallback;
 
     // const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
@@ -125,12 +136,12 @@ const Header = () => {
 
                         <div className={styles.linkItem}>
                             <Image src={Letter} alt='' className={styles.letterImage} />
-                            <a className={styles.letter} href="mailto:contact@fh.org.pk"><span className={styles.navText}>contact@fh.org.pk</span></a>
+                            {email && <a className={styles.letter} href={`mailto:${email}`}><span className={styles.navText}>{email}</span></a>}
                         </div>
 
                         <div className={styles.linkItem}>
                             <Image src={phone} alt='' className={styles.phoneImage} />
-                            <a className={styles.phone} href="tel:+9221111012014"><span className={styles.navText}>021 111 012 014</span></a>
+                            {phoneNumber && <a className={styles.phone} href={`tel:${phoneNumber.replace(/[^+\d]/g, '')}`}><span className={styles.navText}>{phoneNumber}</span></a>}
                         </div>
 
                         <span ref={donateSlotRef} className={styles.donateSlot} aria-hidden="true" />
@@ -155,14 +166,7 @@ const Header = () => {
                     <div className={styles.logo}>
                         <Link href="/">
 
-                            <Image
-                                src={FatmiyahLogo}
-                                alt="logo"
-                                className={styles.image}
-                                width={203}
-                                height={107}
-                                unoptimized
-                            />
+                            {headerLogo && <Image src={headerLogo} alt={headerData?.media?.alt || 'Fatimiyah Hospital'} className={styles.image} width={headerData.media.width || 203} height={headerData.media.height || 107} unoptimized />}
 
                         </Link>
                     </div>
@@ -191,14 +195,7 @@ const Header = () => {
                     <nav aria-label="Main navigation" className={`${styles.nav} ${isMobileMenuOpen ? styles.mobileNavOpen : 'max-[800px]:-right-full'}`}>
                         <div className={styles.mobileNavBrand}>
                             <Link href="/" onClick={closeNavigation} aria-label="Fatimiyah Hospital home">
-                                <Image
-                                    src={FatmiyahLogo}
-                                    alt="Fatimiyah Hospital"
-                                    className={styles.mobileNavLogo}
-                                    width={203}
-                                    height={107}
-                                    unoptimized
-                                />
+                                {headerLogo && <Image src={headerLogo} alt={headerData?.media?.alt || 'Fatimiyah Hospital'} className={styles.mobileNavLogo} width={headerData.media.width || 203} height={headerData.media.height || 107} unoptimized />}
                             </Link>
                             <button
                                 type="button"
@@ -212,32 +209,32 @@ const Header = () => {
                         <ul className={`${styles.navLinks} ${isMobileMenuOpen ? 'max-[800px]:flex max-[800px]:w-full max-[800px]:flex-col max-[800px]:items-start max-[800px]:gap-6 max-[426px]:gap-5 max-[320px]:gap-4 max-[800px]:[&>li]:w-full max-[800px]:[&>li>a]:min-h-7' : 'max-[800px]:hidden'}`}>
                             <li>
                                 <Link
-                                    href="/"
-                                    className={homeIsActive ? styles.active : ''}
+                                    href={getNavHref(homeItem, '/')}
+                                    className={`${styles.navUnderline} ${homeIsActive ? styles.active : ''}`}
                                     aria-current={homeIsActive ? 'page' : undefined}
                                     onClick={closeNavigation}
                                 >
-                                    <span className={styles.navLabel} data-label="Home"><span>Home</span></span>
+                                    <span className={styles.navLabel} data-label={homeItem?.link?.label || 'Home'}><span>{homeItem?.link?.label || 'Home'}</span></span>
                                 </Link>
                             </li>
                             <li>
                                 <Link
-                                    href="/about"
-                                    className={aboutIsActive ? styles.active : ''}
+                                    href={getNavHref(aboutItem, '/about')}
+                                    className={`${styles.navUnderline} ${aboutIsActive ? styles.active : ''}`}
                                     aria-current={aboutIsActive ? 'page' : undefined}
                                     onClick={closeNavigation}
                                 >
-                                    <span className={styles.navLabel} data-label="About Us"><span>About Us</span></span>
+                                    <span className={styles.navLabel} data-label={aboutItem?.link?.label || 'About Us'}><span>{aboutItem?.link?.label || 'About Us'}</span></span>
                                 </Link>
                             </li>
                             <li>
                                 <Link
-                                    href="/departments"
-                                    className={departmentsAreActive ? styles.active : ''}
+                                    href={getNavHref(departmentsItem, '/departments')}
+                                    className={`${styles.navUnderline} ${departmentsAreActive ? styles.active : ''}`}
                                     aria-current={departmentsAreActive ? 'page' : undefined}
                                     onClick={closeNavigation}
                                 >
-                                    <span className={styles.navLabel} data-label="Departments"><span>Departments</span></span>
+                                    <span className={styles.navLabel} data-label={departmentsItem?.link?.label || 'Departments'}><span>{departmentsItem?.link?.label || 'Departments'}</span></span>
                                 </Link>
                             </li>
                             <li
@@ -248,7 +245,7 @@ const Header = () => {
                             >
                                 <button
                                     type="button"
-                                    className={`${styles.dropdownTrigger} ${servicesAreActive ? '!font-bold' : ''} ${isServicesOpen ? '!font-bold' : ''}`}
+                                    className={`${styles.dropdownTrigger} ${styles.navUnderline} ${servicesAreActive ? styles.active : ''}`}
                                     aria-expanded={isServicesOpen}
                                     aria-haspopup="true"
                                     aria-controls="services-menu"
@@ -262,11 +259,7 @@ const Header = () => {
                                 </button>
                                 <ul id="services-menu" aria-hidden={isMobileMenuOpen && !isServicesOpen} inert={isMobileMenuOpen && !isServicesOpen} className={`${styles.dropdownMenu} ${isServicesOpen ? 'visible pointer-events-auto translate-y-0 opacity-100 max-[800px]:mt-2 max-[800px]:!max-h-[240px] max-[800px]:opacity-100 max-[800px]:pointer-events-auto' : ''}`}>
                                     <li><Link href="/diagnostic-services" onClick={closeNavigation}>Diagnostic Services</Link></li>
-                                    {[1, 2, 3].map((option) => (
-                                        <li key={option}>
-                                            <Link href="/#services" onClick={closeNavigation}>Option {option}</Link>
-                                        </li>
-                                    ))}
+                                    <li><Link href="/laboratory-services" onClick={closeNavigation}>Laboratory Services</Link></li>
                                 </ul>
                             </li>
                             <li className={styles.mobileActions}>
@@ -276,7 +269,7 @@ const Header = () => {
                         </ul>
                     </nav>
                     <div className={styles.desktopOnlyContact}>
-                        <Link href="/schedule" className={styles.findDoctorBtn}>Find A Doctor</Link>
+                        <Link href={getNavHref(scheduleItem, '/schedule')} className={styles.findDoctorBtn}>Find A Doctor</Link>
                         <Link href="/contact" className={styles.contactBtnNav}>Contact Us</Link>
                     </div>
                 </div>

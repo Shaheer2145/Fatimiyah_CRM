@@ -65,20 +65,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from '../SiteImage';
 import { useInView, useReducedMotion } from 'framer-motion';
-import patientServed from '../../assets/patientServed.png';
-import screeningConducted from '../../assets/screeningConducted.png';
-import procedurePerformed from '../../assets/procedurePerformed.png';
-import years from '../../assets/years.png';
-
-
-
-
-const STAT_ICONS = {
-    'patientServed.png': patientServed,
-    'screeningConducted.png': screeningConducted,
-    'procedurePerformed.png': procedurePerformed,
-    'years.png': years,
-};
 
 
 
@@ -151,7 +137,7 @@ export default function Stats({ data }) {
             <div className="mx-auto grid w-full max-w-[1660px] grid-cols-4 gap-6 max-[768px]:grid-cols-2 max-[768px]:gap-x-4 max-[768px]:gap-y-10">
                 {docs.map((item, index) => {
                     const stat = item?.value || item;
-                    const icon = STAT_ICONS[stat.icon?.filename];
+                    const icon = stat.icon?.url || (typeof stat.icon === 'string' ? stat.icon : null);
 
                     return (
                         <div

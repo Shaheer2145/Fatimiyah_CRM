@@ -56,7 +56,7 @@
 
 /** @type {import('next').NextConfig} */
 
-const cmsUrl = process.env.NEXT_PUBLIC_API_URL;
+const cmsUrl = process.env.CMS_API_URL;
 
 const cmsImagePattern = cmsUrl
   ? (() => {
@@ -75,8 +75,26 @@ const cmsImagePattern = cmsUrl
   })()
   : null;
 
+const cmsBaseUrl = cmsUrl
+  ? new URL(cmsUrl.startsWith('http') ? cmsUrl : `https://${cmsUrl}`).origin
+  : null;
+
 const nextConfig = {
+  async rewrites() {
+    if (!cmsBaseUrl) return [];
+
+    return [
+      {
+        source: '/cms-media/:path*',
+        destination: `${cmsBaseUrl}/api/media/file/:path*`,
+      },
+    ];
+  },
   images: {
+    localPatterns: [
+      { pathname: '/cms-media/**' },
+      { pathname: '/**', search: '' },
+    ],
     remotePatterns: [
       ...(cmsImagePattern ? [cmsImagePattern] : []),
     ],

@@ -3,45 +3,35 @@
 import styles from './heroStyles';
 import Image from '../SiteImage';
 import HeroHeadline from './HeroHeadline';
-import herobgImage from "../../assets/HeroImageORg.png";
 import BookingControls from './BookingControls';
 
 const Hero = ({ data }) => {
-    // data is the Payload hero group field: { type, richText, media, links }
-    // The visual layout below is custom-designed and hardcoded.
-    // Payload data can be used to override specific fields in the future.
-    // const PAYLOAD_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+    const mediaUrl = data?.media?.url;
 
     const cmsHeadingLines = data?.richText?.root?.children
         ?.map((block) => block.children?.map((child) => child.text).filter(Boolean).join(' '))
         .filter(Boolean);
-    const headingLines = cmsHeadingLines?.length ? cmsHeadingLines : ['Health Solutions', 'in every Stage of Life'];
+    const headingLines = cmsHeadingLines || [];
 
     return (
         <section className={styles.heroSection}>
             <div className={styles.heroFrame}>
                 <div className={styles.heroImage} >
                     <div className={`${styles.imageWrapper} motion-safe:animate-[heroImageIn_.8s_ease_both]`}>
-                        <Image
-                            // src={data?.media ? `${PAYLOAD_URL}${data.media.url}` : herobgImage}
-                            src={herobgImage}
-                            alt={data?.media?.alt || 'Hero Image'}
+                        {mediaUrl && <Image
+                            src={mediaUrl}
+                            alt={data?.media?.alt || ''}
                             width={data?.media?.sizes?.xlarge?.width || 1920}
                             height={data?.media?.sizes?.xlarge?.height || 752}
                             className={styles.image}
                             priority
-                        // unoptimized={true}
-                        // onError={(e) => {
-                        //     console.error("Hero Image failed to load:", e);
-                        //     // Fallback is already set in src if data.media is null, 
-                        //     // but we could also dynamically swap here if needed.
-                        // }}
-                        />
+                            unoptimized={Boolean(mediaUrl)}
+                        />}
                         <div className={styles.overlay}></div>
 
                     </div>
                     <div className={styles.heroContent}>
-                        <HeroHeadline key={headingLines.join('\n')} lines={headingLines} className={`${styles.headline} motion-safe:animate-[heroTextIn_.6s_ease_.3s_both]`} />
+                        {headingLines.length > 0 && <HeroHeadline key={headingLines.join('\n')} lines={headingLines} className={`${styles.headline} motion-safe:animate-[heroTextIn_.6s_ease_.3s_both]`} />}
                     </div>
                     <span role="img" aria-label="WhatsApp" className="absolute z-[5] right-[48px] bottom-[60px] flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#20ad15] motion-safe:animate-[heroImageIn_.5s_ease_.75s_both] max-[768px]:right-[20px] max-[768px]:bottom-[40px] max-[768px]:h-[52px] max-[768px]:w-[52px]">
                         <svg aria-hidden="true" viewBox="0 0 24 24" fill="#fff" className="h-[68%] w-[68%]">

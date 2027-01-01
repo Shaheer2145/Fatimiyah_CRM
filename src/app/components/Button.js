@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 const variants = {
     primary: 'border border-[#174c63] bg-[#174c63] text-white hover:bg-[#123c4f]',
-    accent: 'border border-[#d0474f] bg-[#d0474f] text-white hover:border-[#b83c45] hover:bg-[#b83c45]',
+    accent: 'border-0 bg-[#d0474f] text-white hover:bg-[#b83c45]',
     secondary: 'border border-[#174c63] bg-transparent text-[#174c63] hover:bg-[#edf5f8]',
 };
 

@@ -1,9 +1,7 @@
 
-'use client';
-
 import Link from 'next/link';
 import Image from '../SiteImage';
-import footerData from '../../../data/footer.json';
+import { getCmsLinkHref } from '../../../lib/cms/routes';
 
 const styles = {
     footer: 'flex w-full flex-col items-center gap-10 border-t border-white/10 bg-[#174c63] max-[768px]:pb-0',
@@ -24,25 +22,18 @@ const styles = {
 
     colTitle: 'relative mb-6 text-[16px] font-semibold leading-[26px] text-white min-[1921px]:text-[20px] max-[1440px]:text-[18px] max-[425px]:text-[17px]',
 
-    links: 'flex list-none flex-col gap-[5px] p-0 [&_a]:inline-block [&_a]:text-[16px] [&_a]:font-normal [&_a]:leading-[30px] [&_a]:text-[#c8c8c8] [&_a]:no-underline [&_a]:transition-all [&_a]:duration-200 [&_a:hover]:translate-x-[5px] [&_a:hover]:text-white [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-[3px] [&_a:focus-visible]:outline-white [&_span]:inline-block [&_span]:text-[16px] [&_span]:leading-[30px] [&_span]:text-[#c8c8c8] min-[1921px]:[&_a]:text-[18px] min-[1921px]:[&_span]:text-[18px] max-[1440px]:[&_a]:text-[14px] max-[1440px]:[&_span]:text-[14px]',
+    links: 'flex list-none flex-col gap-[5px] p-0 [&_a]:inline-block [&_a]:text-[16px] [&_a]:font-normal [&_a]:leading-[30px] [&_a]:text-[#c8c8c8] [&_a]:no-underline [&_a]:transition-all [&_a]:duration-200 [&_a:hover]:translate-x-[5px] [&_a:hover]:text-white [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-[3px] [&_a:focus-visible]:outline-white [&_span]:inline-block [&_span]:text-[16px] [&_span]:leading-[30px] [&_span]:text-[#c8c8c8] [&_span]:transition-all [&_span]:duration-200 [&_span:hover]:translate-x-[5px] [&_span:hover]:text-white min-[1921px]:[&_a]:text-[18px] min-[1921px]:[&_span]:text-[18px] max-[1440px]:[&_a]:text-[14px] max-[1440px]:[&_span]:text-[14px]',
 
     contactInfo: 'flex w-full flex-col justify-center gap-[19px] [&_p]:m-0 [&_p]:flex [&_p]:w-auto [&_p]:items-start [&_p]:gap-3 [&_p]:text-[16px] [&_p]:leading-normal [&_p]:tracking-[.24px] [&_p]:text-white [&_svg]:shrink-0 min-[1921px]:[&_p]:text-[18px] max-[1440px]:text-[14px] max-[768px]:items-center max-[768px]:[&_li]:w-full max-[768px]:[&_li]:justify-center',
 
-    mapImg: 'block h-auto w-[283px] max-w-full max-[1440px]:w-[193px] max-[768px]:w-full',
+    mapFrame: 'block aspect-[4/3] w-full max-w-[340px] overflow-hidden rounded-lg border-0 max-[768px]:mx-auto',
 
     copyright: 'flex w-full items-center justify-center bg-[#cc2b30] px-6 py-5 max-[1024px]:py-4 max-[768px]:px-2 max-[768px]:py-3',
 
     copyrightContent: 'whitespace-nowrap text-center text-[16px] font-light leading-[26px] text-white max-[425px]:text-[14px] max-[320px]:text-[12px]',
 };
 
-// Use local images from public/images instead of Payload URLs
-const getLocalImage = (media) => {
-    if (!media?.filename) return null;
-
-    return `/images/${media.filename}`;
-};
-
-const Footer = () => {
+const Footer = ({ data: footerData }) => {
     const logo = footerData?.logo;
     const address = footerData?.address;
 
@@ -56,9 +47,9 @@ const Footer = () => {
                 {/* Logo and Description */}
                 <div className={styles.info}>
                     <div className={styles.logo}>
-                        {logo && (
+                        {logo?.url && (
                             <Image
-                                src={getLocalImage(logo)}
+                                src={logo.url}
                                 alt={logo.alt || 'Fatimiyah Hospital'}
                                 width={logo.width || 172}
                                 height={logo.height || 90}
@@ -76,7 +67,7 @@ const Footer = () => {
                     <div className={styles.socials}>
                         {socialItems.map((item) => {
                             const media = item?.testimonials;
-                            const imagePath = getLocalImage(media);
+                            const imagePath = media?.url;
 
                             if (!imagePath) return null;
 
@@ -84,7 +75,7 @@ const Footer = () => {
                                 <div key={item.id}>
                                     <Image
                                         src={imagePath}
-                                        alt={media?.alt || 'Social Icon'}
+                                        alt={media?.alt || ''}
                                         width={media?.width || 32}
                                         height={media?.height || 32}
                                         unoptimized
@@ -112,7 +103,7 @@ const Footer = () => {
                                 const slug =
                                     link?.reference?.value?.slug;
 
-                                const href = slug ? `/${slug}` : null;
+                                const href = getCmsLinkHref(link);
 
                                 return (
                                     <li key={navItem.id}>
@@ -200,26 +191,14 @@ const Footer = () => {
 
                     <ul className={styles.contactInfo}>
                         <li>
-                            <Link
-                                href="https://www.google.com/maps/place/Fatimiyah+Hospital/@24.8780215,67.0315823,887m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3eb33e4340000001:0xe1b798a8bc2cf067!8m2!3d24.8780215!4d67.0341626!16s%2Fg%2F1tfjtrlx?entry=ttu"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block w-full max-[768px]:mx-auto max-[768px]:max-w-[340px]"
-                            >
-                                {address?.mapImage && (
-                                    <Image
-                                        src={getLocalImage(address.mapImage)}
-                                        alt={
-                                            address.mapImage.alt ||
-                                            'Map showing Fatimiyah Hospital'
-                                        }
-                                        width={address.mapImage.width || 205}
-                                        height={address.mapImage.height || 157}
-                                        unoptimized
-                                        className={styles.mapImg}
-                                    />
-                                )}
-                            </Link>
+                            <iframe
+                                title="Google Map showing Fatimiyah Hospital"
+                                src="https://www.google.com/maps?q=272%2F2-3%20Britto%20Rd%2C%20Soldier%20Bazaar%20Garden%20East%20Karachi%2C%20Sindh%2074400%2C%20Pakistan&output=embed"
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                                allowFullScreen
+                                className={styles.mapFrame}
+                            />
                         </li>
                     </ul>
                 </div>

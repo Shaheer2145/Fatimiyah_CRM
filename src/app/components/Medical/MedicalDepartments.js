@@ -113,17 +113,12 @@ import Link from 'next/link';
 import InfoCard from '../InfoCard/InfoCard';
 import DepartmentPopup from '../DepartmentPopup/DepartmentPopup';
 
-const departmentIcons = {
-    'Adult & Pediatric Emergency': '/departments/stethoscope.svg',
-    'General Medicine': '/departments/baby.svg',
-    'General Surgery': '/departments/cardio.svg',
-    'Orthopaedics': '/departments/heart-pulse.svg',
-    'Gynaecology & Obstetrics': '/departments/heart-pulse.svg',
-    'Paediatrics': '/departments/gyne.svg',
-    'Dental': '/departments/house.svg',
-    'Laboratory Services': '/departments/plasticSurgery.svg',
-
-}
+const getDepartmentIconSource = (icon) => {
+    const mediaUrl = typeof icon === 'string'
+        ? icon
+        : icon?.url || icon?.src || null;
+    return mediaUrl;
+};
 
 
 const MedicalDepartmentsStatic = ({ data }) => {
@@ -195,16 +190,7 @@ const MedicalDepartmentsStatic = ({ data }) => {
 
                 <div className="grid w-full grid-cols-4 gap-6 max-[1200px]:grid-cols-2 max-[768px]:gap-4 max-[580px]:grid-cols-1">
                     {displayDept.map((dept, index) => {
-                        // const icon =
-                        //     departmentIcons[dept.title] ||
-                        //     (typeof dept.icon === 'string' && dept.icon.startsWith('/')
-                        //         ? dept.icon
-                        //         : null);
-                        const icon =
-                            departmentIcons[dept.title] ||
-                            (typeof dept.icon === 'string' && dept.icon.startsWith('/')
-                                ? dept.icon
-                                : null);
+                        const icon = getDepartmentIconSource(dept.icon);
 
                         return (
                             <InfoCard

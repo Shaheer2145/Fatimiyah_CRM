@@ -41,12 +41,13 @@ export default function InfoCard({ title, description, icon, iconName, href, onA
         capability: 'min-h-[254px] rounded-xl shadow-[0_4px_14px_#174c6312] max-[580px]:min-h-0',
         serviceCompact: 'min-h-[234px] rounded-lg border border-[#e8edf1] shadow-[0_3px_10px_#174c630b] max-[580px]:min-h-[210px]',
         aboutBenefit: 'min-h-[210px] rounded-xl shadow-[0_4px_14px_#0000000d] max-[580px]:min-h-0',
+        donationImpact: 'min-h-[210px] rounded-xl shadow-[0_4px_14px_#0000000d] max-[580px]:min-h-0',
         careerBenefit: 'min-h-[220px] rounded-xl border border-[#e5e7eb] shadow-[0_4px_14px_#0000000d] max-[580px]:min-h-0',
         wellness: 'min-h-[280px] rounded-2xl border border-[#e7eaf0] shadow-[0_4px_18px_#00000008]',
         welfare: 'min-h-[220px] rounded-2xl shadow-[0_4px_24px_#00000014]',
         welfareFeature: 'min-h-[180px] rounded-2xl shadow-[0_4px_12px_#00000014]',
     };
-    const heading = `${variant === 'wellness' || variant === 'welfareFeature' ? 'mb-3' : variant === 'serviceCompact' || variant === 'service' ? 'mb-2' : variant === 'capability' || variant === 'aboutBenefit' || variant === 'careerBenefit' ? 'mb-[14px]' : 'mb-4'} ${variant === 'wellness' || variant === 'welfareFeature' || variant === 'welfare' ? 'text-[28px] max-[768px]:text-[24px] font-semibold leading-snug' : 'text-[30px] max-[768px]:text-[24px]'}`;
+    const heading = `${variant === 'wellness' || variant === 'welfareFeature' ? 'mb-3' : variant === 'serviceCompact' || variant === 'service' ? 'mb-2' : variant === 'capability' || variant === 'aboutBenefit' || variant === 'careerBenefit' || variant === 'donationImpact' ? 'mb-[14px]' : 'mb-4'} ${variant === 'donationImpact' ? 'text-[28px] font-semibold leading-snug' : variant === 'wellness' || variant === 'welfareFeature' || variant === 'welfare' ? 'text-[28px] max-[768px]:text-[24px] font-semibold leading-snug' : 'text-[30px] max-[768px]:text-[24px]'}`;
     const actionClass = variant === 'wellness'
         ? 'mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#d0474f] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63]'
         : `${variant === 'service' ? 'mt-auto mb-3 pt-6' : 'mt-auto pt-6'} inline-flex items-center gap-2 cursor-pointer border-0 bg-transparent font-[family-name:var(--font-poppins)] text-[16px] font-medium leading-[1.5] text-[#d0474f] no-underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63]`;
