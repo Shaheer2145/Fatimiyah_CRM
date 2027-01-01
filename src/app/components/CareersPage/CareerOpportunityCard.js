@@ -1,10 +1,5 @@
 import { Clock3, GraduationCap } from 'lucide-react';
 import Link from 'next/link';
-import { applicationEmail } from './careerData';
-
-function getApplicationHref(title) {
-    return `mailto:${applicationEmail}?subject=${encodeURIComponent(`Application - ${title}`)}`;
-}
 
 function OpeningCard({ item }) {
     const tags = [item.department, item.schedule, item.location, item.experience, item.credential].filter(Boolean);
@@ -16,13 +11,15 @@ function OpeningCard({ item }) {
                 {tags.map((tag) => <li className="rounded-full bg-[#f1f3f5] px-2.5 py-1 text-xs leading-none text-[#52606b]" key={tag}>{tag}</li>)}
             </ul>
             <p className="mt-4 text-sm leading-6 text-[#555]">{item.description}</p>
-            <Link
-                href={getApplicationHref(item.title)}
-                className="mt-auto inline-flex min-h-9 self-end items-center justify-center gap-1 rounded-md bg-[#d0474f] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#b83c45] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] motion-reduce:transition-none"
-                aria-label={`Apply for ${item.title}`}
-            >
-                Apply Now <span aria-hidden="true">→</span>
-            </Link>
+            <div className="mt-auto flex justify-end pt-3">
+                <Link
+                    href={item.applyHref || '#career-openings-heading'}
+                    className="inline-flex min-h-9 self-end items-center justify-center gap-1 rounded-md bg-[#d0474f] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#b83c45] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63] motion-reduce:transition-none"
+                    aria-label={`Apply for ${item.title}`}
+                >
+                    {item.applyLabel || 'Apply Now'} <span aria-hidden="true">→</span>
+                </Link>
+            </div>
         </article>
     );
 }
@@ -37,11 +34,11 @@ function InternshipCard({ item }) {
                 <li className="flex items-start gap-2"><GraduationCap aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-[#174c63]" /><span>{item.eligibility}</span></li>
             </ul>
             <Link
-                href={getApplicationHref(item.title)}
+                href={item.applyHref || '#internships-heading'}
                 className="mt-auto inline-flex w-fit items-center gap-1 pt-5 text-sm font-semibold text-[#d0474f] transition-colors hover:text-[#b83c45] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174c63]"
                 aria-label={`Apply for ${item.title}`}
             >
-                Apply Now <span aria-hidden="true">→</span>
+                {item.applyLabel || 'Apply Now'} <span aria-hidden="true">→</span>
             </Link>
         </article>
     );

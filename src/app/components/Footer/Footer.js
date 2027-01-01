@@ -75,7 +75,7 @@ const Footer = ({ data: footerData }) => {
                                 <div key={item.id}>
                                     <Image
                                         src={imagePath}
-                                        alt={media?.alt || 'Social Icon'}
+                                        alt={media?.alt || ''}
                                         width={media?.width || 32}
                                         height={media?.height || 32}
                                         unoptimized

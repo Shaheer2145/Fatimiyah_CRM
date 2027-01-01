@@ -6,8 +6,7 @@ import InfoCard from '../components/InfoCard/InfoCard';
 import NewsSubscribe from './subscribe';
 import { getPageById } from '../../lib/cms/client';
 import { pageIds } from '../../lib/cms/pageIds';
-
-const fallbackDescription = 'Read hospital news, community updates and health articles from Fatimiyah Hospital.';
+import { getCmsPageMetadata } from '../../lib/cms/metadata';
 
 function richTextBlocks(value) {
   const readText = (node) => {
@@ -43,7 +42,7 @@ function archiveItems(block) {
   return (block?.selectedDocs || []).flatMap(({ value }) => {
     if (!value?.title) return [];
     const itemLink = value.links?.[0]?.link;
-    const publishedAt = value.publishedAt || value.createdAt;
+    const publishedAt = value.publishedAt;
     const publishDate = formatPublishDate(publishedAt);
     return [{
       id: value.id || value.title,
@@ -75,11 +74,7 @@ function sectionTitle(headings, tag) {
 }
 
 export async function generateMetadata() {
-  const page = await getPageById(pageIds.newsAndEvents);
-  return {
-    title: page?.meta?.title || `${page?.title || 'News & Events'} | Fatimiyah Hospital`,
-    description: page?.meta?.description || fallbackDescription,
-  };
+  return getCmsPageMetadata(pageIds.newsAndEvents);
 }
 
 function SectionHeading({ eyebrow, children, description, light = false, id }) {
@@ -155,11 +150,11 @@ export default async function NewsAndEventsPage() {
   </section>}
   {wellnessSection.items.length > 0 && <section className="bg-white py-16 sm:py-20 lg:py-[100px]" aria-labelledby="wellness-heading">
    <SectionHeading eyebrow={sectionTitle(wellnessSection.headings, 'h4')} description={sectionTitle(wellnessSection.headings, 'paragraph')}>{sectionTitle(wellnessSection.headings, 'h2')}</SectionHeading>
-   <div className="mx-auto grid max-w-[1792px] grid-cols-1 gap-5 px-5 sm:grid-cols-2 sm:px-10 lg:grid-cols-4 lg:gap-6 lg:px-16">{wellnessSection.items.map((item, index) => <InfoCard key={item.id || item.title} title={item.title} description={item.description} icon={item.icon?.url} iconName={!item.icon?.url && item.title.toLowerCase().includes('nutrition') ? 'apple' : undefined} href={getPageLink(item.link?.link)} variant="wellness" actionLabel={item.link?.link?.label || 'Learn More'} index={index} />)}</div>
+   <div className="mx-auto grid max-w-[1792px] grid-cols-1 gap-5 px-5 sm:grid-cols-2 sm:px-10 lg:grid-cols-4 lg:gap-6 lg:px-16">{wellnessSection.items.map((item, index) => <InfoCard key={item.id || item.title} title={item.title} description={item.description} icon={item.icon?.url} href={getPageLink(item.link?.link)} variant="wellness" actionLabel={item.link?.link?.label || 'Learn More'} index={index} />)}</div>
   </section>}
   {archiveItems(updatesBlock).length > 0 && <section className="bg-[#f8fafc] py-16 sm:py-20 lg:py-[100px]" aria-labelledby="latest-news"><SectionHeading eyebrow={sectionTitle(updatesHeadings, 'h4')}>{sectionTitle(updatesHeadings, 'h1')}</SectionHeading><div id="latest-news" className="mx-auto grid max-w-[1792px] grid-cols-1 gap-6 px-5 sm:grid-cols-2 sm:px-10 lg:grid-cols-3 lg:gap-8 lg:px-16">{archiveItems(updatesBlock).map(item=><StoryCard key={item.id} item={item}/>)}</div></section>}
   {events.length > 0 && <section id="upcoming-events" className="bg-[#174c63] py-16 text-white sm:py-20 lg:py-[100px]" aria-labelledby="upcoming-events-title"><SectionHeading id="upcoming-events-title" eyebrow={sectionTitle(eventsHeadings, 'h4')} light>{sectionTitle(eventsHeadings, 'h2')}</SectionHeading><div className="mx-auto grid max-w-[1792px] gap-6 px-5 sm:px-10 lg:px-16">{events.map((event) => <article key={event.id} className="grid gap-4 rounded-2xl bg-white/10 p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center"><div><h3 className="text-xl font-semibold sm:text-2xl">{event.title}</h3>{event.description && <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-white/85 sm:text-base">{event.image && <Image src={event.image} alt="" width={14} height={14} className="mt-1 h-[14px] w-[14px] shrink-0 object-contain" />}{event.description}</p>}</div>{event.href && event.actionLabel && <Link href={event.href} target={event.newTab ? '_blank' : undefined} rel={event.newTab ? 'noreferrer' : undefined} className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#174c63] transition-colors hover:bg-[#f3f6f8]">{event.actionLabel}<span aria-hidden="true">→</span></Link>}</article>)}</div></section>}
-  {campaigns.items.length > 0 && <section className="bg-white py-16 sm:py-20 lg:py-[100px]" aria-labelledby="campaigns"><SectionHeading eyebrow={sectionTitle(campaigns.headings, 'h4')}>{sectionTitle(campaigns.headings, 'h2')}</SectionHeading><div id="campaigns" className="mx-auto grid max-w-[1792px] grid-cols-1 gap-6 px-5 sm:grid-cols-2 sm:px-10 lg:grid-cols-3 lg:gap-8 lg:px-16">{campaigns.items.map(item=><StoryCard key={item.id || item.title} item={{title:item.title,description:item.description,image:item.icon?.url,imageAlt:item.icon?.alt || item.title,href:'/contact',actionLabel:'Learn More'}} variant="campaign"/>)}</div></section>}
+  {campaigns.items.length > 0 && <section className="bg-white py-16 sm:py-20 lg:py-[100px]" aria-labelledby="campaigns"><SectionHeading eyebrow={sectionTitle(campaigns.headings, 'h4')}>{sectionTitle(campaigns.headings, 'h2')}</SectionHeading><div id="campaigns" className="mx-auto grid max-w-[1792px] grid-cols-1 gap-6 px-5 sm:grid-cols-2 sm:px-10 lg:grid-cols-3 lg:gap-8 lg:px-16">{campaigns.items.map((item) => { const link = item.link?.link; const href = getPageLink(link); return <StoryCard key={item.id || item.title} item={{title:item.title,description:item.description,image:item.icon?.url,imageAlt:item.icon?.alt || item.title,href,actionLabel:href ? link?.label || 'Learn More' : undefined,newTab:link?.newTab}} variant="campaign"/>; })}</div></section>}
   {subscribeBlock && <NewsSubscribe eyebrow={sectionTitle(subscribeContent, 'h4')} title={sectionTitle(subscribeContent, 'h1')} description={sectionTitle(subscribeContent, 'paragraph')} actionLabel={subscribeLink?.label} />}
  </main>
 }

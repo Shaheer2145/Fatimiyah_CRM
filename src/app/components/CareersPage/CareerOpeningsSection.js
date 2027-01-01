@@ -3,7 +3,6 @@
 import { useMemo, useState } from 'react';
 import CareerOpportunityCard from './CareerOpportunityCard';
 import CareerSectionHeading from './CareerSectionHeading';
-import { jobOpenings } from './careerData';
 
 const filterOptions = [
     { id: 'all', label: 'All Departments' },
@@ -11,12 +10,13 @@ const filterOptions = [
     { id: 'karachi', label: 'Karachi' },
 ];
 
-export default function CareerOpeningsSection() {
+export default function CareerOpeningsSection({ section }) {
     const [activeFilters, setActiveFilters] = useState([]);
-    const visibleOpenings = useMemo(() => jobOpenings.filter((job) => (
-        (!activeFilters.includes('fullTime') || job.employmentType === 'Full-Time')
-        && (!activeFilters.includes('karachi') || job.location === 'Karachi')
-    )), [activeFilters]);
+    const visibleOpenings = useMemo(() => (section?.jobs || []).filter((job) => {
+        const schedule = job.schedule?.replace(/\s+/g, ' ').replace(/\s*-\s*/g, '-').trim().toLowerCase();
+        return (!activeFilters.includes('fullTime') || schedule === 'full-time')
+            && (!activeFilters.includes('karachi') || job.location?.toLowerCase() === 'karachi');
+    }), [activeFilters, section?.jobs]);
 
     function toggleFilter(filterId) {
         if (filterId === 'all') {
@@ -33,10 +33,8 @@ export default function CareerOpeningsSection() {
             <div className="mx-auto max-w-[1792px]">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                     <div>
-                        <CareerSectionHeading align="left" eyebrow="Current Openings" title="Find Your Next Opportunity" id="career-openings-heading" />
-                        <p className="mt-3 max-w-[760px] text-sm font-semibold leading-6 text-[#2b2b2b] sm:text-base">
-                            Recruitment is open, fair, and merit-based. All positions are based at Fatimiyah Hospital, near Garden East, Karachi.
-                        </p>
+                        <CareerSectionHeading align="left" eyebrow={section?.eyebrow} title={section?.title} id="career-openings-heading" />
+                        {section?.description && <p className="mt-3 max-w-[760px] text-sm font-semibold leading-6 text-[#2b2b2b] sm:text-base">{section.description}</p>}
                     </div>
                     <div className="flex flex-wrap gap-2 lg:justify-end" role="group" aria-label="Filter job openings">
                         {filterOptions.map((filter) => {
@@ -58,6 +56,7 @@ export default function CareerOpeningsSection() {
                 <p className="sr-only" aria-live="polite">Showing {visibleOpenings.length} job openings</p>
                 <div className="mt-8 grid gap-4 sm:gap-5 lg:grid-cols-2 lg:gap-6">
                     {visibleOpenings.map((job) => <CareerOpportunityCard key={job.id} item={job} />)}
+                    {visibleOpenings.length === 0 && <p className="rounded-lg bg-white p-6 text-sm text-[#555]" role="status">No positions match these filters.</p>}
                 </div>
             </div>
         </section>

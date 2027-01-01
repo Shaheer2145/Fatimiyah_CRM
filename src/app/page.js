@@ -8,11 +8,11 @@ import Documentaries from './components/Documentaries/Documentaries';
 import ScrollReveal from './components/ScrollReveal';
 import { getPageById } from '../lib/cms/client';
 import { pageIds } from '../lib/cms/pageIds';
+import { getCmsPageMetadata } from '../lib/cms/metadata';
 
-export const metadata = {
-  title: 'Fatimiyah Hospital Karachi',
-  description: 'Explore healthcare services, medical departments and specialists at Fatimiyah Hospital Karachi.',
-};
+export async function generateMetadata() {
+  return getCmsPageMetadata(pageIds.home);
+}
 
 function findBlock(layout, blockName, blockType) {
   return layout?.find(
@@ -40,14 +40,18 @@ export default async function Home() {
       <Hero data={data.hero ?? null} />
       <ScrollReveal><AboutUs data={findBlock(layout, 'about', 'content')} /></ScrollReveal>
       <ScrollReveal>
-        <MedicalDepartments data={findBlock(layout, 'medical', 'archive')} useCmsMedia />
+        <MedicalDepartments data={findBlock(layout, 'medical', 'archive')} />
       </ScrollReveal>
       <ScrollReveal>
-        <Services247 data={findBlock(layout, 'services', 'content')} useCmsMedia />
+      <Services247
+        data={findBlock(layout, 'services', 'content')}
+        useCmsMedia
+        thumbnailImageOverride="/images/service-pharmacist-thumbnail.jpg"
+      />
       </ScrollReveal>
       <ScrollReveal><Stats data={findBlock(layout, 'stats', 'archive')} /></ScrollReveal>
       <ScrollReveal><Documentaries data={findBlock(layout, 'documentaries', 'archive')} /></ScrollReveal>
-      <ScrollReveal><FAQ data={findBlock(layout, 'faq', 'content')} /></ScrollReveal>
+      <ScrollReveal><FAQ data={findBlock(layout, 'faq', 'content')} useCmsMedia /></ScrollReveal>
     </main>
   );
 }

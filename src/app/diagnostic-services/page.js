@@ -2,11 +2,11 @@ import PageHero from '../components/PageHero/PageHero';
 import DiagnosticServices from './DiagnosticServices';
 import { getPageById } from '../../lib/cms/client';
 import { pageIds } from '../../lib/cms/pageIds';
+import { getCmsPageMetadata } from '../../lib/cms/metadata';
 
-export const metadata = {
-    title: 'Diagnostic Services | Fatimiyah Hospital',
-    description: 'Explore laboratory, radiology, imaging and diagnostic services at Fatimiyah Hospital.',
-};
+export async function generateMetadata() {
+    return getCmsPageMetadata(pageIds.diagnosticServices);
+}
 
 function blocks(value) {
     return (value?.root?.children || []).map((block) => ({
@@ -42,7 +42,7 @@ export default async function DiagnosticServicesPage() {
     });
 
     return <main>
-        <PageHero title={hero.find((block) => block.tag === 'h1')?.text || page.title} breadcrumb="Departments" description={hero.find((block) => block.tag === 'paragraph')?.text} image={page.hero?.media?.url} variant="diagnostic" />
+        <PageHero title={hero.find((block) => block.tag === 'h1')?.text || page.title} breadcrumb="Diagnostic Services" description={hero.find((block) => block.tag === 'paragraph')?.text} image={page.hero?.media?.url} variant="diagnostic" />
         <DiagnosticServices services={services} intro={intro} cta={cta} ctaActions={ctaActions} />
     </main>;
 }

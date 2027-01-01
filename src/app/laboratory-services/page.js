@@ -9,8 +9,8 @@ import HeartbeatIcon from '../components/HeartbeatIcon';
 import styles from './LaboratoryServices.module.css';
 import { getPageById } from '../../lib/cms/client';
 import { pageIds } from '../../lib/cms/pageIds';
+import { getCmsPageMetadata } from '../../lib/cms/metadata';
 
-const fallbackDescription = 'Explore laboratory testing, sample collection and health packages at Fatimiyah Hospital.';
 const cmsRouteAliases = {
     labor: '/laboratory-services',
     diagnosticServices: '/diagnostic-services',
@@ -49,11 +49,7 @@ function SectionHeading({ eyebrow, title, description, id }) {
 }
 
 export async function generateMetadata() {
-    const page = await getPageById(pageIds.laboratoryServices);
-    return {
-        title: page?.meta?.title || `${page?.title || 'Laboratory Services'} | Fatimiyah Hospital`,
-        description: page?.meta?.description || fallbackDescription,
-    };
+    return getCmsPageMetadata(pageIds.laboratoryServices);
 }
 
 export default async function LaboratoryServicesPage() {
@@ -71,7 +67,8 @@ export default async function LaboratoryServicesPage() {
     const overviewBlock = layout.find(({ blockName }) => blockName === 'ourLab');
     const overviewText = overviewBlock?.columns?.find(({ type }) => type === 'text');
     const overviewBlocks = richTextBlocks(overviewText?.text);
-    const overviewImage = overviewBlock?.columns?.find(({ type }) => type === 'media')?.media?.url;
+    const overviewMedia = overviewBlock?.columns?.find(({ type }) => type === 'media')?.media;
+    const overviewImage = overviewMedia?.url;
     const overviewLink = overviewText?.enableLink ? overviewText.link : null;
 
     const capabilitiesBlock = layout.find(({ blockName }) => blockName === 'ourCapabilities');
@@ -119,7 +116,7 @@ export default async function LaboratoryServicesPage() {
                     </div>
                     {overviewLink?.label && getPageLink(overviewLink) && <Link href={getPageLink(overviewLink)} className="inline-flex min-h-14 items-center justify-center rounded-lg bg-[#174c63] px-8 py-4 text-[16px] font-semibold text-white no-underline transition-colors hover:bg-[#123d50] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#d0474f] motion-reduce:transition-none">{overviewLink.label}</Link>}
                 </div>
-                {overviewImage && <Image src={overviewImage} alt={overviewBlocks.find(({ tag }) => tag === 'h2')?.text || 'Fatimiyah Hospital laboratory'} width={760} height={520} sizes="(max-width: 768px) 100vw, 50vw" className="block h-[520px] w-full rounded-xl object-cover shadow-[0_20px_40px_#0000000d] max-[768px]:h-[min(66vw,420px)] max-[580px]:min-h-[240px]" />}
+                {overviewImage && <Image src={overviewImage} alt={overviewMedia?.alt || 'Laboratory testing at Fatimiyah Hospital'} width={760} height={520} sizes="(max-width: 768px) 100vw, 50vw" className="block h-[520px] w-full rounded-xl object-cover shadow-[0_20px_40px_#0000000d] max-[768px]:h-[min(66vw,420px)] max-[580px]:min-h-[240px]" />}
             </div>
         </section>}
 

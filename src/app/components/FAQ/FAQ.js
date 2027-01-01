@@ -96,18 +96,16 @@ function parseFaqData(description) {
 }
 
 // Pass items, title, badge and image to reuse this section with another page's content.
-export default function FAQ({ data, items, title, badge, image }) {
+export default function FAQ({ data, items, title, badge, image, useCmsMedia = false, spacingClassName = 'py-24 max-[1024px]:py-[72px] max-[768px]:py-16 max-[480px]:py-12' }) {
     const [activeIndex, setActiveIndex] = useState(null);
     const id = useId();
 
     const section = data?.columns?.[1]?.groupSection;
     const media = data?.columns?.[0]?.media || data?.columns?.[0]?.icon;
 
-    // Static local image path; no Payload URL.
-    // const imageSrc = 'public/faqdoct.png';
-    const imageSrc = image?.src
-        ? image.src.replace(/^public\//, '/')
-        : '/faqdoct.png';
+    const imageSrc = image?.src?.replace(/^public\//, '/')
+        || (useCmsMedia ? media?.url : null)
+        || (!useCmsMedia ? '/faqdoct.png' : null);
 
     const faqItems = items ?? parseFaqData(section?.description);
     const heading = title ?? section?.mainTitle;
@@ -117,7 +115,7 @@ export default function FAQ({ data, items, title, badge, image }) {
 
     return (
         <section
-            className="w-full px-16 py-24 max-[1024px]:px-10 max-[1024px]:py-[72px] max-[768px]:px-6 max-[768px]:py-16 max-[480px]:px-4 max-[480px]:py-12"
+            className={`w-full px-16 ${spacingClassName} max-[1024px]:px-10 max-[768px]:px-6 max-[480px]:px-4`}
             aria-labelledby={`${id}-heading`}
         >
             <div
@@ -130,7 +128,7 @@ export default function FAQ({ data, items, title, badge, image }) {
                     <div className="min-w-0 max-[768px]:mx-auto max-[768px]:max-w-[460px]">
                         <Image
                             src={imageSrc}
-                            alt={image?.alt || media?.alt || 'Frequently asked questions'}
+                            alt={image?.alt || (media?.alt && media.alt !== 'faqImage' ? media.alt : 'Healthcare professional at Fatimiyah Hospital')}
                             width={660}
                             height={668}
                             className="block h-auto max-h-[668px] w-full object-contain"

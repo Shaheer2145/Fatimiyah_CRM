@@ -113,68 +113,15 @@ import Link from 'next/link';
 import InfoCard from '../InfoCard/InfoCard';
 import DepartmentPopup from '../DepartmentPopup/DepartmentPopup';
 
-const departmentIconAssets = {
-    'Adult & Pediatric Emergency': {
-        mediaFile: 'stethoscope.svg',
-        fallbackSrc: '/departments/stethoscope.svg',
-    },
-    'General Medicine': {
-        mediaFile: 'baby.svg',
-        fallbackSrc: '/departments/baby.svg',
-    },
-    'General Surgery': {
-        mediaFile: 'cardio.svg',
-        fallbackSrc: '/departments/cardio.svg',
-    },
-    'Orthopaedics': {
-        mediaFile: 'heart-pulse.svg',
-        fallbackSrc: '/departments/heart-pulse.svg',
-    },
-    'Gynaecology & Obstetrics': {
-        mediaFile: 'heart-pulse.svg',
-        fallbackSrc: '/departments/heart-pulse.svg',
-    },
-    Paediatrics: {
-        mediaFile: 'gyne.svg',
-        fallbackSrc: '/departments/gyne.svg',
-    },
-    Dental: {
-        mediaFile: 'house.svg',
-        fallbackSrc: '/departments/house.svg',
-    },
-    'Laboratory Services': {
-        mediaFile: 'plasticSurgery.svg',
-        fallbackSrc: '/departments/plasticSurgery.svg',
-    },
-};
-
-const getDepartmentIconSource = (icon, title, useCmsMedia) => {
-    const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL;
+const getDepartmentIconSource = (icon) => {
     const mediaUrl = typeof icon === 'string'
-        ? (/^https?:\/\//i.test(icon) || icon.startsWith('/api/media/file/') ? icon : null)
+        ? icon
         : icon?.url || icon?.src || null;
-
-    if (mediaUrl) {
-        return apiBaseUrl && mediaUrl.startsWith('/')
-            ? new URL(mediaUrl, apiBaseUrl).toString()
-            : mediaUrl;
-    }
-
-    const iconAsset = departmentIconAssets[title];
-    if (!iconAsset) return null;
-
-    if (useCmsMedia && apiBaseUrl) {
-        return new URL(
-            `/api/media/file/${encodeURIComponent(iconAsset.mediaFile)}`,
-            apiBaseUrl,
-        ).toString();
-    }
-
-    return iconAsset.fallbackSrc;
+    return mediaUrl;
 };
 
 
-const MedicalDepartmentsStatic = ({ data, useCmsMedia = false }) => {
+const MedicalDepartmentsStatic = ({ data }) => {
     const dialogRef = useRef(null);
     const [selectedDepartment, setSelectedDepartment] = useState(null);
 
@@ -243,11 +190,7 @@ const MedicalDepartmentsStatic = ({ data, useCmsMedia = false }) => {
 
                 <div className="grid w-full grid-cols-4 gap-6 max-[1200px]:grid-cols-2 max-[768px]:gap-4 max-[580px]:grid-cols-1">
                     {displayDept.map((dept, index) => {
-                        const icon = getDepartmentIconSource(
-                            dept.icon,
-                            dept.title,
-                            useCmsMedia,
-                        );
+                        const icon = getDepartmentIconSource(dept.icon);
 
                         return (
                             <InfoCard

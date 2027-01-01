@@ -170,7 +170,6 @@ import React, { useRef } from 'react';
 import Image from '../SiteImage';
 import animationStyles from './AboutUs.module.css';
 import { useInView } from 'framer-motion';
-import aboutImg from '../../assets/AboutImage.png';
 
 const styles = {
     section: 'relative w-full overflow-hidden px-16 py-[60px] max-[768px]:px-6 max-[768px]:py-10 max-[425px]:px-0',
@@ -252,7 +251,9 @@ const AboutUs = ({ data }) => {
     );
     const aboutMedia = mediaCol?.media;
     const mediaUrl = aboutMedia?.url;
-    const aboutImageSource = mediaUrl || aboutImg;
+    const aboutImageAlt = aboutMedia?.alt && !/image$/i.test(aboutMedia.alt.trim())
+        ? aboutMedia.alt
+        : 'Healthcare professional at Fatimiyah Hospital';
 
     const textCol =
         data?.columns?.find(
@@ -271,7 +272,7 @@ const AboutUs = ({ data }) => {
             <div className={styles.container}>
                 <div className={styles.contentWrapper}>
 
-                    <div ref={imageRef} className={styles.imageWrapper}>
+                    {mediaUrl && <div ref={imageRef} className={styles.imageWrapper}>
                         <div
                             className={`${styles.rect1} ${animationStyles.decoration} ${animationStyles.topDecoration} ${imageVisible ? animationStyles.decorationVisible : ''}`}
                             aria-hidden="true"
@@ -283,22 +284,22 @@ const AboutUs = ({ data }) => {
                         />
 
                         <Image
-                            src={aboutImageSource}
-                            alt={aboutMedia?.alt || 'About Fatimiyah Hospital'}
+                            src={mediaUrl}
+                            alt={aboutImageAlt}
                             className={`${styles.image} ${animationStyles.imageReveal} ${imageVisible ? animationStyles.imageVisible : ''}`}
                             priority
                             width={1920}
                             height={1080}
                         />
-                    </div>
+                    </div>}
 
                     <div
                         ref={contentRef}
                         className={`${styles.textContent} transition-[opacity,transform] duration-[800ms] motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none ${contentVisible ? 'translate-x-0 opacity-100' : 'translate-x-[50px] opacity-0'}`}
                     >
                         <div className={styles.badgeWrapper}>
-                            <span className={styles.badge}>
-                                {textCol?.badgeText || 'About Us'}
+                            {textCol?.badgeText && <span className={styles.badge}>
+                                {textCol.badgeText}
 
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -313,13 +314,11 @@ const AboutUs = ({ data }) => {
                                         strokeLinecap="round"
                                     />
                                 </svg>
-                            </span>
+                            </span>}
                         </div>
 
                         <div className={styles.titleContainer}>
-                            <h2 className={styles.title}>
-                                {textCol?.mainTitle || 'Fatimiyah Hospital Karachi'}
-                            </h2>
+                            {textCol?.mainTitle && <h2 className={styles.title}>{textCol.mainTitle}</h2>}
                         </div>
 
                         <div className={styles.desc}>

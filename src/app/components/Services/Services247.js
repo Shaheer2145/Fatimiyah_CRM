@@ -80,7 +80,7 @@ const getRichText = (content, typeToRender) => {
         });
 };
 
-const Services247 = ({ data, useCmsMedia = false }) => {
+const Services247 = ({ data, useCmsMedia = false, thumbnailImageOverride = null }) => {
     const featuresRef = useRef(null);
     const featuresVisible = useInView(featuresRef, { once: true });
 
@@ -101,14 +101,20 @@ const Services247 = ({ data, useCmsMedia = false }) => {
     const cmsMainImage = useCmsMedia
         ? getCmsMediaUrl(mediaGroup?.media || mediaGroup?.icon)
         : null;
-    const mainImage = cmsMainImage || ServiceImage;
+    const mainImage = useCmsMedia ? cmsMainImage : ServiceImage;
     const cmsThumbnail = useCmsMedia
         ? getCmsMediaUrl(
             mediaGroup?.media?.thumbnailURL ||
             mediaGroup?.thumbnail?.url,
         )
         : null;
-    const thumbnailImage = cmsThumbnail || (!useCmsMedia ? ServiceOrgImage : null);
+    const thumbnailImage = thumbnailImageOverride || cmsThumbnail || (!useCmsMedia ? ServiceOrgImage : null);
+    const badgeText = textGroup?.arraySection?.[0]?.mainBox?.root?.children
+        ?.find((block) => block.type === 'paragraph')?.children
+        ?.map((child) => child.text || '').join('').trim();
+    const mainImageAlt = mediaGroup?.media?.alt && mediaGroup.media.alt !== 'servicesImage'
+        ? mediaGroup.media.alt
+        : 'Laboratory and pharmacy services at Fatimiyah Hospital';
 
     return (
         <section id="services" className={styles.serviceSection}>
@@ -116,8 +122,7 @@ const Services247 = ({ data, useCmsMedia = false }) => {
                 <div className={styles.leftContent}>
                     <div className={styles.header}>
                         <div className={styles.subHead}>
-                            Services
-                            <HeartbeatIcon />
+                            {badgeText && <>{badgeText}<HeartbeatIcon /></>}
                         </div>
 
                         <h2 className={styles.heading}>
@@ -186,7 +191,7 @@ const Services247 = ({ data, useCmsMedia = false }) => {
                         >
                             <Image
                                 src={thumbnailImage}
-                                alt=""
+                                alt={thumbnailImageOverride ? 'Pharmacist reviewing medication in the pharmacy' : ''}
                                 width={259}
                                 height={200}
                                 unoptimized={Boolean(cmsThumbnail)}
@@ -202,7 +207,7 @@ const Services247 = ({ data, useCmsMedia = false }) => {
                         {mainImage && (
                             <Image
                                 src={mainImage}
-                                alt={mediaGroup?.media?.alt || 'Hospital services'}
+                                alt={mainImageAlt}
                                 width={558}
                                 height={594}
                                 unoptimized={Boolean(cmsMainImage)}

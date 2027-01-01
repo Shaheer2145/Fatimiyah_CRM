@@ -1,10 +1,13 @@
 import CareersPageContent from '../components/CareersPage/CareersPageContent';
+import { getPageById } from '../../lib/cms/client';
+import { pageIds } from '../../lib/cms/pageIds';
+import { getCmsPageMetadata } from '../../lib/cms/metadata';
 
-export const metadata = {
-    title: 'Careers at Fatimiyah Hospital | Join Our Team',
-    description: 'Explore medical, nursing, allied health, and administrative career opportunities and internships at Fatimiyah Hospital in Karachi.',
-};
+export async function generateMetadata() {
+    return getCmsPageMetadata(pageIds.careers);
+}
 
-export default function CareersPage() {
-    return <CareersPageContent />;
+export default async function CareersPage() {
+    const page = await getPageById(pageIds.careers);
+    return <CareersPageContent page={page} />;
 }

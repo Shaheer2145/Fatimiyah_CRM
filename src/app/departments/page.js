@@ -2,8 +2,11 @@ import PageHero from '../components/PageHero/PageHero';
 import DepartmentsDirectory from './DepartmentsDirectory';
 import { getPageById } from '../../lib/cms/client';
 import { pageIds } from '../../lib/cms/pageIds';
+import { getCmsPageMetadata } from '../../lib/cms/metadata';
 
-export const metadata = { title: 'Our Departments | Fatimiyah Hospital', description: 'Explore departments and specialties at Fatimiyah Hospital.' };
+export async function generateMetadata() {
+    return getCmsPageMetadata(pageIds.departments);
+}
 
 function getRichTextBlocks(richText) {
     const root = richText?.root;
@@ -25,7 +28,7 @@ export default async function DepartmentsPage() {
         id: value?.id,
         title: value?.title || '',
         description: value?.description || '',
-        icon: value?.icon?.url ? new URL(value.icon.url, process.env.CMS_API_URL).toString() : null,
+        icon: value?.icon?.url || null,
     })).filter((item) => item.title);
 
     return <main>
