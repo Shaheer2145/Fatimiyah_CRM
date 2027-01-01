@@ -51,10 +51,11 @@ const getLocalPath = (asset) => {
 
 const getCmsMediaUrl = (media) => {
     const mediaUrl = typeof media === 'string'
-        ? (/^https?:\/\//i.test(media) || media.startsWith('/api/media/file/') ? media : null)
+        ? (/^https?:\/\//i.test(media) || media.startsWith('/api/media/file/') || media.startsWith('/cms-media/') ? media : null)
         : media?.url || media?.src || null;
 
     if (!mediaUrl) return null;
+    if (mediaUrl.startsWith('/cms-media/')) return mediaUrl;
 
     const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL;
     return apiBaseUrl && mediaUrl.startsWith('/')

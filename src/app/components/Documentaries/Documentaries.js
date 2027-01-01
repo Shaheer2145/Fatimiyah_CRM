@@ -44,6 +44,7 @@ function VideoPreview({ story, active, onPlay, featuredVideo = false }) {
 
 function getMediaUrl(media) {
     if (!media?.url) return null;
+    if (media.url.startsWith('/cms-media/')) return media.url;
     if (/^(https?:)?\/\//.test(media.url)) return media.url;
     const baseUrl = process.env.NEXT_PUBLIC_API_URL;
     return baseUrl ? new URL(media.url, baseUrl).toString() : media.url;

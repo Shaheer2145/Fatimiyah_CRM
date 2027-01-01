@@ -1,5 +1,38 @@
 const apiBaseUrl = process.env.CMS_API_URL;
 const requestTimeoutMs = 10_000;
+const cmsMediaPath = '/api/media/file/';
+
+function getCmsOrigin() {
+  if (!apiBaseUrl) return null;
+
+  try {
+    const normalizedUrl = apiBaseUrl.startsWith('http')
+      ? apiBaseUrl
+      : `https://${apiBaseUrl}`;
+    return new URL(normalizedUrl).origin;
+  } catch {
+    return null;
+  }
+}
+
+export function getMediaUrl(url) {
+  if (typeof url !== 'string' || !url) return url;
+
+  if (url.startsWith(cmsMediaPath)) {
+    return `/cms-media/${url.slice(cmsMediaPath.length)}`;
+  }
+
+  try {
+    const parsedUrl = new URL(url);
+    if (parsedUrl.origin === getCmsOrigin() && parsedUrl.pathname.startsWith(cmsMediaPath)) {
+      return `/cms-media/${parsedUrl.pathname.slice(cmsMediaPath.length)}${parsedUrl.search}${parsedUrl.hash}`;
+    }
+  } catch {
+    return url;
+  }
+
+  return url;
+}
 
 function resolveMediaUrls(value) {
   if (Array.isArray(value)) return value.map(resolveMediaUrls);
@@ -7,8 +40,8 @@ function resolveMediaUrls(value) {
 
   return Object.fromEntries(Object.entries(value).map(([key, item]) => [
     key,
-    key === 'url' && typeof item === 'string' && item.startsWith('/api/media/file/')
-      ? new URL(item, apiBaseUrl).toString()
+    (key === 'url' || key === 'thumbnailURL') && typeof item === 'string'
+      ? getMediaUrl(item)
       : resolveMediaUrls(item),
   ]));
 }

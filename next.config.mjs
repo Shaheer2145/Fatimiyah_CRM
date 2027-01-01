@@ -75,7 +75,21 @@ const cmsImagePattern = cmsUrl
   })()
   : null;
 
+const cmsBaseUrl = cmsUrl
+  ? new URL(cmsUrl.startsWith('http') ? cmsUrl : `https://${cmsUrl}`).origin
+  : null;
+
 const nextConfig = {
+  async rewrites() {
+    if (!cmsBaseUrl) return [];
+
+    return [
+      {
+        source: '/cms-media/:path*',
+        destination: `${cmsBaseUrl}/api/media/file/:path*`,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       ...(cmsImagePattern ? [cmsImagePattern] : []),
